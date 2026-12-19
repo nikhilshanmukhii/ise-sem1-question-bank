@@ -1,0 +1,11 @@
+.env
+.env.local
+.env.*
+.vercel
+node_modules/
+scratch/
+resources/
+supabase/.temp/
+
+.vercel
+.env*
