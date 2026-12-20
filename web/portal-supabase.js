@@ -1,10 +1,10 @@
-/* ISE 1st-Year Question Bank & Notes Portal — Supabase Library Drawer
+/* ISE 1st-Year Question Bank & Notes Portal — Supabase Library Drawer (Production v3)
  * Project: ise-question-bank (ap-south-1 Mumbai)
  * Access: 100% open read for questions, notes, PDFs, and lab videos.
- * Inline Notes wall removed; single clean Library icon button opens an
- * auto-organized slide-over drawer (Subject tabs -> Module 1..5 + Lab & General).
- * Google Sign-In header UI is hidden for now (SHOW_AUTH_UI = false); backend
- * auth/sync/upload code stays intact for re-enabling anytime.
+ * Redesign: Two sleek custom pill dropdown pickers (Subject + Module) with live
+ *   Green (#16A34A) = Uploaded / Red (#EF4444) = Missing status dots, dynamic
+ *   syllabus module titles from DATA, 1-line slot coverage summary ("Uploaded: X / 6 slots"),
+ *   and cross-subject instant search. Auto-synced with public.study_notes.
  */
 (function () {
   'use strict';
@@ -12,7 +12,7 @@
   const SUPABASE_URL = "https://wvcbtaeeplsddnuhtbyb.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2Y2J0YWVlcGxzZGRudWh0YnliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MDQ3NDMsImV4cCI6MjExMzI4MDc0M30.XGgey_GhRSTJZ9T-5jdoD5psq-gpm4VgRYLhWB2vm0w";
   const ADMIN_EMAIL = 'nikhil.shanmukhii@gmail.com';
-  const SHOW_AUTH_UI = false; // Flip to true when Google OAuth is enabled in Supabase Dashboard
+  const SHOW_AUTH_UI = false;
 
   const CHEM_LAB_CODE = 'BCSCHE112';
   const CHEM_LAB_NAME = 'Chemistry';
@@ -28,27 +28,17 @@
     { no: '08', title: 'Estimation of Iron Rust (Potentiometry)', url: 'https://drive.google.com/file/d/1I3rXhNnKhAjfwkZbilRtyA2vY5ZpyEgO/view?usp=drivesdk' },
   ];
 
-  // Ordered module buckets inside every subject tab
-  const BUCKETS = [
-    { key: '1', label: 'Module 1' },
-    { key: '2', label: 'Module 2' },
-    { key: '3', label: 'Module 3' },
-    { key: '4', label: 'Module 4' },
-    { key: '5', label: 'Module 5' },
-    { key: 'lab', label: 'Lab & General' },
-  ];
-
   const ICONS = {
     library: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>`,
-    pdf: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2.2a1.3 1.3 0 0 1 0 2.6H8V13zm0 2.6V18"/><path d="M13 13v5m0-5h1.8a1.8 1.8 0 0 1 0 3.6H13"/></svg>`,
-    pptx: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/><path d="M8 12v-2m4 2V8m4 4v-3"/></svg>`,
-    docx: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>`,
-    img: `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 16-5-5-5 5-3-3-5 5"/></svg>`,
-    video: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="2"/><path d="m16.5 10 5-3v10l-5-3z"/></svg>`,
+    pdf: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2.1a1.2 1.2 0 0 1 0 2.4H8V13zm0 2.4V18"/></svg>`,
+    pptx: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/><path d="M8 12v-2m4 2V8m4 4v-3"/></svg>`,
+    docx: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>`,
+    img: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 16-5-5-5 5-3-3-5 5"/></svg>`,
+    video: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="2"/><path d="m16.5 10 5-3v10l-5-3z"/></svg>`,
     search: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
-    dl: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>`,
-    ext: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
-    chev: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
+    dl: `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>`,
+    ext: `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+    chevDown: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
     upload: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`,
     close: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
   };
@@ -81,7 +71,9 @@
   let notesLoaded = false;
   let notesError = '';
   let drawerOpen = false;
-  let activeTab = 'ALL'; // 'ALL' or subject_code
+  let selectedSubj = 'BCSMAT111';
+  let selectedMod = 'ALL'; // 'ALL' | '1' | '2' | '3' | '4' | '5' | 'lab'
+  let openPicker = ''; // '' | 'subj' | 'mod'
   let drawerQuery = '';
   let currentUser = null;
   let toastTimer = null;
@@ -105,18 +97,46 @@
     toastTimer = setTimeout(() => el.classList.remove('on'), 3200);
   }
 
-  function getSubjectList() {
-    const map = new Map();
+  // ---------- Subject & Syllabus Module Catalog (live from DATA + study_notes) ----------
+  function getAllCyclesCatalog() {
+    const groups = [];
+    const seenCodes = new Set();
+
     if (typeof DATA !== 'undefined') {
-      Object.values(DATA).forEach(cyc => (cyc.subjects || []).forEach(s => {
-        if (!map.has(s.code)) map.set(s.code, { code: s.code, name: s.name, id: s.id });
-      }));
+      for (const [ck, cyc] of Object.entries(DATA)) {
+        const subs = (cyc.subjects || []).map(s => {
+          seenCodes.add(s.code);
+          const modTitles = {};
+          (s.modules || []).forEach(m => {
+            if (!m.isProg && m.moduleNo >= 1 && m.moduleNo <= 5 && m.title) {
+              modTitles[String(m.moduleNo)] = m.title;
+            }
+          });
+          return { code: s.code, name: s.name, id: s.id, cycle: ck, cycleTitle: cyc.title, modTitles };
+        });
+        groups.push({ key: ck, title: cyc.title, subjects: subs });
+      }
     }
+
+    // Any extra subject codes present in study_notes
+    const extras = [];
     notes.forEach(n => {
-      if (!map.has(n.subject_code)) map.set(n.subject_code, { code: n.subject_code, name: n.subject_name, id: '' });
+      if (!seenCodes.has(n.subject_code)) {
+        seenCodes.add(n.subject_code);
+        extras.push({ code: n.subject_code, name: n.subject_name, id: '', cycle: 'extra', cycleTitle: 'Other', modTitles: {} });
+      }
     });
-    if (!map.has(CHEM_LAB_CODE)) map.set(CHEM_LAB_CODE, { code: CHEM_LAB_CODE, name: CHEM_LAB_NAME, id: 'chem1' });
-    return [...map.values()];
+    if (extras.length) groups.push({ key: 'extra', title: 'Other Subjects', subjects: extras });
+
+    return groups;
+  }
+
+  function getFlatSubjects() {
+    return getAllCyclesCatalog().flatMap(g => g.subjects);
+  }
+
+  function getSubjectMeta(code) {
+    return getFlatSubjects().find(s => s.code === code) || { code, name: code, id: '', modTitles: {} };
   }
 
   function subjCodeForId(sid) {
@@ -140,40 +160,58 @@
     return 'GENERAL';
   }
 
-  // ---------- Auto-arrangement rule ----------
-  // 1. Lab manuals, lab records, BCSPSL lab files, syllabus, and full-subject question banks -> 'lab' ("Lab & General")
-  // 2. Otherwise use explicit module_number / module_no (1..5) from public.study_notes
-  // 3. If null/missing, auto-detect Module 1..5 / Mod 1..5 / Mod1..5 / M1..5 from title or filename
-  // 4. Fallback -> 'lab' ("Lab & General")
+  // ---------- Auto-Bucket Rule (100% Data-Driven from public.study_notes) ----------
+  // Lab manuals, lab records, BCSPSL files, syllabus, and full-subject question banks -> 'lab'
+  // Otherwise explicit module_number / module_no (1..5), or regex fallback (Module/Mod/M 1..5).
   function resolveBucket(n) {
     const title = String(n.title || '');
     const fname = String(n.file_path || n.file_name || '').split('/').pop() || '';
     const hay = (title + ' ' + fname).toLowerCase();
 
-    const isLabOrGeneral = /\b(lab[\s_-]*manual|lab[\s_-]*record|bcspsl|question[\s_-]*bank|questionbank|syllabus)\b/i.test(hay);
-    if (isLabOrGeneral) return 'lab';
-
+    if (/\b(lab[\s_-]*manual|lab[\s_-]*record|bcspsl|question[\s_-]*bank|questionbank|syllabus)\b/i.test(hay)) {
+      return 'lab';
+    }
     const dbMod = n.module_number != null ? n.module_number : n.module_no;
     if (dbMod != null && dbMod !== '') {
       const num = Number(dbMod);
       if (Number.isInteger(num) && num >= 1 && num <= 5) return String(num);
     }
-
     const m = (title + ' ' + fname).match(/(?:^|[^a-zA-Z0-9])(?:module|mod|m)[\s._-]*([1-5])(?:$|[^0-9])/i);
     if (m && m[1]) return m[1];
-
     return 'lab';
+  }
+
+  function itemsForSubject(code) {
+    const sNotes = notes.filter(n => n.subject_code === code);
+    const sVids = code === CHEM_LAB_CODE ? CHEM_LAB_VIDEOS : [];
+    return { sNotes, sVids, total: sNotes.length + sVids.length };
+  }
+
+  function moduleSlotsFor(code) {
+    const meta = getSubjectMeta(code);
+    const { sNotes, sVids } = itemsForSubject(code);
+    const slots = [1, 2, 3, 4, 5].map(num => {
+      const key = String(num);
+      const t = meta.modTitles && meta.modTitles[key];
+      const label = t ? `Module ${num}: ${t}` : `Module ${num}`;
+      const list = sNotes.filter(n => resolveBucket(n) === key);
+      return { key, short: `M${num}`, label, shortTitle: t || `Module ${num}`, notes: list, vids: [], count: list.length };
+    });
+    const labNotes = sNotes.filter(n => resolveBucket(n) === 'lab');
+    slots.push({
+      key: 'lab',
+      short: 'Lab',
+      label: 'Lab & General',
+      shortTitle: 'Lab manuals, records, videos & question banks',
+      notes: labNotes,
+      vids: sVids,
+      count: labNotes.length + sVids.length,
+    });
+    return slots;
   }
 
   function totalItemCount() {
     return notes.length + CHEM_LAB_VIDEOS.length;
-  }
-
-  function countForSubject(code) {
-    if (code === 'ALL') return totalItemCount();
-    const nCount = notes.filter(n => n.subject_code === code).length;
-    const vCount = code === CHEM_LAB_CODE ? CHEM_LAB_VIDEOS.length : 0;
-    return nCount + vCount;
   }
 
   // ---------- 1. Fetch public.study_notes (100% open read) ----------
@@ -182,7 +220,7 @@
       notesError = 'Supabase client unavailable (check internet connection).';
       notesLoaded = true;
       updateCounts();
-      if (drawerOpen) renderDrawerBody();
+      if (drawerOpen) renderDrawerAll();
       return;
     }
     try {
@@ -200,13 +238,17 @@
     }
     notesLoaded = true;
     updateCounts();
-    if (drawerOpen) {
-      renderDrawerTabs();
-      renderDrawerBody();
-    }
+    if (drawerOpen) renderDrawerAll();
   }
 
   // ---------- 2. Header Library button + Subject View trigger ----------
+  function syncLibraryButtonAria(btn, count) {
+    if (!btn) return;
+    const label = `Open Library (${count} item${count === 1 ? '' : 's'})`;
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+  }
+
   function renderHeaderControls() {
     const topIn = document.querySelector('header.top .in');
     if (!topIn) return;
@@ -219,17 +261,24 @@
     }
     const total = totalItemCount();
     ctrls.innerHTML = `
-      <button type="button" class="sb-lib-trigger" id="sbOpenLibrary" title="Open Library (${total} items)" aria-label="Open Library (${total} items)" aria-haspopup="dialog" aria-controls="sbDrawerRoot">
+      <button type="button" class="sb-lib-trigger" id="sbOpenLibrary" aria-haspopup="dialog" aria-controls="sbDrawerRoot">
         ${ICONS.library}
         <span>Library</span>
         <span class="sb-lib-count" id="sbLibCount">${total}</span>
       </button>
     `;
     const btn = document.getElementById('sbOpenLibrary');
+    syncLibraryButtonAria(btn, total);
     if (btn) btn.onclick = () => {
       const curCode = (typeof st !== 'undefined' && st.subj) ? subjCodeForId(st.subj) : '';
-      openLibrary(curCode || 'ALL');
+      openLibrary(curCode || pickDefaultSubject());
     };
+  }
+
+  function pickDefaultSubject() {
+    const all = getFlatSubjects();
+    const firstOk = all.find(s => itemsForSubject(s.code).total > 0);
+    return firstOk ? firstOk.code : (all[0]?.code || 'BCSMAT111');
   }
 
   function injectSubjectLibraryButton() {
@@ -242,11 +291,13 @@
     const code = subjCodeForId(curSubj);
     if (!code) return;
 
-    const cnt = countForSubject(code);
+    const cnt = itemsForSubject(code).total;
+    const dotCls = cnt > 0 ? 'ok' : 'miss';
     const bar = document.createElement('div');
     bar.className = 'sb-subj-lib-bar noprint';
     bar.innerHTML = `
-      <button type="button" class="sb-subj-lib-btn" data-sb-open-subj="${h(code)}" title="Open ${h(code)} Library">
+      <button type="button" class="sb-subj-lib-btn" data-sb-open-subj="${h(code)}" title="Open ${h(code)} Library (${cnt} item${cnt === 1 ? '' : 's'})" aria-label="Open ${h(code)} Library (${cnt} item${cnt === 1 ? '' : 's'})">
+        <span class="sb-sdot ${dotCls}" aria-hidden="true"></span>
         ${ICONS.library}
         <span>Open Subject Library</span>
         <span class="sb-lib-count">${cnt}</span>
@@ -257,21 +308,30 @@
   }
 
   function updateCounts() {
+    const total = totalItemCount();
     const c = document.getElementById('sbLibCount');
-    if (c) c.textContent = String(totalItemCount());
+    if (c) c.textContent = String(total);
+    syncLibraryButtonAria(document.getElementById('sbOpenLibrary'), total);
+
     const sbBtn = document.querySelector('.sb-subj-lib-btn');
     if (sbBtn) {
       const code = sbBtn.dataset.sbOpenSubj;
+      const cnt = itemsForSubject(code).total;
       const badge = sbBtn.querySelector('.sb-lib-count');
-      if (badge && code) badge.textContent = String(countForSubject(code));
+      const dot = sbBtn.querySelector('.sb-sdot');
+      if (badge) badge.textContent = String(cnt);
+      if (dot) dot.className = `sb-sdot ${cnt > 0 ? 'ok' : 'miss'}`;
+      sbBtn.setAttribute('aria-label', `Open ${code} Library (${cnt} item${cnt === 1 ? '' : 's'})`);
+      sbBtn.setAttribute('title', `Open ${code} Library (${cnt} item${cnt === 1 ? '' : 's'})`);
     }
+
     const sub = document.getElementById('sbDrawerSub');
     if (sub) {
       sub.textContent = `${notes.length} file${notes.length === 1 ? '' : 's'} · ${CHEM_LAB_VIDEOS.length} Chemistry lab videos · open access`;
     }
   }
 
-  // ---------- 3. Slide-Over Library Drawer ----------
+  // ---------- 3. Custom Pill Dropdown Library Drawer ----------
   function ensureDrawer() {
     let root = document.getElementById('sbDrawerRoot');
     if (root) return root;
@@ -281,10 +341,10 @@
     root.innerHTML = `
       <div class="sb-scrim" id="sbDrawerScrim"></div>
       <aside class="sb-drawer" role="dialog" aria-modal="true" aria-labelledby="sbDrawerTitle">
-        <div class="sb-dr-head">
+        <div class="sb-dr-sticky">
           <div class="sb-dr-top">
             <div>
-              <span class="sb-eyebrow">Open Access · Auto-Organized</span>
+              <span class="sb-eyebrow">Open Access · Auto-Synced</span>
               <h2 class="sb-dr-title" id="sbDrawerTitle">Library</h2>
               <p class="sb-dr-sub" id="sbDrawerSub">${notes.length} files · ${CHEM_LAB_VIDEOS.length} Chemistry lab videos · open access</p>
             </div>
@@ -293,13 +353,20 @@
               <button type="button" class="b ic" id="sbDrawerClose" aria-label="Close Library">${ICONS.close}</button>
             </div>
           </div>
-          <label class="sb-dr-search" aria-label="Search files, modules, and lab videos">
+
+          <label class="sb-dr-search" aria-label="Search across all subjects and modules">
             ${ICONS.search}
-            <input id="sbDrawerSearch" type="search" placeholder="Search notes, PDFs, slides, modules, lab videos..." autocomplete="off" spellcheck="false">
+            <input id="sbDrawerSearch" type="search" placeholder="Search across all subjects &amp; modules..." autocomplete="off" spellcheck="false">
             <button type="button" class="sb-sclr" id="sbDrawerSearchClr" aria-label="Clear search" hidden>&times;</button>
           </label>
+
+          <div class="sb-picker-grid">
+            <div class="sb-picker sb-picker-subj" id="sbSubjPicker"></div>
+            <div class="sb-picker sb-picker-mod" id="sbModPicker"></div>
+          </div>
+
+          <div class="sb-slot-summary" id="sbSlotSummary"></div>
         </div>
-        <div class="sb-dr-tabs" id="sbDrawerTabs" role="tablist" aria-label="Subjects"></div>
         <div class="sb-dr-body" id="sbDrawerBody"></div>
       </aside>
     `;
@@ -313,6 +380,7 @@
     si.addEventListener('input', e => {
       drawerQuery = e.target.value;
       clr.hidden = !drawerQuery;
+      closePickers();
       renderDrawerBody();
     });
     clr.onclick = () => {
@@ -325,12 +393,47 @@
     const upBtn = root.querySelector('#sbDrawerUpload');
     if (upBtn) upBtn.onclick = openAdminUpload;
 
+    // Close custom dropdown menus on click outside
+    root.querySelector('.sb-drawer').addEventListener('click', e => {
+      if (!e.target.closest('.sb-picker')) closePickers();
+    });
+
     return root;
+  }
+
+  function closePickers() {
+    openPicker = '';
+    document.querySelectorAll('.sb-picker.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.sb-pick-btn')?.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function togglePicker(which) {
+    const next = openPicker === which ? '' : which;
+    closePickers();
+    openPicker = next;
+    if (next) {
+      const el = document.getElementById(next === 'subj' ? 'sbSubjPicker' : 'sbModPicker');
+      if (el) {
+        el.classList.add('open');
+        el.querySelector('.sb-pick-btn')?.setAttribute('aria-expanded', 'true');
+      }
+    }
   }
 
   function openLibrary(subjectCode) {
     const root = ensureDrawer();
-    activeTab = subjectCode && subjectCode !== 'ALL' ? subjectCode : 'ALL';
+    selectedSubj = subjectCode || pickDefaultSubject();
+    selectedMod = 'ALL';
+    drawerQuery = '';
+    openPicker = '';
+
+    const si = root.querySelector('#sbDrawerSearch');
+    const clr = root.querySelector('#sbDrawerSearchClr');
+    if (si) si.value = '';
+    if (clr) clr.hidden = true;
+
     drawerOpen = true;
     root.classList.add('open');
     root.setAttribute('aria-hidden', 'false');
@@ -340,12 +443,9 @@
     if (upBtn) upBtn.hidden = !isAdmin();
 
     updateCounts();
-    renderDrawerTabs();
-    renderDrawerBody();
+    renderDrawerAll();
 
     setTimeout(() => {
-      const activeBtn = root.querySelector('.sb-tab.on');
-      if (activeBtn && activeBtn.scrollIntoView) activeBtn.scrollIntoView({ inline: 'center', block: 'nearest' });
       root.querySelector('#sbDrawerClose')?.focus({ preventScroll: true });
     }, 60);
   }
@@ -353,6 +453,7 @@
   function closeLibrary() {
     const root = document.getElementById('sbDrawerRoot');
     if (!root) return;
+    closePickers();
     drawerOpen = false;
     root.classList.remove('open');
     root.setAttribute('aria-hidden', 'true');
@@ -361,140 +462,209 @@
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && drawerOpen) {
+      if (openPicker) {
+        closePickers();
+        return;
+      }
       const upl = document.getElementById('sbUplModal');
       if (upl && !upl.hidden) return;
       closeLibrary();
     }
   });
 
-  function renderDrawerTabs() {
-    const tabsEl = document.getElementById('sbDrawerTabs');
-    if (!tabsEl) return;
+  function renderSubjectPicker() {
+    const wrap = document.getElementById('sbSubjPicker');
+    if (!wrap) return;
+    const cur = getSubjectMeta(selectedSubj);
+    const curTotal = itemsForSubject(selectedSubj).total;
+    const groups = getAllCyclesCatalog();
 
-    const allSubs = getSubjectList();
-    const priority = ['BCSMAT111', 'BCSCHE112', 'BFYETC113', 'BECESC114', 'BCSPSC115', 'BCSPSL116'];
-    allSubs.sort((a, b) => {
-      const ca = countForSubject(a.code) > 0 ? 0 : 1;
-      const cb = countForSubject(b.code) > 0 ? 0 : 1;
-      if (ca !== cb) return ca - cb;
-      const ia = priority.indexOf(a.code);
-      const ib = priority.indexOf(b.code);
-      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      return a.code.localeCompare(b.code);
-    });
+    const menuHtml = groups.map(g => {
+      const rows = g.subjects.map(s => {
+        const cnt = itemsForSubject(s.code).total;
+        const ok = cnt > 0;
+        const isSel = s.code === selectedSubj;
+        return `<button type="button" role="option" aria-selected="${isSel}" class="sb-opt${isSel ? ' sel' : ''}" data-sb-pick-subj="${h(s.code)}">
+          <span class="sb-opt-l">
+            <span class="sb-sdot ${ok ? 'ok' : 'miss'}" aria-hidden="true"></span>
+            <span class="sb-opt-txt">
+              <span class="sb-opt-title">${h(s.name)}</span>
+              <span class="sb-opt-sub">${h(s.code)}</span>
+            </span>
+          </span>
+          <span class="sb-opt-badge ${ok ? 'ok' : 'miss'}">${ok ? cnt : 'Missing'}</span>
+        </button>`;
+      }).join('');
+      return `<div class="sb-menu-grp">${h(g.title)}</div>${rows}`;
+    }).join('');
 
-    const tabs = [{ code: 'ALL', label: 'All', count: totalItemCount() }].concat(
-      allSubs.map(s => ({ code: s.code, label: s.code, name: s.name, count: countForSubject(s.code) }))
-    );
-
-    tabsEl.innerHTML = tabs.map(t => `
-      <button type="button" role="tab" aria-selected="${activeTab === t.code}" class="sb-tab${activeTab === t.code ? ' on' : ''}" data-sb-tab="${h(t.code)}" title="${h(t.name || 'All subjects')}">
-        <span>${h(t.label)}</span>
-        <span class="sb-tab-n">${t.count}</span>
+    wrap.className = 'sb-picker sb-picker-subj' + (openPicker === 'subj' ? ' open' : '');
+    wrap.innerHTML = `
+      <span class="sb-picker-lbl">Subject</span>
+      <button type="button" class="sb-pick-btn" id="sbSubjBtn" aria-haspopup="listbox" aria-expanded="${openPicker === 'subj'}" title="${h(cur.code + ' — ' + cur.name)}">
+        <span class="sb-pick-l">
+          <span class="sb-sdot ${curTotal > 0 ? 'ok' : 'miss'}" aria-hidden="true"></span>
+          <span class="sb-pick-txt">${h(cur.code)} · ${h(cur.name)}</span>
+        </span>
+        <span class="sb-pick-r">
+          <span class="sb-opt-badge ${curTotal > 0 ? 'ok' : 'miss'}">${curTotal > 0 ? curTotal : 'Missing'}</span>
+          <span class="sb-pick-chev">${ICONS.chevDown}</span>
+        </span>
       </button>
-    `).join('');
+      <div class="sb-menu" role="listbox" aria-label="Choose subject">${menuHtml}</div>
+    `;
 
-    tabsEl.querySelectorAll('[data-sb-tab]').forEach(btn => {
+    wrap.querySelector('#sbSubjBtn').onclick = () => togglePicker('subj');
+    wrap.querySelectorAll('[data-sb-pick-subj]').forEach(btn => {
       btn.onclick = () => {
-        activeTab = btn.dataset.sbTab;
-        renderDrawerTabs();
+        selectedSubj = btn.dataset.sbPickSubj;
+        selectedMod = 'ALL';
+        closePickers();
+        renderDrawerAll();
+      };
+    });
+  }
+
+  function renderModulePicker() {
+    const wrap = document.getElementById('sbModPicker');
+    if (!wrap) return;
+    const slots = moduleSlotsFor(selectedSubj);
+    const total = itemsForSubject(selectedSubj).total;
+
+    const activeLabel = selectedMod === 'ALL'
+      ? 'All Uploaded'
+      : (slots.find(s => s.key === selectedMod)?.label || 'All Uploaded');
+    const activeCount = selectedMod === 'ALL'
+      ? total
+      : (slots.find(s => s.key === selectedMod)?.count || 0);
+
+    const allOpt = `<button type="button" role="option" aria-selected="${selectedMod === 'ALL'}" class="sb-opt${selectedMod === 'ALL' ? ' sel' : ''}" data-sb-pick-mod="ALL">
+      <span class="sb-opt-l">
+        <span class="sb-sdot ${total > 0 ? 'ok' : 'miss'}" aria-hidden="true"></span>
+        <span class="sb-opt-txt">
+          <span class="sb-opt-title">All Uploaded</span>
+          <span class="sb-opt-sub">Show all available files for ${h(selectedSubj)}</span>
+        </span>
+      </span>
+      <span class="sb-opt-badge ${total > 0 ? 'ok' : 'miss'}">${total > 0 ? total : 'Missing'}</span>
+    </button>`;
+
+    const modOpts = slots.map(sl => {
+      const ok = sl.count > 0;
+      const isSel = selectedMod === sl.key;
+      return `<button type="button" role="option" aria-selected="${isSel}" class="sb-opt${isSel ? ' sel' : ''}" data-sb-pick-mod="${h(sl.key)}">
+        <span class="sb-opt-l">
+          <span class="sb-sdot ${ok ? 'ok' : 'miss'}" aria-hidden="true"></span>
+          <span class="sb-opt-txt">
+            <span class="sb-opt-title">${h(sl.label)}</span>
+            ${sl.key === 'lab' ? `<span class="sb-opt-sub">Lab manuals, records, videos &amp; question banks</span>` : ''}
+          </span>
+        </span>
+        <span class="sb-opt-badge ${ok ? 'ok' : 'miss'}">${ok ? sl.count : 'Missing'}</span>
+      </button>`;
+    }).join('');
+
+    wrap.className = 'sb-picker sb-picker-mod' + (openPicker === 'mod' ? ' open' : '');
+    wrap.innerHTML = `
+      <span class="sb-picker-lbl">Module</span>
+      <button type="button" class="sb-pick-btn" id="sbModBtn" aria-haspopup="listbox" aria-expanded="${openPicker === 'mod'}" title="${h(activeLabel)}">
+        <span class="sb-pick-l">
+          <span class="sb-sdot ${activeCount > 0 ? 'ok' : 'miss'}" aria-hidden="true"></span>
+          <span class="sb-pick-txt">${h(activeLabel)}</span>
+        </span>
+        <span class="sb-pick-r">
+          <span class="sb-opt-badge ${activeCount > 0 ? 'ok' : 'miss'}">${activeCount > 0 ? activeCount : 'Missing'}</span>
+          <span class="sb-pick-chev">${ICONS.chevDown}</span>
+        </span>
+      </button>
+      <div class="sb-menu" role="listbox" aria-label="Choose module">
+        ${allOpt}
+        <div class="sb-menu-grp">Modules &amp; Lab</div>
+        ${modOpts}
+      </div>
+    `;
+
+    wrap.querySelector('#sbModBtn').onclick = () => togglePicker('mod');
+    wrap.querySelectorAll('[data-sb-pick-mod]').forEach(btn => {
+      btn.onclick = () => {
+        selectedMod = btn.dataset.sbPickMod;
+        closePickers();
+        renderModulePicker();
+        renderSlotSummary();
         renderDrawerBody();
       };
     });
   }
 
-  function noteCardHtml(n) {
+  function renderSlotSummary() {
+    const el = document.getElementById('sbSlotSummary');
+    if (!el) return;
+    const slots = moduleSlotsFor(selectedSubj);
+    const filled = slots.filter(s => s.count > 0).length;
+
+    const chips = slots.map(sl => {
+      const ok = sl.count > 0;
+      const isOn = selectedMod === sl.key;
+      return `<button type="button" class="sb-slot-chip${isOn ? ' on' : ''}${ok ? '' : ' miss'}" data-sb-slot="${h(sl.key)}" title="${h(sl.label)} — ${ok ? sl.count + ' uploaded' : 'Missing'}">
+        <span class="sb-sdot ${ok ? 'ok' : 'miss'}" aria-hidden="true"></span>
+        <span>${h(sl.short)}</span>
+      </button>`;
+    }).join('');
+
+    el.innerHTML = `
+      <span class="sb-slot-pill">
+        <span class="sb-sdot ${filled > 0 ? 'ok' : 'miss'}" aria-hidden="true"></span>
+        <span>Uploaded: ${filled} / ${slots.length} slots</span>
+      </span>
+      <div class="sb-slot-dots">${chips}</div>
+    `;
+
+    el.querySelectorAll('[data-sb-slot]').forEach(btn => {
+      btn.onclick = () => {
+        selectedMod = selectedMod === btn.dataset.sbSlot ? 'ALL' : btn.dataset.sbSlot;
+        closePickers();
+        renderModulePicker();
+        renderSlotSummary();
+        renderDrawerBody();
+      };
+    });
+  }
+
+  // ---------- Card / Video Row Renderers ----------
+  function noteRowHtml(n, showSubjectTag) {
     const k = kindOf(n.file_path);
+    const bk = resolveBucket(n);
+    const modTag = bk === 'lab' ? 'Lab & General' : `Module ${bk}`;
     const fname = (n.file_path || 'note').split('/').pop();
     const dlUrl = n.file_url + (n.file_url.includes('?') ? '&' : '?') + 'download=' + encodeURIComponent(fname);
-    return `<article class="sb-note-card">
-      <div class="sb-note-ico sb-ico-${k.key}">${ICONS[k.key] || ICONS.pdf}<span class="sb-ext">${k.label}</span></div>
-      <div class="sb-note-body">
-        <div class="sb-note-meta">
-          <span class="sb-tag">${h(n.subject_code)}</span>
-          <span class="sb-tag sb-tag-sz">${fmtBytes(n.file_size_bytes)}</span>
+
+    return `<article class="sb-row">
+      <div class="sb-ext-badge sb-ico-${k.key}" aria-hidden="true">${ICONS[k.key] || ICONS.pdf}<span class="sb-ext">${k.label}</span></div>
+      <div class="sb-row-main">
+        <div class="sb-row-top">
+          <h5 class="sb-row-title">${h(n.title)}</h5>
+          ${showSubjectTag ? `<span class="sb-meta-pill">${h(n.subject_code)}</span>` : ''}
+          ${showSubjectTag ? `<span class="sb-meta-pill">${h(modTag)}</span>` : ''}
+          <span class="sb-meta-pill">${fmtBytes(n.file_size_bytes)}</span>
         </div>
-        <h5 class="sb-note-title">${h(n.title)}</h5>
-        ${n.description ? `<p class="sb-note-desc">${h(n.description)}</p>` : ''}
-        <div class="sb-note-acts">
-          <a class="b sb-btn-sm" href="${h(n.file_url)}" target="_blank" rel="noopener">${ICONS.ext}<span>View</span></a>
-          <a class="b p sb-btn-sm" href="${h(dlUrl)}" download>${ICONS.dl}<span>Download</span></a>
-        </div>
+        ${n.description ? `<p class="sb-row-desc" title="${h(n.description)}">${h(n.description)}</p>` : ''}
+      </div>
+      <div class="sb-row-acts">
+        <a class="b sb-btn-sm" href="${h(n.file_url)}" target="_blank" rel="noopener">${ICONS.ext}<span>View</span></a>
+        <a class="b p sb-btn-sm" href="${h(dlUrl)}" download>${ICONS.dl}<span>Download</span></a>
       </div>
     </article>`;
   }
 
-  function videoRowHtml(v) {
-    return `<a class="sb-vid-card" href="${h(v.url)}" target="_blank" rel="noopener">
+  function videoRowHtml(v, showSubjectTag) {
+    return `<a class="sb-vid-row" href="${h(v.url)}" target="_blank" rel="noopener">
       <span class="sb-vid-no">${h(v.no)}</span>
-      <span class="sb-vid-title">${h(v.title)}</span>
-      <span class="sb-vid-go">${ICONS.video}<span>Watch</span></span>
+      <span class="sb-vid-main">
+        <span class="sb-vid-title">${h(v.title)}</span>
+        ${showSubjectTag ? `<span class="sb-meta-pill">BCSCHE112</span><span class="sb-meta-pill">Lab Video</span>` : ''}
+      </span>
+      <span class="sb-vid-watch">${ICONS.video}<span>Watch</span></span>
     </a>`;
-  }
-
-  function matchesQuery(text, q) {
-    return !q || String(text || '').toLowerCase().includes(q);
-  }
-
-  function renderSubjectSection(subj, q, isAllView) {
-    const sNotes = notes.filter(n => n.subject_code === subj.code && matchesQuery(
-      n.title + ' ' + (n.description || '') + ' ' + n.file_path + ' ' + n.subject_code + ' ' + n.subject_name + ' module ' + (n.module_no || ''),
-      q
-    ));
-    const sVids = subj.code === CHEM_LAB_CODE
-      ? CHEM_LAB_VIDEOS.filter(v => matchesQuery(
-          'bcsche112 chemistry lab video expt ' + v.no + ' ' + v.title,
-          q
-        ))
-      : [];
-
-    const totalMatches = sNotes.length + sVids.length;
-    if ((isAllView || q) && totalMatches === 0) return '';
-
-    const bucketMap = new Map(BUCKETS.map(b => [b.key, { notes: [], vids: [] }]));
-    sNotes.forEach(n => {
-      const bk = resolveBucket(n);
-      (bucketMap.get(bk) || bucketMap.get('lab')).notes.push(n);
-    });
-    if (sVids.length) {
-      bucketMap.get('lab').vids = sVids;
-    }
-
-    const accordions = BUCKETS.map(b => {
-      const items = bucketMap.get(b.key);
-      const cnt = items.notes.length + items.vids.length;
-      if ((isAllView || q) && cnt === 0) return '';
-
-      const isOpen = cnt > 0;
-      const bodyHtml = cnt === 0
-        ? `<p class="sb-empty-msg">No notes yet</p>`
-        : `
-          ${items.notes.length ? `<div class="sb-note-list">${items.notes.map(noteCardHtml).join('')}</div>` : ''}
-          ${items.vids.length ? `
-            <div class="sb-vid-head">
-              <span>BIET Chemistry Lab Videos (Expts 01–08)</span>
-              <a class="b sb-btn-sm" href="${h(CHEM_LAB_FOLDER)}" target="_blank" rel="noopener">${ICONS.ext}<span>Drive Folder</span></a>
-            </div>
-            <div class="sb-vid-list">${items.vids.map(videoRowHtml).join('')}</div>
-          ` : ''}
-        `;
-
-      return `<details class="sb-acc${cnt === 0 ? ' empty' : ''}"${isOpen ? ' open' : ''}>
-        <summary>
-          <span class="sb-acc-l"><span class="sb-chev">${ICONS.chev}</span><span>${h(b.label)}</span></span>
-          <span class="sb-acc-cnt">${cnt}</span>
-        </summary>
-        <div class="sb-acc-body">${bodyHtml}</div>
-      </details>`;
-    }).join('');
-
-    return `<section class="sb-subj-block">
-      <div class="sb-subj-hd">
-        <span class="sb-tag">${h(subj.code)}</span>
-        <h3>${h(subj.name)}</h3>
-      </div>
-      ${accordions}
-    </section>`;
   }
 
   function renderDrawerBody() {
@@ -502,7 +672,7 @@
     if (!body) return;
 
     if (!notesLoaded) {
-      body.innerHTML = `<p class="mute" style="margin:8px 0">Loading notes from Supabase...</p>`;
+      body.innerHTML = `<div class="sb-empty-state"><p>Loading library from Supabase...</p></div>`;
       return;
     }
     if (notesError) {
@@ -511,37 +681,92 @@
     }
 
     const q = drawerQuery.trim().toLowerCase();
-    const allSubs = getSubjectList();
-    const targetSubs = activeTab === 'ALL'
-      ? allSubs
-      : allSubs.filter(s => s.code === activeTab);
 
-    const priority = ['BCSMAT111', 'BCSCHE112', 'BFYETC113', 'BECESC114', 'BCSPSC115', 'BCSPSL116'];
-    targetSubs.sort((a, b) => {
-      const ia = priority.indexOf(a.code);
-      const ib = priority.indexOf(b.code);
-      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-      return a.code.localeCompare(b.code);
-    });
-
-    const html = targetSubs
-      .map(s => renderSubjectSection(s, q, activeTab === 'ALL'))
-      .filter(Boolean)
-      .join('');
-
-    if (!html) {
-      body.innerHTML = `<p class="mute" style="margin:14px 0">${q ? `No files or lab videos match &ldquo;${h(drawerQuery.trim())}&rdquo;.` : 'No notes yet for this subject.'}</p>`;
+    // Global Search across ALL subjects and modules
+    if (q) {
+      const mNotes = notes.filter(n =>
+        (n.title + ' ' + (n.description || '') + ' ' + n.file_path + ' ' + n.subject_code + ' ' + n.subject_name + ' module ' + (n.module_no || '')).toLowerCase().includes(q)
+      );
+      const mVids = CHEM_LAB_VIDEOS.filter(v =>
+        ('bcsche112 chemistry lab video expt ' + v.no + ' ' + v.title).toLowerCase().includes(q)
+      );
+      const tot = mNotes.length + mVids.length;
+      if (!tot) {
+        body.innerHTML = `<div class="sb-empty-state"><span class="sb-sdot miss"></span><h3>No matches found</h3><p>No files or lab videos match &ldquo;${h(drawerQuery.trim())}&rdquo; across any subject or module.</p></div>`;
+        return;
+      }
+      body.innerHTML = `
+        <div class="sb-match-bar"><span>${tot} match${tot === 1 ? '' : 'es'} across all subjects &amp; modules</span></div>
+        ${mNotes.length ? `<div class="sb-grp-block"><div class="sb-grp-head"><span class="sb-grp-title"><span class="sb-sdot ok"></span>Study Notes &amp; Files (${mNotes.length})</span></div><div class="sb-grp-list">${mNotes.map(n => noteRowHtml(n, true)).join('')}</div></div>` : ''}
+        ${mVids.length ? `<div class="sb-grp-block"><div class="sb-grp-head"><span class="sb-grp-title"><span class="sb-sdot ok"></span>Chemistry Lab Videos (${mVids.length})</span><a class="b sb-btn-sm" href="${h(CHEM_LAB_FOLDER)}" target="_blank" rel="noopener">${ICONS.ext}<span>Drive Folder</span></a></div><div class="sb-grp-list">${mVids.map(v => videoRowHtml(v, true)).join('')}</div></div>` : ''}
+      `;
       return;
     }
 
-    const matchNote = q ? (() => {
-      const nHit = notes.filter(n => (activeTab === 'ALL' || n.subject_code === activeTab) && matchesQuery(n.title + ' ' + (n.description || '') + ' ' + n.file_path + ' ' + n.subject_code + ' ' + n.subject_name + ' module ' + (n.module_no || ''), q)).length;
-      const vHit = (activeTab === 'ALL' || activeTab === CHEM_LAB_CODE) ? CHEM_LAB_VIDEOS.filter(v => matchesQuery('bcsche112 chemistry lab video expt ' + v.no + ' ' + v.title, q)).length : 0;
-      const tot = nHit + vHit;
-      return `<p class="sb-match-bar">Showing ${tot} match${tot === 1 ? '' : 'es'} for &ldquo;${h(drawerQuery.trim())}&rdquo;</p>`;
-    })() : '';
+    // Filtered Subject + Module view
+    const meta = getSubjectMeta(selectedSubj);
+    const slots = moduleSlotsFor(selectedSubj);
 
-    body.innerHTML = matchNote + html;
+    if (selectedMod !== 'ALL') {
+      const sl = slots.find(s => s.key === selectedMod);
+      if (!sl || sl.count === 0) {
+        body.innerHTML = `<div class="sb-empty-state">
+          <span class="sb-sdot miss" aria-hidden="true"></span>
+          <h3>No notes uploaded for ${h(sl ? sl.label : 'this module')} yet.</h3>
+          <p>When a PDF or note is uploaded to ${h(selectedSubj)}, this module flips from red to green automatically.</p>
+        </div>`;
+        return;
+      }
+      const parts = [];
+      if (sl.notes.length) {
+        parts.push(`<div class="sb-grp-block">
+          <div class="sb-grp-head"><span class="sb-grp-title"><span class="sb-sdot ok"></span>${h(sl.label)} (${sl.notes.length})</span></div>
+          <div class="sb-grp-list">${sl.notes.map(n => noteRowHtml(n, false)).join('')}</div>
+        </div>`);
+      }
+      if (sl.vids.length) {
+        parts.push(`<div class="sb-grp-block">
+          <div class="sb-grp-head">
+            <span class="sb-grp-title"><span class="sb-sdot ok"></span>BIET Chemistry Lab Videos (01–08)</span>
+            <a class="b sb-btn-sm" href="${h(CHEM_LAB_FOLDER)}" target="_blank" rel="noopener">${ICONS.ext}<span>Drive Folder</span></a>
+          </div>
+          <div class="sb-grp-list">${sl.vids.map(v => videoRowHtml(v, false)).join('')}</div>
+        </div>`);
+      }
+      body.innerHTML = parts.join('');
+      return;
+    }
+
+    // All Uploaded for selected subject
+    const filledSlots = slots.filter(s => s.count > 0);
+    if (!filledSlots.length) {
+      body.innerHTML = `<div class="sb-empty-state">
+        <span class="sb-sdot miss" aria-hidden="true"></span>
+        <h3>No notes uploaded for ${h(meta.name)} yet.</h3>
+        <p>${h(meta.code)} currently has 0 uploaded files. As soon as notes are added to Supabase, they appear here automatically.</p>
+      </div>`;
+      return;
+    }
+
+    body.innerHTML = filledSlots.map(sl => `
+      <div class="sb-grp-block">
+        <div class="sb-grp-head">
+          <span class="sb-grp-title"><span class="sb-sdot ok"></span>${h(sl.label)} (${sl.count})</span>
+          ${sl.vids.length ? `<a class="b sb-btn-sm" href="${h(CHEM_LAB_FOLDER)}" target="_blank" rel="noopener">${ICONS.ext}<span>Drive Folder</span></a>` : ''}
+        </div>
+        <div class="sb-grp-list">
+          ${sl.notes.map(n => noteRowHtml(n, false)).join('')}
+          ${sl.vids.map(v => videoRowHtml(v, false)).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderDrawerAll() {
+    renderSubjectPicker();
+    renderModulePicker();
+    renderSlotSummary();
+    renderDrawerBody();
   }
 
   // ---------- 4. Backend Auth / Progress Sync / Admin Upload (kept intact, UI hidden) ----------
@@ -679,7 +904,7 @@
     if (!isAdmin()) return showToast('Admin sign-in required.', 'err');
     const modal = ensureUploadModal();
     const sel = modal.querySelector('#sbUplSubj');
-    sel.innerHTML = getSubjectList().map(s => `<option value="${h(s.code)}" data-name="${h(s.name)}">${h(s.code)} — ${h(s.name)}</option>`).join('');
+    sel.innerHTML = getFlatSubjects().map(s => `<option value="${h(s.code)}" data-name="${h(s.name)}">${h(s.code)} — ${h(s.name)}</option>`).join('');
     modal.querySelector('#sbUplStatus').textContent = '';
     modal.hidden = false;
   }
@@ -724,7 +949,6 @@
     }
   }
 
-  // Keep auth helper accessible for future re-enable
   window.__ISE_PORTAL__ = { openLibrary, closeLibrary, signInWithGoogle, signOut, openAdminUpload };
 
   // ---------- 5. Wrap render() & Boot ----------
