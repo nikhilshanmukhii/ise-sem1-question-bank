@@ -6,16 +6,15 @@
  *           clean monochrome Download + outlined View/Watch buttons, zero clutter dots.
  *   Part 2: "Files" | "Status" toggle with 5×5 coverage matrix (green/red dots, tooltip,
  *           click cell to jump straight to that Subject + Module in Files view).
- *   Part 3: Owner-only Email+Password Sign-In & direct Upload Resource form inside
- *           the Library drawer (PDF, PPTX, DOCX, IMG, ZIP up to 50 MB, or External Link)
- *           + owner-only Delete button (DB row + Storage object). Anon key only.
+ *   Part 3: Direct Upload Resource form inside the Library drawer (no sign-in
+ *           required; PDF, PPTX, DOCX, IMG, ZIP up to 50 MB, or External Link)
+ *           + direct Delete button (DB row + Storage object). Anon key only.
  */
 (function () {
   'use strict';
 
   const SUPABASE_URL = "https://wvcbtaeeplsddnuhtbyb.supabase.co";
   const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2Y2J0YWVlcGxzZGRudWh0YnliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3MDQ3NDMsImV4cCI6MjExMzI4MDc0M30.XGgey_GhRSTJZ9T-5jdoD5psq-gpm4VgRYLhWB2vm0w";
-  const OWNER_EMAIL = 'nikhil.shanmukhii@gmail.com';
   const MAX_FILE_BYTES = 50 * 1024 * 1024; // 50 MB
 
   const CHEM_LAB_CODE = 'BCSCHE112';
@@ -116,14 +115,10 @@
   let selectedSubj = 'BCSCHE112';
   let selectedSection = 'ALL'; // 'ALL' | '1'..'5' | 'lab' | 'syllabus' | 'others'
   let drawerQuery = '';
-  let currentUser = null;
-  let authPanelOpen = false;
   let uploadMode = 'file'; // 'file' | 'link'
   let uploadAccOpen = false;
   let uploadSem = 'sem1_c_cycle';
   let toastTimer = null;
-
-  const isOwner = () => !!(currentUser && String(currentUser.email || '').toLowerCase() === OWNER_EMAIL);
 
   function showToast(msg, kind) {
     let el = document.getElementById('sbToast');
@@ -395,7 +390,7 @@
       `;
     }
 
-    if (allowDelete && isOwner() && n.id) {
+    if (allowDelete && n.id) {
       actions += `<button type="button" class="sb-act-btn del" data-sb-del="${h(n.id)}" title="Delete resource" aria-label="Delete ${h(title)}">${ICONS.trash}</button>`;
     }
 
@@ -512,7 +507,6 @@
     selectedSection = 'ALL';
     drawerView = 'files';
     drawerQuery = '';
-    authPanelOpen = false;
 
     const si = root.querySelector('#sbDrawerSearch');
     const clr = root.querySelector('#sbDrawerSearchClr');
@@ -549,26 +543,17 @@
   function renderDrawerHeaderActs() {
     const el = document.getElementById('sbDrHeaderActs');
     if (!el) return;
-    const uploadActive = isOwner() ? uploadAccOpen : authPanelOpen;
     el.innerHTML = `
-      ${isOwner()
-        ? `<button type="button" class="sb-hdr-btn${uploadActive ? ' on' : ''}" id="sbUploadToggle">${ICONS.plus}<span>Upload</span></button>
-           <button type="button" class="sb-hdr-btn" id="sbSignOutBtn">Sign Out</button>`
-        : `<button type="button" class="sb-hdr-btn${uploadActive ? ' on' : ''}" id="sbUploadToggle">${ICONS.plus}<span>Upload</span></button>`}
+      <button type="button" class="sb-hdr-btn${uploadAccOpen ? ' on' : ''}" id="sbUploadToggle">${ICONS.plus}<span>Upload</span></button>
       <button type="button" class="sb-close-btn" id="sbCloseBtn" aria-label="Close Library">${ICONS.close}</button>
     `;
     el.querySelector('#sbCloseBtn').onclick = closeLibrary;
     el.querySelector('#sbUploadToggle').onclick = () => {
-      if (isOwner()) {
-        uploadAccOpen = !uploadAccOpen;
-        uploadSem = activeCycle;
-      } else {
-        authPanelOpen = !authPanelOpen;
-      }
+      uploadAccOpen = !uploadAccOpen;
+      if (uploadAccOpen) uploadSem = activeCycle;
       renderDrawerHeaderActs();
       renderDrawerBody();
     };
-    el.querySelector('#sbSignOutBtn')?.addEventListener('click', handleOwnerSignOut);
   }
 
   function renderSemToggle() {
@@ -637,132 +622,71 @@
     `;
   }
 
-  // ---------- 7. Owner Sign-In, Upload Form & Delete Logic ----------
+  // ---------- 7. Direct Upload Resource Form & Delete Logic (no sign-in gate) ----------
   function ownerPanelHtml() {
-    if (!isOwner() && authPanelOpen) {
-      return `<section class="sb-auth-panel" id="sbAuthPanel">
-        <div class="sb-auth-head">
-          <h3>Owner Sign-In</h3>
-          <button type="button" class="sb-hdr-btn" id="sbAuthClose">Cancel</button>
-        </div>
-        <p class="sb-auth-sub">Sign in with your owner email and password to upload or delete notes. Reading stays 100% open to everyone.</p>
-        <form class="sb-form" id="sbSignInForm">
-          <label class="sb-field">Email
-            <input class="sb-input" id="sbLoginEmail" type="email" value="${h(OWNER_EMAIL)}" autocomplete="username" required>
+    if (!uploadAccOpen) return '';
+
+    const semSubs = getSubjectsForCycle(uploadSem);
+    const activeUploadSubj = semSubs.some(s => s.code === selectedSubj) ? selectedSubj : (semSubs[0]?.code || '');
+    const secOpts = [1, 2, 3, 4, 5].map(num => `<option value="${num}">${h(sectionLabelFor(activeUploadSubj, String(num)))}</option>`).join('')
+      + `<optgroup label="Other Sections">`
+      + OTHER_SECTIONS.map(sec => `<option value="${sec.key}">${h(sec.label)}</option>`).join('')
+      + `</optgroup>`;
+
+    return `<details class="sb-upload-acc" id="sbUploadAcc" open>
+      <summary>
+        <span>Upload Resource</span>
+        <span class="sb-grp-cnt">Direct upload</span>
+      </summary>
+      <div class="sb-upload-body">
+        <form class="sb-form" id="sbUploadForm">
+          <div class="sb-form-2">
+            <label class="sb-field">Semester
+              <select class="sb-input" id="sbUpSem">
+                ${getCycleKeys().map(ck => `<option value="${h(ck)}"${ck === uploadSem ? ' selected' : ''}>${h(getCycleShort(ck))}</option>`).join('')}
+              </select>
+            </label>
+            <label class="sb-field">Subject
+              <select class="sb-input" id="sbUpSubj" required>
+                ${semSubs.map(s => `<option value="${h(s.code)}" data-name="${h(s.name)}"${s.code === activeUploadSubj ? ' selected' : ''}>${h(s.name)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <label class="sb-field">Section
+            <select class="sb-input" id="sbUpSection" required>${secOpts}</select>
           </label>
-          <label class="sb-field">Password
-            <input class="sb-input" id="sbLoginPass" type="password" placeholder="Enter password" autocomplete="current-password" required>
+          <div class="sb-mode-seg" role="group" aria-label="Resource type">
+            <button type="button" class="sb-mode-btn${uploadMode === 'file' ? ' on' : ''}" data-sb-upmode="file">Upload File</button>
+            <button type="button" class="sb-mode-btn${uploadMode === 'link' ? ' on' : ''}" data-sb-upmode="link">External Link</button>
+          </div>
+          ${uploadMode === 'file'
+            ? `<label class="sb-field">File (PDF, PPTX, DOCX, PNG/JPG/WEBP, ZIP — max 50 MB)
+                <input class="sb-file-input" id="sbUpFile" type="file" accept=".pdf,.pptx,.ppt,.docx,.doc,.png,.jpg,.jpeg,.webp,.zip,application/zip,application/x-zip-compressed" required>
+              </label>`
+            : `<label class="sb-field">External URL (Google Drive, YouTube, etc.)
+                <input class="sb-input" id="sbUpUrl" type="url" placeholder="https://drive.google.com/..." required>
+              </label>`}
+          <label class="sb-field">Title (auto-filled from filename if left blank)
+            <input class="sb-input" id="sbUpTitle" type="text" placeholder="e.g. Module 2 — Sensors and Corrosion Notes">
           </label>
-          <p class="sb-prog-msg" id="sbAuthMsg" role="status"></p>
+          <p class="sb-prog-msg" id="sbUpMsg" role="status"></p>
           <div class="sb-form-acts">
-            <span></span>
-            <button type="submit" class="sb-submit-btn" id="sbLoginSubmit">Sign In</button>
+            <span class="sb-grp-cnt">${uploadMode === 'file' ? 'Bucket: study-pdfs' : 'Saved to study_notes'}</span>
+            <button type="submit" class="sb-submit-btn" id="sbUpSubmit">${uploadMode === 'file' ? 'Upload &amp; Publish' : 'Add Link'}</button>
           </div>
         </form>
-      </section>`;
-    }
-
-    if (isOwner()) {
-      const semSubs = getSubjectsForCycle(uploadSem);
-      const activeUploadSubj = semSubs.some(s => s.code === selectedSubj) ? selectedSubj : (semSubs[0]?.code || '');
-      const secOpts = [1, 2, 3, 4, 5].map(num => `<option value="${num}">${h(sectionLabelFor(activeUploadSubj, String(num)))}</option>`).join('')
-        + `<optgroup label="Other Sections">`
-        + OTHER_SECTIONS.map(sec => `<option value="${sec.key}">${h(sec.label)}</option>`).join('')
-        + `</optgroup>`;
-
-      return `<details class="sb-upload-acc" id="sbUploadAcc"${uploadAccOpen ? ' open' : ''}>
-        <summary>
-          <span>Upload Resource</span>
-          <span class="sb-grp-cnt">${h(currentUser.email)}</span>
-        </summary>
-        <div class="sb-upload-body">
-          <form class="sb-form" id="sbUploadForm">
-            <div class="sb-form-2">
-              <label class="sb-field">Semester
-                <select class="sb-input" id="sbUpSem">
-                  ${getCycleKeys().map(ck => `<option value="${h(ck)}"${ck === uploadSem ? ' selected' : ''}>${h(getCycleShort(ck))}</option>`).join('')}
-                </select>
-              </label>
-              <label class="sb-field">Subject
-                <select class="sb-input" id="sbUpSubj" required>
-                  ${semSubs.map(s => `<option value="${h(s.code)}" data-name="${h(s.name)}"${s.code === activeUploadSubj ? ' selected' : ''}>${h(s.name)}</option>`).join('')}
-                </select>
-              </label>
-            </div>
-            <label class="sb-field">Section
-              <select class="sb-input" id="sbUpSection" required>${secOpts}</select>
-            </label>
-            <div class="sb-mode-seg" role="group" aria-label="Resource type">
-              <button type="button" class="sb-mode-btn${uploadMode === 'file' ? ' on' : ''}" data-sb-upmode="file">Upload File</button>
-              <button type="button" class="sb-mode-btn${uploadMode === 'link' ? ' on' : ''}" data-sb-upmode="link">External Link</button>
-            </div>
-            ${uploadMode === 'file'
-              ? `<label class="sb-field">File (PDF, PPTX, DOCX, PNG/JPG/WEBP, ZIP — max 50 MB)
-                  <input class="sb-file-input" id="sbUpFile" type="file" accept=".pdf,.pptx,.ppt,.docx,.doc,.png,.jpg,.jpeg,.webp,.zip,application/zip,application/x-zip-compressed" required>
-                </label>`
-              : `<label class="sb-field">External URL (Google Drive, YouTube, etc.)
-                  <input class="sb-input" id="sbUpUrl" type="url" placeholder="https://drive.google.com/..." required>
-                </label>`}
-            <label class="sb-field">Title (auto-filled from filename if left blank)
-              <input class="sb-input" id="sbUpTitle" type="text" placeholder="e.g. Module 2 — Sensors and Corrosion Notes">
-            </label>
-            <p class="sb-prog-msg" id="sbUpMsg" role="status"></p>
-            <div class="sb-form-acts">
-              <span class="sb-grp-cnt">${uploadMode === 'file' ? 'Bucket: study-pdfs' : 'Saved to study_notes'}</span>
-              <button type="submit" class="sb-submit-btn" id="sbUpSubmit">${uploadMode === 'file' ? 'Upload &amp; Publish' : 'Add Link'}</button>
-            </div>
-          </form>
-        </div>
-      </details>`;
-    }
-
-    return '';
+      </div>
+    </details>`;
   }
 
   function wireOwnerPanelEvents(container) {
-    container.querySelector('#sbAuthClose')?.addEventListener('click', () => {
-      authPanelOpen = false;
-      renderDrawerHeaderActs();
-      renderDrawerBody();
-    });
-
-    container.querySelector('#sbSignInForm')?.addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!sb) return showToast('Supabase unavailable.', 'err');
-      const email = container.querySelector('#sbLoginEmail').value.trim();
-      const password = container.querySelector('#sbLoginPass').value;
-      const msg = container.querySelector('#sbAuthMsg');
-      const btn = container.querySelector('#sbLoginSubmit');
-      btn.disabled = true;
-      msg.textContent = 'Signing in...';
-      try {
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        currentUser = data.user;
-        if (!isOwner()) {
-          await sb.auth.signOut();
-          currentUser = null;
-          throw new Error('Only the portal owner account can upload.');
-        }
-        authPanelOpen = false;
-        uploadAccOpen = true;
-        uploadSem = activeCycle;
-        showToast('Signed in as owner.');
-        renderDrawerHeaderActs();
-        renderDrawerBody();
-      } catch (err) {
-        msg.textContent = err.message || 'Sign-in failed.';
-        showToast(err.message || 'Sign-in failed.', 'err');
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
     const acc = container.querySelector('#sbUploadAcc');
     if (acc) {
       acc.addEventListener('toggle', () => {
-        uploadAccOpen = acc.open;
-        renderDrawerHeaderActs();
+        if (!acc.open) {
+          uploadAccOpen = false;
+          renderDrawerHeaderActs();
+        }
       });
     }
 
@@ -800,7 +724,7 @@
 
     container.querySelector('#sbUploadForm')?.addEventListener('submit', async e => {
       e.preventDefault();
-      if (!sb || !isOwner() || !currentUser) return showToast('Owner sign-in required.', 'err');
+      if (!sb) return showToast('Supabase unavailable.', 'err');
       const semSel = container.querySelector('#sbUpSem');
       const subjSel = container.querySelector('#sbUpSubj');
       const secSel = container.querySelector('#sbUpSection');
@@ -868,7 +792,7 @@
           file_path,
           file_url,
           file_size_bytes,
-          uploaded_by: currentUser.id,
+          uploaded_by: null,
         });
         if (dbErr) throw dbErr;
 
@@ -876,7 +800,7 @@
         showToast(`Published "${title}" to ${subject_name}.`);
         activeCycle = semSel.value;
         selectedSubj = subject_code;
-        selectedSection = isMod ? secVal : secVal;
+        selectedSection = secVal;
         uploadAccOpen = false;
         await loadNotes();
       } catch (err) {
@@ -888,19 +812,8 @@
     });
   }
 
-  async function handleOwnerSignOut() {
-    if (!sb) return;
-    await sb.auth.signOut();
-    currentUser = null;
-    authPanelOpen = false;
-    uploadAccOpen = false;
-    showToast('Signed out.');
-    renderDrawerHeaderActs();
-    renderDrawerBody();
-  }
-
   async function handleDeleteNote(id) {
-    if (!sb || !isOwner()) return;
+    if (!sb) return;
     const row = notes.find(n => n.id === id);
     if (!row) return;
     if (!window.confirm(`Delete "${cleanTitle(row.title)}" from the Library?`)) return;
@@ -1217,21 +1130,6 @@
     renderHeaderControls();
     hookRender();
     renderSubjectDashboardStrips();
-
-    if (sb) {
-      const { data } = await sb.auth.getSession();
-      if (data && data.session && data.session.user) {
-        currentUser = data.session.user;
-      }
-      sb.auth.onAuthStateChange((_event, session) => {
-        currentUser = session ? session.user : null;
-        if (drawerOpen) {
-          renderDrawerHeaderActs();
-          renderDrawerBody();
-        }
-      });
-    }
-
     await loadNotes();
   }
 
