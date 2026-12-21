@@ -5,6 +5,7 @@
 node_modules/
 scratch/
 resources/
+staging/versions/
 supabase/.temp/
 
 .vercel
