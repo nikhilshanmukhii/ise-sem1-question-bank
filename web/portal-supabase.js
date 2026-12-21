@@ -115,10 +115,358 @@
   let selectedSubj = 'BCSCHE112';
   let selectedSection = 'ALL'; // 'ALL' | '1'..'5' | 'lab' | 'syllabus' | 'others'
   let drawerQuery = '';
-  let uploadMode = 'file'; // 'file' | 'link'
+  let uploadMode = 'file'; // 'file' | 'link' | 'bulk'
   let uploadAccOpen = false;
   let uploadSem = 'sem1_c_cycle';
+  let bulkState = null; // { zipName, items: [...], readyCount, dupCount, overCount, ignoredCount, busy, doneText, error, progressPct, progressLabel }
+  let jszipPromise = null;
   let toastTimer = null;
+
+  const JSZIP_CDN = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
+  const MIME_BY_EXT = {
+    pdf: 'application/pdf',
+    pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+    ppt: 'application/vnd.ms-powerpoint',
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    doc: 'application/msword',
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    png: 'image/png',
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    webp: 'image/webp',
+    gif: 'image/gif',
+    zip: 'application/zip',
+    txt: 'text/plain',
+  };
+
+  function loadJSZip() {
+    if (window.JSZip) return Promise.resolve(window.JSZip);
+    if (jszipPromise) return jszipPromise;
+    jszipPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = JSZIP_CDN;
+      s.async = true;
+      s.onload = () => window.JSZip ? resolve(window.JSZip) : reject(new Error('JSZip failed to initialize.'));
+      s.onerror = () => { jszipPromise = null; reject(new Error('Could not load JSZip from CDN.')); };
+      document.head.appendChild(s);
+    });
+    return jszipPromise;
+  }
+
+  function normPath(p) {
+    return String(p || '').replace(/\\/g, '/').replace(/^\.\//, '').replace(/^\/+/, '').trim();
+  }
+
+  function inferCycleFromText(str, fallbackCycle) {
+    const t = String(str || '').toLowerCase();
+    if (/2nd[\s_-]*sem|sem[\s_-]*2|p[\s_-]*cycle/.test(t)) return 'sem2_p_cycle';
+    if (/1st[\s_-]*sem|sem[\s_-]*1|c[\s_-]*cycle/.test(t)) return 'sem1_c_cycle';
+    return fallbackCycle || 'sem1_c_cycle';
+  }
+
+  function mapSubjectFromManifestOrPath(subjectCode, subjectName, pathStr, fallbackCycle) {
+    const allSubs = getAllSubjectsFlat();
+    const codeClean = String(subjectCode || '').trim().toUpperCase();
+    if (codeClean) {
+      const byCode = allSubs.find(s => s.code.toUpperCase() === codeClean);
+      if (byCode) return { code: byCode.code, name: byCode.name, cycle: byCode.cycle };
+      return { code: codeClean, name: displayNameFor(codeClean, subjectName || codeClean), cycle: fallbackCycle };
+    }
+    const nameClean = String(subjectName || '').trim().toLowerCase();
+    if (nameClean) {
+      const byName = allSubs.find(s => s.name.toLowerCase() === nameClean || s.rawName.toLowerCase() === nameClean);
+      if (byName) return { code: byName.code, name: byName.name, cycle: byName.cycle };
+    }
+    const hay = String(pathStr || '').toLowerCase();
+    const codeMatch = allSubs.find(s => hay.includes(s.code.toLowerCase()));
+    if (codeMatch) return { code: codeMatch.code, name: codeMatch.name, cycle: codeMatch.cycle };
+    const rules = [
+      { re: /\b(bcsmat111|math(?:s|ematics)?[\s_-]*(?:1|i)|calculus|linear[\s_-]*algebra|vector)\b/i, code: 'BCSMAT111' },
+      { re: /\b(bcsche112|chem(?:istry)?|corrosion|polymer|e[\s_-]*waste|energy[\s_-]*device)\b/i, code: 'BCSCHE112' },
+      { re: /\b(bcspsc115|bcspsl116|bpops|pic|c[\s_-]*prog(?:ramming)?|pointer)\b/i, code: 'BCSPSC115' },
+      { re: /\b(bfyetc113|machine[\s_-]*intelligence|prompt[\s_-]*eng|robotics|\bai\b)\b/i, code: 'BFYETC113' },
+      { re: /\b(becesc114|ece|electronics|oscillator|amplifier|op[\s_-]*amp|modulation)\b/i, code: 'BECESC114' },
+      { re: /\b(bcsmat211|math(?:s|ematics)?[\s_-]*(?:2|ii)|interpolat|numerical)\b/i, code: 'BCSMAT211' },
+      { re: /\b(bcsphy212|phys(?:ics)?|quantum|semiconductor)\b/i, code: 'BCSPHY212' },
+      { re: /\b(beeesc214|eee|electrical|three[\s_-]*phase|dc[\s_-]*circuit)\b/i, code: 'BEEESC214' },
+      { re: /\b(bcscad213|caed|orthographic|cad)\b/i, code: 'BCSCAD213' },
+      { re: /\b(bcsplc215p|python|tuple)\b/i, code: 'BCSPLC215P' },
+    ];
+    for (const r of rules) {
+      if (r.re.test(hay)) {
+        const meta = getSubjectMeta(r.code);
+        return { code: meta.code, name: meta.name, cycle: cycleForSubjectCode(meta.code) };
+      }
+    }
+    const defList = getSubjectsForCycle(fallbackCycle);
+    const fb = defList.find(s => s.code === selectedSubj) || defList[0] || { code: 'BCSPSC115', name: 'C Programming', cycle: fallbackCycle };
+    return { code: fb.code, name: fb.name, cycle: fb.cycle || fallbackCycle };
+  }
+
+  function mapSectionFromString(sectionStr, pathStr) {
+    const s = String(sectionStr || '').trim().toLowerCase();
+    if (s) {
+      const m = s.match(/^(?:module|mod|m)[\s._:-]*([1-5])(?:\b|$)/i);
+      if (m) return m[1];
+      if (/lab|manual|record|video|practical/.test(s)) return 'lab';
+      if (/syllabus|textbook|text[\s_-]*book|reference/.test(s)) return 'syllabus';
+      if (/other|question[\s_-]*bank|qb|model/.test(s)) return 'others';
+    }
+    const p = String(pathStr || '').toLowerCase();
+    if (/(?:^|\/)(?:lab[\s_-]*manuals?|labs?|lab[\s_-]*records?|bcspsl)/.test(p) || /lab[\s_-]*manual|lab[\s_-]*record|bcspsl/i.test(p)) return 'lab';
+    if (/(?:^|\/)(?:syllabus|textbooks?|references?)/.test(p) || /syllabus|textbook/i.test(p)) return 'syllabus';
+    if (/question[\s_-]*bank|questionbank|model[\s_-]*paper/i.test(p)) return 'others';
+    const pm = p.match(/(?:^|[^a-z0-9])(?:module|mod|m)[\s._-]*([1-5])(?:$|[^0-9])/i);
+    if (pm) return pm[1];
+    return 'others';
+  }
+
+  function existingFileKeySet() {
+    const pathSet = new Set();
+    const tripleSet = new Set();
+    for (const n of notes) {
+      const fp = normPath(n.file_path).toLowerCase();
+      if (fp) pathSet.add(fp);
+      const rawName = (fp.split('/').pop() || '').replace(/^\d{10,}_/, '');
+      if (rawName) {
+        tripleSet.add(`${String(n.subject_code || '').toUpperCase()}|${resolveSection(n)}|${rawName}`);
+      }
+    }
+    return { pathSet, tripleSet };
+  }
+
+  async function inspectBulkZip(file) {
+    bulkState = { zipName: file.name, items: [], readyCount: 0, dupCount: 0, overCount: 0, ignoredCount: 0, busy: true, doneText: '', error: '', progressPct: 0, progressLabel: 'Reading ZIP archive...' };
+    renderDrawerBody();
+    try {
+      const JSZip = await loadJSZip();
+      const zip = await JSZip.loadAsync(file);
+      const allEntries = Object.values(zip.files);
+
+      // Find optional manifest.json at ZIP root (or inside a single top-level wrapper folder)
+      let manifest = null;
+      let manifestPrefix = '';
+      const manifestEntry = allEntries.find(e => {
+        if (e.dir) return false;
+        const np = normPath(e.name);
+        if (np.startsWith('__MACOSX/')) return false;
+        return np.toLowerCase() === 'manifest.json' || /^[^/]+\/manifest\.json$/i.test(np);
+      });
+      if (manifestEntry) {
+        try {
+          const txt = await manifestEntry.async('string');
+          manifest = JSON.parse(txt);
+          const np = normPath(manifestEntry.name);
+          const slash = np.lastIndexOf('/');
+          manifestPrefix = slash !== -1 ? np.slice(0, slash + 1) : '';
+        } catch (mErr) {
+          throw new Error('Invalid manifest.json: ' + (mErr.message || mErr));
+        }
+      }
+
+      const manifestByPath = new Map();
+      if (manifest && Array.isArray(manifest.files)) {
+        for (const mf of manifest.files) {
+          if (mf && mf.path) {
+            manifestByPath.set(normPath(mf.path).toLowerCase(), mf);
+          }
+        }
+      }
+      const manifestCycle = manifest && manifest.semester
+        ? inferCycleFromText(manifest.semester, uploadSem)
+        : uploadSem;
+
+      const { pathSet, tripleSet } = existingFileKeySet();
+      const seenInBatch = new Set();
+      const items = [];
+      let ignoredCount = 0;
+      let readyCount = 0;
+      let dupCount = 0;
+      let overCount = 0;
+
+      for (const entry of allEntries) {
+        if (entry.dir) continue;
+        const fullPath = normPath(entry.name);
+        const baseName = fullPath.split('/').pop() || '';
+        const lowerBase = baseName.toLowerCase();
+
+        if (!baseName || fullPath.startsWith('__MACOSX/') || lowerBase === '.ds_store' || lowerBase === 'thumbs.db' || lowerBase === 'upload_guide.txt' || lowerBase === 'manifest.json') {
+          ignoredCount++;
+          continue;
+        }
+
+        const relPath = (manifestPrefix && fullPath.startsWith(manifestPrefix))
+          ? fullPath.slice(manifestPrefix.length)
+          : fullPath;
+        const mf = manifestByPath.get(normPath(relPath).toLowerCase()) || manifestByPath.get(fullPath.toLowerCase()) || null;
+
+        const cycle = mf && mf.semester
+          ? inferCycleFromText(mf.semester, manifestCycle)
+          : inferCycleFromText(relPath, manifestCycle);
+        const subj = mapSubjectFromManifestOrPath(mf && mf.subject_code, mf && mf.subject_name, relPath, cycle);
+        const secKey = mapSectionFromString(mf && mf.section, relPath);
+        const isMod = /^[1-5]$/.test(secKey);
+        const module_no = isMod ? Number(secKey) : 6;
+        const sectionSlug = isMod ? `module-${secKey}` : (OTHER_SECTIONS.find(s => s.key === secKey)?.slug || 'others');
+        const sectionLabel = isMod ? `Module ${secKey}` : (OTHER_SECTIONS.find(s => s.key === secKey)?.label || 'Others');
+
+        const cleanFile = safeFilename(baseName);
+        const rawTitle = (mf && mf.title)
+          ? mf.title
+          : baseName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+        const title = cleanTitle(rawTitle) || cleanFile;
+
+        // Size from ZIP metadata (uncompressedSize) when available
+        const sizeBytes = Number(entry._data && entry._data.uncompressedSize) || 0;
+        const tripleKey = `${subj.code.toUpperCase()}|${secKey}|${cleanFile.toLowerCase()}`;
+        const plainFilePath = `${subj.code}/${cleanFile}`.toLowerCase();
+
+        let status = 'ready';
+        if (sizeBytes > MAX_FILE_BYTES) {
+          status = 'oversized';
+          overCount++;
+        } else if (tripleSet.has(tripleKey) || pathSet.has(plainFilePath) || seenInBatch.has(tripleKey)) {
+          status = 'duplicate';
+          dupCount++;
+        } else {
+          seenInBatch.add(tripleKey);
+          readyCount++;
+        }
+
+        items.push({
+          entry,
+          fullPath,
+          baseName,
+          cleanFile,
+          title,
+          sizeBytes,
+          cycle: subj.cycle || cycle,
+          subject_code: subj.code,
+          subject_name: subj.name,
+          secKey,
+          module_no,
+          sectionSlug,
+          sectionLabel,
+          status,
+          tripleKey,
+        });
+      }
+
+      bulkState = {
+        zipName: file.name,
+        hasManifest: !!manifest,
+        items,
+        readyCount,
+        dupCount,
+        overCount,
+        ignoredCount,
+        busy: false,
+        doneText: '',
+        error: items.length === 0 ? 'No uploadable files found in this ZIP.' : '',
+        progressPct: 0,
+        progressLabel: '',
+      };
+    } catch (err) {
+      bulkState = {
+        zipName: file.name,
+        hasManifest: false,
+        items: [],
+        readyCount: 0,
+        dupCount: 0,
+        overCount: 0,
+        ignoredCount: 0,
+        busy: false,
+        doneText: '',
+        error: err.message || 'Could not read ZIP file.',
+        progressPct: 0,
+        progressLabel: '',
+      };
+    }
+    renderDrawerBody();
+  }
+
+  async function runBulkUpload() {
+    if (!sb || !bulkState || bulkState.busy) return;
+    const readyItems = bulkState.items.filter(i => i.status === 'ready');
+    if (!readyItems.length) return;
+
+    bulkState.busy = true;
+    bulkState.error = '';
+    bulkState.doneText = '';
+    let uploaded = 0;
+    let skipped = bulkState.dupCount + bulkState.overCount;
+    let failed = 0;
+    const errors = [];
+
+    const updateProgress = (text, pct) => {
+      bulkState.progressLabel = text;
+      bulkState.progressPct = pct;
+      const msgEl = document.getElementById('sbUpMsg');
+      const barEl = document.querySelector('#sbBulkPbar > i');
+      if (msgEl) msgEl.textContent = text;
+      if (barEl) barEl.style.width = `${pct}%`;
+    };
+
+    const startBtn = document.getElementById('sbBulkStartBtn');
+    if (startBtn) startBtn.disabled = true;
+
+    for (let i = 0; i < readyItems.length; i++) {
+      const it = readyItems[i];
+      const idx = i + 1;
+      const pct = Math.round((i / readyItems.length) * 100);
+      updateProgress(`Uploading ${idx} / ${readyItems.length} — ${it.baseName}`, pct);
+
+      try {
+        const blob = await it.entry.async('blob');
+        if (blob.size > MAX_FILE_BYTES) {
+          it.status = 'oversized';
+          skipped++;
+          continue;
+        }
+        const ext = extOf(it.baseName);
+        const contentType = MIME_BY_EXT[ext] || blob.type || 'application/octet-stream';
+        const semSlug = getCycleSlug(it.cycle);
+        const subjectSlug = safeSlug(it.subject_code);
+        const file_path = `${semSlug}/${subjectSlug}/${it.sectionSlug}/${Date.now()}_${it.cleanFile}`;
+
+        const { error: upErr } = await sb.storage
+          .from('study-pdfs')
+          .upload(file_path, blob, { upsert: false, contentType });
+        if (upErr) throw upErr;
+
+        const { data: urlData } = sb.storage.from('study-pdfs').getPublicUrl(file_path);
+        const { error: dbErr } = await sb.from('study_notes').insert({
+          subject_code: it.subject_code,
+          subject_name: it.subject_name,
+          module_no: it.module_no,
+          title: it.title,
+          description: '',
+          file_path,
+          file_url: urlData.publicUrl,
+          file_size_bytes: blob.size,
+          uploaded_by: null,
+        });
+        if (dbErr) throw dbErr;
+
+        it.status = 'uploaded';
+        uploaded++;
+      } catch (err) {
+        it.status = 'failed';
+        failed++;
+        errors.push(`${it.baseName}: ${err.message || err}`);
+      }
+    }
+
+    const summary = `Uploaded ${uploaded}, Skipped ${skipped}, Failed ${failed}`;
+    bulkState.busy = false;
+    bulkState.progressPct = 100;
+    bulkState.progressLabel = summary;
+    bulkState.doneText = summary;
+    if (errors.length) bulkState.error = errors.slice(0, 3).join(' | ');
+    showToast(summary, failed > 0 ? 'err' : 'ok');
+
+    await loadNotes();
+  }
 
   function showToast(msg, kind) {
     let el = document.getElementById('sbToast');
@@ -633,13 +981,56 @@
       + OTHER_SECTIONS.map(sec => `<option value="${sec.key}">${h(sec.label)}</option>`).join('')
       + `</optgroup>`;
 
-    return `<details class="sb-upload-acc" id="sbUploadAcc" open>
-      <summary>
-        <span>Upload Resource</span>
-        <span class="sb-grp-cnt">Direct upload</span>
-      </summary>
-      <div class="sb-upload-body">
-        <form class="sb-form" id="sbUploadForm">
+    const modeSeg = `<div class="sb-mode-seg" role="group" aria-label="Resource type">
+            <button type="button" class="sb-mode-btn${uploadMode === 'file' ? ' on' : ''}" data-sb-upmode="file">Upload File</button>
+            <button type="button" class="sb-mode-btn${uploadMode === 'link' ? ' on' : ''}" data-sb-upmode="link">External Link</button>
+            <button type="button" class="sb-mode-btn${uploadMode === 'bulk' ? ' on' : ''}" data-sb-upmode="bulk">Bulk ZIP Import</button>
+          </div>`;
+
+    let bodyHtml = '';
+    if (uploadMode === 'bulk') {
+      const bs = bulkState;
+      const previewHtml = bs ? `
+        <div class="sb-bulk-summary">
+          <div class="sb-bulk-stats">
+            ${bs.busy && !bs.items.length
+              ? h(bs.progressLabel || 'Reading ZIP archive...')
+              : `${bs.readyCount} file${bs.readyCount === 1 ? '' : 's'} ready · ${bs.dupCount} duplicate${bs.dupCount === 1 ? '' : 's'} skipped${bs.overCount ? ` · ${bs.overCount} over 50 MB` : ''}${bs.hasManifest ? ' · manifest.json' : ''}`}
+          </div>
+          ${bs.items.length ? `<div class="sb-bulk-list">${bs.items.slice(0, 60).map(it => {
+            const tagCls = it.status === 'uploaded' || it.status === 'ready' ? 'ok' : (it.status === 'failed' || it.status === 'oversized' ? 'err' : '');
+            const tagTxt = it.status === 'ready' ? 'Ready' : it.status === 'duplicate' ? 'Duplicate' : it.status === 'oversized' ? '>50 MB' : it.status === 'uploaded' ? 'Done' : 'Failed';
+            return `<div class="sb-bulk-item${it.status === 'duplicate' || it.status === 'oversized' ? ' skip' : ''}">
+              <span class="sb-bulk-item-l">
+                <span class="sb-bulk-item-t">${h(it.title)}</span>
+                <span class="sb-bulk-item-m">${h(it.subject_code)} · ${h(it.sectionLabel)}${it.sizeBytes ? ' · ' + fmtBytes(it.sizeBytes) : ''}</span>
+              </span>
+              <span class="sb-bulk-tag ${tagCls}">${tagTxt}</span>
+            </div>`;
+          }).join('')}${bs.items.length > 60 ? `<div class="sb-bulk-item-m">+ ${bs.items.length - 60} more files in archive</div>` : ''}</div>` : ''}
+          ${(bs.busy || bs.progressPct > 0) ? `<div class="sb-pbar" id="sbBulkPbar"><i style="width:${bs.progressPct}%"></i></div>` : ''}
+        </div>
+      ` : '';
+
+      bodyHtml = `<div class="sb-form" id="sbBulkForm">
+        ${modeSeg}
+        <label class="sb-field">Default Semester (used if not in manifest/folder path)
+          <select class="sb-input" id="sbUpSem">
+            ${getCycleKeys().map(ck => `<option value="${h(ck)}"${ck === uploadSem ? ' selected' : ''}>${h(getCycleShort(ck))}</option>`).join('')}
+          </select>
+        </label>
+        <label class="sb-field">Select .zip archive (no cap on ZIP size; 50 MB max per extracted file)
+          <input class="sb-file-input" id="sbBulkZipInput" type="file" accept=".zip,application/zip,application/x-zip-compressed"${bs && bs.busy ? ' disabled' : ''}>
+        </label>
+        ${previewHtml}
+        <p class="sb-prog-msg" id="sbUpMsg" role="status">${h(bs ? (bs.error || bs.doneText || bs.progressLabel || '') : '')}</p>
+        <div class="sb-form-acts">
+          <span class="sb-grp-cnt">${bs && bs.zipName ? h(bs.zipName) : 'Auto-routes via manifest.json or folder path'}</span>
+          <button type="button" class="sb-submit-btn" id="sbBulkStartBtn"${!bs || bs.busy || bs.readyCount === 0 ? ' disabled' : ''}>Start Bulk Upload</button>
+        </div>
+      </div>`;
+    } else {
+      bodyHtml = `<form class="sb-form" id="sbUploadForm">
           <div class="sb-form-2">
             <label class="sb-field">Semester
               <select class="sb-input" id="sbUpSem">
@@ -655,10 +1046,7 @@
           <label class="sb-field">Section
             <select class="sb-input" id="sbUpSection" required>${secOpts}</select>
           </label>
-          <div class="sb-mode-seg" role="group" aria-label="Resource type">
-            <button type="button" class="sb-mode-btn${uploadMode === 'file' ? ' on' : ''}" data-sb-upmode="file">Upload File</button>
-            <button type="button" class="sb-mode-btn${uploadMode === 'link' ? ' on' : ''}" data-sb-upmode="link">External Link</button>
-          </div>
+          ${modeSeg}
           ${uploadMode === 'file'
             ? `<label class="sb-field">File (PDF, PPTX, DOCX, PNG/JPG/WEBP, ZIP — max 50 MB)
                 <input class="sb-file-input" id="sbUpFile" type="file" accept=".pdf,.pptx,.ppt,.docx,.doc,.png,.jpg,.jpeg,.webp,.zip,application/zip,application/x-zip-compressed" required>
@@ -674,8 +1062,15 @@
             <span class="sb-grp-cnt">${uploadMode === 'file' ? 'Bucket: study-pdfs' : 'Saved to study_notes'}</span>
             <button type="submit" class="sb-submit-btn" id="sbUpSubmit">${uploadMode === 'file' ? 'Upload &amp; Publish' : 'Add Link'}</button>
           </div>
-        </form>
-      </div>
+        </form>`;
+    }
+
+    return `<details class="sb-upload-acc" id="sbUploadAcc" open>
+      <summary>
+        <span>Upload Resource</span>
+        <span class="sb-grp-cnt">Direct upload</span>
+      </summary>
+      <div class="sb-upload-body">${bodyHtml}</div>
     </details>`;
   }
 
@@ -708,10 +1103,18 @@
 
     container.querySelectorAll('[data-sb-upmode]').forEach(btn => {
       btn.onclick = () => {
+        if (bulkState && bulkState.busy) return;
         uploadMode = btn.dataset.sbUpmode;
         renderDrawerBody();
       };
     });
+
+    container.querySelector('#sbBulkZipInput')?.addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (f) inspectBulkZip(f);
+    });
+
+    container.querySelector('#sbBulkStartBtn')?.addEventListener('click', runBulkUpload);
 
     container.querySelector('#sbUpFile')?.addEventListener('change', e => {
       const f = e.target.files[0];
