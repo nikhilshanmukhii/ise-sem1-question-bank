@@ -1242,12 +1242,15 @@
     const subs = getSubjectsForCycle(activeCycle);
     let uploadedSlots = 0;
     const totalSlots = subs.length * 5;
+    const missingBySubj = [];
 
     const rowsHtml = subs.map(s => {
       const { mods } = sectionsForSubject(s.code);
+      const missingMods = [];
       const cells = mods.map(m => {
         const ok = m.count > 0;
         if (ok) uploadedSlots++;
+        else missingMods.push(`M${m.key}`);
         const tip = `${m.label} — ${ok ? `${m.count} file${m.count === 1 ? '' : 's'}` : 'Not uploaded yet'}`;
         return `<td class="sb-mx-cell">
           <button type="button" class="sb-mx-btn" data-sb-jump-subj="${h(s.code)}" data-sb-jump-mod="${h(m.key)}" title="${h(tip)}" aria-label="${h(s.name + ' ' + tip)}">
@@ -1255,6 +1258,9 @@
           </button>
         </td>`;
       }).join('');
+      if (missingMods.length) {
+        missingBySubj.push(`${s.name} (${missingMods.join(', ')})`);
+      }
       return `<tr>
         <td>
           <span class="sb-mx-subj" title="${h(s.name)}">${h(s.name)}</span>
@@ -1264,7 +1270,12 @@
       </tr>`;
     }).join('');
 
-    body.innerHTML = ownerPanelHtml() + `
+    const missingCount = totalSlots - uploadedSlots;
+    const missingStripHtml = missingCount > 0
+      ? `<div class="sb-missing-strip" role="status" aria-live="polite"><strong>Missing Modules (${missingCount}):</strong> ${h(missingBySubj.join(' · '))}</div>`
+      : `<div class="sb-missing-strip all-ok" role="status" aria-live="polite"><strong>Missing Modules (0):</strong> All modules uploaded.</div>`;
+
+    body.innerHTML = ownerPanelHtml() + missingStripHtml + `
       <div class="sb-matrix-card">
         <table class="sb-matrix" aria-label="Module upload status matrix">
           <thead>
