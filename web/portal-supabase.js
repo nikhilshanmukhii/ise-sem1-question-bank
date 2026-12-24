@@ -1,14 +1,9 @@
-/* ISE 1st-Year Question Bank & Notes Portal — Supabase Library & Owner Upload
+/* ISE 1st-Year Question Bank & Notes Portal — Full-Screen Library Dashboard
  * Project: ise-question-bank (ap-south-1 Mumbai, ref: wvcbtaeeplsddnuhtbyb)
  * Access: 100% open read for questions, notes, PDFs, ZIPs, and lab videos.
- * Features:
- *   Part 1: 2 stacked full-width native <select> dropdowns (Subject + Module/Section),
- *           clean monochrome Download + outlined View/Watch buttons, zero clutter dots.
- *   Part 2: "Files" | "Status" toggle with 5×5 coverage matrix (green/red dots, tooltip,
- *           click cell to jump straight to that Subject + Module in Files view).
- *   Part 3: Direct Upload Resource form inside the Library drawer (no sign-in
- *           required; PDF, PPTX, DOCX, IMG, ZIP up to 50 MB, or External Link)
- *           + direct Delete button (DB row + Storage object). Anon key only.
+ * Scope: Upgrades ONLY the Library view into a full-screen dashboard overlay
+ *        while leaving the original Question Bank homepage 100% untouched.
+ * Auth: Public anon key only (no sign-in gate for direct upload/delete).
  */
 (function () {
   'use strict';
@@ -30,97 +25,72 @@
     { no: '08', title: 'Estimation of Iron Rust (Potentiometry)', url: 'https://drive.google.com/file/d/1I3rXhNnKhAjfwkZbilRtyA2vY5ZpyEgO/view?usp=drivesdk' },
   ];
 
-  // Clean readable subject names for Dropdown 1 & Status table
+  // Clean human-readable names ONLY (codes remain strictly internal)
   const DISPLAY_NAMES = {
-    BCSMAT111: 'Mathematics – I',
-    BCSCHE112: 'Engineering Chemistry',
-    BCSPSC115: 'C Programming',
-    BFYETC113: 'AI / Machine Intelligence',
+    BCSMAT111: 'Maths – I',
+    BCSCHE112: 'Chemistry',
     BECESC114: 'Basic ECE',
-    BCSMAT211: 'Mathematics – II',
-    BCSPHY212: 'Engineering Physics',
-    BEEESC214: 'Basic Electrical (EEE)',
+    BFYETC113: 'AI',
+    BCSPSC115: 'C Programming',
+    BHSIDL118: 'IDT',
+    'Communicative English': 'English',
+    BCSMAT211: 'Maths – II',
+    BCSPHY212: 'Physics',
+    BEEESC214: 'Basic Electrical',
     BCSCAD213: 'CAED',
     BCSPLC215P: 'Python Programming',
   };
 
-  // Exactly three non-module sections required
-  const OTHER_SECTIONS = [
+  // Core subjects counted in the 5×5 module coverage matrix (19 / 25)
+  const CORE_SEM1_CODES = ['BCSMAT111', 'BCSCHE112', 'BECESC114', 'BFYETC113', 'BCSPSC115'];
+  // Preferred display order in the Left Subject Rail
+  const SEM1_ORDER = ['BCSMAT111', 'BCSCHE112', 'BECESC114', 'BFYETC113', 'BCSPSC115', 'BHSIDL118', 'Communicative English'];
+  // Supporting-only subjects (no misleading 0/5 module dots in Status Table)
+  const SUPPORTING_ONLY_CODES = new Set(['BHSIDL118']);
+
+  // Deterministic primary group order
+  const GROUP_ORDER = [
+    { key: '1', label: 'Module 1', isMod: true },
+    { key: '2', label: 'Module 2', isMod: true },
+    { key: '3', label: 'Module 3', isMod: true },
+    { key: '4', label: 'Module 4', isMod: true },
+    { key: '5', label: 'Module 5', isMod: true },
+    { key: 'lab', label: 'Lab Manuals & Videos', slug: 'lab-manuals-videos' },
+    { key: 'qb', label: 'Question Banks', slug: 'others' },
+    { key: 'exam', label: 'Exam Papers', slug: 'others' },
+    { key: 'syllabus', label: 'Syllabus & Others', slug: 'syllabus-textbooks' },
+  ];
+
+  // Upload form other-section options (keeps exact existing slugs)
+  const UPLOAD_OTHER_SECTIONS = [
     { key: 'lab', label: 'Lab Manuals & Videos', slug: 'lab-manuals-videos' },
     { key: 'syllabus', label: 'Syllabus & Textbooks', slug: 'syllabus-textbooks' },
     { key: 'others', label: 'Others', slug: 'others' },
   ];
 
+  const TYPE_CHIPS = [
+    { key: 'all', label: 'All' },
+    { key: 'notes', label: 'Notes' },
+    { key: 'ppts', label: 'PPTs' },
+    { key: 'exams', label: 'Exam Papers' },
+    { key: 'labs', label: 'Labs' },
+  ];
+
   const ICONS = {
     library: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>`,
-    pdf: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h2.1a1.2 1.2 0 0 1 0 2.4H8V13zm0 2.4V18"/></svg>`,
-    pptx: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4m-4 0h8"/><path d="M8 12v-2m4 2V8m4 4v-3"/></svg>`,
-    docx: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>`,
-    img: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 16-5-5-5 5-3-3-5 5"/></svg>`,
-    zip: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M10 9h1M10 12h1M10 15h1"/><rect x="9" y="17" width="3" height="2" rx=".5"/></svg>`,
-    link: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
-    video: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="2"/><path d="m16.5 10 5-3v10l-5-3z"/></svg>`,
+    back: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
     search: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
-    dl: `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>`,
-    ext: `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
-    chevDown: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
+    grid: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>`,
+    plus: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+    dl: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>`,
+    eye: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    ext: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
     chev: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
-    plus: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+    prev: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+    next: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
     trash: `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`,
     close: `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
   };
-
-  const h = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const fmtBytes = b => {
-    const n = Number(b) || 0;
-    if (n <= 0) return 'Link';
-    if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
-    if (n >= 1024) return Math.round(n / 1024) + ' KB';
-    return n + ' B';
-  };
-  const cleanTitle = t => String(t || '')
-    .replace(/\s*\((?:PDF|PPTX|PPT|DOCX|DOC|JPG|PNG|WEBP|IMAGE|ZIP)\)\s*$/i, '')
-    .trim();
-  const safeSlug = s => String(s || 'file').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'file';
-  const safeFilename = name => String(name || 'file').replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/^_+|_+$/g, '') || 'file';
-  const extOf = p => {
-    const base = String(p || '').split('?')[0].split('/').pop() || '';
-    const idx = base.lastIndexOf('.');
-    return idx === -1 ? '' : base.slice(idx + 1).toLowerCase();
-  };
-  const isExternalRow = n => String(n.file_path || '').startsWith('ext/');
-  const kindOf = n => {
-    if (isExternalRow(n)) return { key: 'link', label: 'LINK', isZip: false, isLink: true };
-    const e = extOf(n.file_path || n.file_url);
-    if (e === 'zip') return { key: 'zip', label: 'ZIP', isZip: true, isLink: false };
-    if (e === 'pdf') return { key: 'pdf', label: 'PDF', isZip: false, isLink: false };
-    if (e === 'pptx' || e === 'ppt') return { key: 'pptx', label: 'PPTX', isZip: false, isLink: false };
-    if (e === 'docx' || e === 'doc') return { key: 'docx', label: 'DOCX', isZip: false, isLink: false };
-    if (['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(e)) return { key: 'img', label: 'IMG', isZip: false, isLink: false };
-    return { key: 'pdf', label: (e || 'FILE').toUpperCase().slice(0, 4), isZip: false, isLink: false };
-  };
-
-  const sb = (window.supabase && window.supabase.createClient)
-    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-      })
-    : null;
-
-  let notes = [];
-  let notesLoaded = false;
-  let notesError = '';
-  let drawerOpen = false;
-  let activeCycle = 'sem1_c_cycle';
-  let drawerView = 'files'; // 'files' | 'status'
-  let selectedSubj = 'BCSCHE112';
-  let selectedSection = 'ALL'; // 'ALL' | '1'..'5' | 'lab' | 'syllabus' | 'others'
-  let drawerQuery = '';
-  let uploadMode = 'file'; // 'file' | 'link' | 'bulk'
-  let uploadAccOpen = false;
-  let uploadSem = 'sem1_c_cycle';
-  let bulkState = null; // { zipName, items: [...], readyCount, dupCount, overCount, ignoredCount, busy, doneText, error, progressPct, progressLabel }
-  let jszipPromise = null;
-  let toastTimer = null;
 
   const JSZIP_CDN = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
   const MIME_BY_EXT = {
@@ -139,6 +109,540 @@
     txt: 'text/plain',
   };
 
+  // ---------- Utility Helpers ----------
+  const h = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtBytes = b => {
+    const n = Number(b) || 0;
+    if (n <= 0) return 'Link';
+    if (n >= 1048576) return (n / 1048576).toFixed(1) + ' MB';
+    if (n >= 1024) return Math.round(n / 1024) + ' KB';
+    return n + ' B';
+  };
+  const cleanTitle = t => String(t || '')
+    .replace(/\s*\((?:PDF|PPTX|PPT|DOCX|DOC|JPG|PNG|WEBP|IMAGE|ZIP)\)\s*$/i, '')
+    .replace(/\s*\((?:BCS|BEC|BFY|BHS|BEE)\w*\)\s*$/i, '')
+    .trim();
+  const safeSlug = s => String(s || 'file').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'file';
+  const safeFilename = name => String(name || 'file').replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/^_+|_+$/g, '') || 'file';
+  const normPath = p => String(p || '').replace(/\\/g, '/').replace(/^\.\//, '').replace(/^\/+/, '').trim();
+  const extOf = p => {
+    const base = String(p || '').split('?')[0].split('/').pop() || '';
+    const idx = base.lastIndexOf('.');
+    return idx === -1 ? '' : base.slice(idx + 1).toLowerCase();
+  };
+  const isExternalRow = n => String(n.file_path || '').startsWith('ext/');
+  const displayNameFor = (code, fallback) => DISPLAY_NAMES[code] || fallback || 'Other';
+
+  const kindOfItem = item => {
+    if (item.isVideo) return { key: 'video', label: 'VIDEO', isZip: false, isLink: true, isVideo: true };
+    if (isExternalRow(item)) return { key: 'link', label: 'LINK', isZip: false, isLink: true, isVideo: false };
+    const e = extOf(item.file_path || item.file_url);
+    if (e === 'zip') return { key: 'zip', label: 'ZIP', isZip: true, isLink: false, isVideo: false };
+    if (e === 'pdf') return { key: 'pdf', label: 'PDF', isZip: false, isLink: false, isVideo: false };
+    if (e === 'pptx' || e === 'ppt') return { key: 'pptx', label: 'PPTX', isZip: false, isLink: false, isVideo: false };
+    if (e === 'docx' || e === 'doc') return { key: 'docx', label: 'DOCX', isZip: false, isLink: false, isVideo: false };
+    if (['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(e)) return { key: 'img', label: 'IMG', isZip: false, isLink: false, isVideo: false };
+    return { key: 'pdf', label: (e || 'FILE').toUpperCase().slice(0, 4), isZip: false, isLink: false, isVideo: false };
+  };
+
+  // Strip internal subject codes out of displayed titles so zero codes appear in UI
+  const stripCodesFromTitle = t => {
+    const cleaned = cleanTitle(t)
+      .replace(/\b(?:BCSMAT|BCSCHE|BECESC|BFYETC|BCSPSC|BCSPSL|BHSIDL|BFYETC213|BCSMAT211|BCSPHY212|BEEESC214|BCSCAD213|BCSPLC215P)[0-9A-Z]*\b\s*[-—:·]?\s*/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/^[-—:·\s]+|[-—:·\s]+$/g, '')
+      .trim();
+    return cleaned || cleanTitle(t);
+  };
+
+  // Supabase Client
+  const sb = (window.supabase && window.supabase.createClient)
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      })
+    : null;
+
+  // ---------- Application State ----------
+  let notes = [];          // Raw public.study_notes rows
+  let allResources = [];   // Normalized store: study_notes + 8 static Chem Lab Videos
+  let notesLoaded = false;
+  let notesError = '';
+
+  let libOpen = false;
+  let activeCycle = 'sem1_c_cycle';
+  let activeSubj = 'ALL';      // 'ALL' | subject_code
+  let activeModFilter = 'ALL'; // 'ALL' | '1'..'5' | 'lab' | 'qb' | 'exam' | 'syllabus'
+  let activeType = 'all';      // 'all' | 'notes' | 'ppts' | 'exams' | 'labs'
+  let libView = 'files';       // 'files' | 'status'
+  let libQuery = '';
+  let adminMode = false;       // OFF by default
+
+  // Upload Modal State
+  let uploadModalOpen = false;
+  let uploadMode = 'file'; // 'file' | 'link' | 'bulk'
+  let uploadSem = 'sem1_c_cycle';
+  let uploadSubj = 'BCSMAT111';
+  let uploadSection = '1';
+  let bulkState = null;
+  let jszipPromise = null;
+
+  // Inline Reader Modal State
+  let readerOpen = false;
+  let readerList = [];
+  let readerIdx = 0;
+
+  let toastTimer = null;
+
+  // ---------- Classification & Deterministic Sorting ----------
+  function classifyGroup(item) {
+    if (item.isVideo) return 'lab';
+    const fp = String(item.file_path || '').toLowerCase();
+    const titleLow = String(item.title || '').toLowerCase();
+    const hay = `${titleLow} ${fp.split('/').pop() || ''}`;
+
+    // Specific non-module categories checked first when file is in non-module folder or clearly named
+    const inOtherFolder = fp.includes('/others/') || fp.includes('/lab-manuals-videos/') || fp.includes('/syllabus-textbooks/');
+    const dbMod = item.module_no != null ? Number(item.module_no) : 0;
+
+    if (/\b(syllabus|textbook|text[\s_-]*book|course[\s_-]*material|reference[\s_-]*slides|presentation[\s_-]*schedule|circular|front[\s_-]*page|report[\s_-]*template)\b/i.test(hay)) {
+      if (!(dbMod >= 1 && dbMod <= 5 && !inOtherFolder && !/\b(syllabus|circular|front[\s_-]*page|report[\s_-]*template)\b/i.test(hay))) {
+        return 'syllabus';
+      }
+    }
+    if (/\b(lab[\s_-]*manual|lab[\s_-]*record|bcspsl|lab[\s_-]*video|lab[\s_-]*questions|practical[\s_-]*writing)\b/i.test(hay)) return 'lab';
+    if (/\b(model[\s_-]*question[\s_-]*paper|official[\s_-]*exam[\s_-]*paper|exam[\s_-]*paper|mqp|ia[\s_-]*test|quiz[\s_-]*1|feb\s*2026|jan\/feb\s*2026)\b/i.test(hay)) return 'exam';
+    if (/\b(question[\s_-]*bank|questionbank|mcq[\s_-]*question)\b/i.test(hay)) {
+      if (inOtherFolder || !(dbMod >= 1 && dbMod <= 5)) return 'qb';
+    }
+
+    // Honor explicit path module-1..5
+    const pathMod = fp.match(/\/module-([1-5])\//);
+    if (pathMod && pathMod[1]) return pathMod[1];
+
+    // Explicit DB module_no (1..5)
+    if (Number.isInteger(dbMod) && dbMod >= 1 && dbMod <= 5) return String(dbMod);
+
+    if (fp.includes('/lab-manuals-videos/')) return 'lab';
+    if (fp.includes('/syllabus-textbooks/')) return 'syllabus';
+
+    const m = hay.match(/(?:^|[^a-z0-9])(?:module|mod|m)[\s._-]*([1-5])(?:$|[^0-9])/i);
+    if (m && m[1]) return m[1];
+
+    return 'syllabus';
+  }
+
+  function classifyTypeChip(item) {
+    if (item.isVideo) return 'labs';
+    const grp = item._group;
+    const kind = item._kind.key;
+    const hay = `${item.title || ''} ${item.file_path || ''}`.toLowerCase();
+    if (grp === 'lab' || /\b(lab[\s_-]*manual|lab[\s_-]*record|practical)\b/i.test(hay)) return 'labs';
+    if (grp === 'exam' || grp === 'qb' || /\b(question[\s_-]*bank|questionbank|exam[\s_-]*paper|model[\s_-]*question|mqp|ia[\s_-]*test)\b/i.test(hay)) return 'exams';
+    if (kind === 'pptx' || /\b(ppt|pptx|slides)\b/i.test(hay)) return 'ppts';
+    return 'notes';
+  }
+
+  // Secondary sort priority inside each group: Notes (PDF) -> Slides (PPTX) -> QB -> Exam Paper -> Lab Video -> A-Z
+  function secondaryRank(item) {
+    if (item.isVideo) return 5;
+    const hay = `${item.title || ''} ${item.file_path || ''}`.toLowerCase();
+    if (item._group === 'exam' || /\b(exam[\s_-]*paper|model[\s_-]*question|mqp|ia[\s_-]*test)\b/i.test(hay)) return 4;
+    if (item._group === 'qb' || /\b(question[\s_-]*bank|questionbank|mcq)\b/i.test(hay)) return 3;
+    if (item._kind.key === 'pptx') return 2;
+    if (item._kind.key === 'pdf' || item._kind.key === 'docx' || item._kind.key === 'img') return 1;
+    return 6;
+  }
+
+  function groupOrderIndex(key) {
+    const idx = GROUP_ORDER.findIndex(g => g.key === key);
+    return idx === -1 ? 99 : idx;
+  }
+
+  function groupLabelFor(key, code) {
+    const g = GROUP_ORDER.find(x => x.key === key);
+    if (!g) return 'Syllabus & Others';
+    if (g.isMod && code) {
+      const meta = getSubjectMeta(code);
+      const t = meta.modTitles && meta.modTitles[key];
+      return t ? `Module ${key}: ${t}` : `Module ${key}`;
+    }
+    return g.label;
+  }
+
+  function groupShortLabel(key) {
+    const g = GROUP_ORDER.find(x => x.key === key);
+    if (!g) return 'Others';
+    if (g.isMod) return `M${key}`;
+    if (key === 'lab') return 'Lab';
+    if (key === 'qb') return 'Question Bank';
+    if (key === 'exam') return 'Exam Paper';
+    return 'Syllabus / Other';
+  }
+
+  function sortItemsDeterministically(list) {
+    return list.slice().sort((a, b) => {
+      const ga = groupOrderIndex(a._group);
+      const gb = groupOrderIndex(b._group);
+      if (ga !== gb) return ga - gb;
+      const ra = secondaryRank(a);
+      const rb = secondaryRank(b);
+      if (ra !== rb) return ra - rb;
+      return a._cleanTitle.localeCompare(b._cleanTitle, undefined, { numeric: true, sensitivity: 'base' });
+    });
+  }
+
+  function rebuildNormalizedStore() {
+    const fromDb = notes.map(n => {
+      const item = {
+        ...n,
+        _uid: `db:${n.id}`,
+        _cleanTitle: stripCodesFromTitle(n.title),
+        _subjName: displayNameFor(n.subject_code, n.subject_name),
+        _kind: kindOfItem(n),
+        isVideo: false,
+      };
+      item._group = classifyGroup(item);
+      item._type = classifyTypeChip(item);
+      item._cycle = cycleForSubjectCode(n.subject_code);
+      return item;
+    });
+
+    const fromVids = CHEM_LAB_VIDEOS.map(v => {
+      const item = {
+        id: `vid-${v.no}`,
+        _uid: `vid:${v.no}`,
+        subject_code: CHEM_LAB_CODE,
+        subject_name: 'Chemistry',
+        module_no: 6,
+        title: v.title,
+        _cleanTitle: v.title,
+        _subjName: 'Chemistry',
+        file_path: `ext/chem-lab-video-${v.no}`,
+        file_url: v.url,
+        file_size_bytes: 0,
+        _kind: kindOfItem({ isVideo: true }),
+        isVideo: true,
+        videoNo: v.no,
+      };
+      item._group = 'lab';
+      item._type = 'labs';
+      item._cycle = 'sem1_c_cycle';
+      return item;
+    });
+
+    allResources = sortItemsDeterministically(fromDb.concat(fromVids));
+  }
+
+  // ---------- Subject & Cycle Catalog ----------
+  function getCycleKeys() {
+    return (typeof DATA !== 'undefined') ? Object.keys(DATA) : ['sem1_c_cycle', 'sem2_p_cycle'];
+  }
+  function getCycleShort(ck) {
+    if (ck === 'sem1_c_cycle') return '1st Sem (C)';
+    if (ck === 'sem2_p_cycle') return '2nd Sem (P)';
+    return (typeof DATA !== 'undefined' && DATA[ck]) ? DATA[ck].title : ck;
+  }
+  function getCycleSlug(ck) {
+    return ck === 'sem2_p_cycle' ? 'sem2' : 'sem1';
+  }
+  function getSubjectsInCycleRaw(ck) {
+    if (typeof DATA !== 'undefined' && DATA[ck]) return (DATA[ck].subjects || []).map(s => s.code);
+    return [];
+  }
+  function getSubjectsForCycle(ck) {
+    const out = [];
+    const seen = new Set();
+    if (typeof DATA !== 'undefined' && DATA[ck]) {
+      (DATA[ck].subjects || []).forEach(s => {
+        seen.add(s.code);
+        const modTitles = {};
+        (s.modules || []).forEach(m => {
+          if (!m.isProg && m.moduleNo >= 1 && m.moduleNo <= 5 && m.title) modTitles[String(m.moduleNo)] = m.title;
+        });
+        out.push({ code: s.code, name: displayNameFor(s.code, s.name), rawName: s.name, id: s.id, cycle: ck, modTitles });
+      });
+    }
+    if (ck === 'sem1_c_cycle') {
+      const sem2Codes = new Set(getSubjectsInCycleRaw('sem2_p_cycle'));
+      allResources.forEach(item => {
+        if (!seen.has(item.subject_code) && !sem2Codes.has(item.subject_code)) {
+          seen.add(item.subject_code);
+          out.push({ code: item.subject_code, name: displayNameFor(item.subject_code, item.subject_name), rawName: item.subject_name, id: '', cycle: ck, modTitles: {} });
+        }
+      });
+      out.sort((a, b) => {
+        const ia = SEM1_ORDER.indexOf(a.code);
+        const ib = SEM1_ORDER.indexOf(b.code);
+        if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        return a.name.localeCompare(b.name);
+      });
+    }
+    return out;
+  }
+  function getAllSubjectsFlat() {
+    return getCycleKeys().flatMap(getSubjectsForCycle);
+  }
+  function getSubjectMeta(code) {
+    return getAllSubjectsFlat().find(s => s.code === code) || { code, name: displayNameFor(code, code), rawName: code, id: '', modTitles: {} };
+  }
+  function subjCodeForId(sid) {
+    if (!sid || typeof DATA === 'undefined') return '';
+    for (const cyc of Object.values(DATA)) {
+      const s = (cyc.subjects || []).find(z => z.id === sid);
+      if (s) return s.code;
+    }
+    return '';
+  }
+  function cycleForSubjectCode(code) {
+    if (typeof DATA !== 'undefined') {
+      for (const [ck, cyc] of Object.entries(DATA)) {
+        if ((cyc.subjects || []).some(s => s.code === code)) return ck;
+      }
+    }
+    return 'sem1_c_cycle';
+  }
+
+  function coreCoverageStats(ck) {
+    const subs = getSubjectsForCycle(ck);
+    const coreSubs = ck === 'sem1_c_cycle'
+      ? CORE_SEM1_CODES.map(c => subs.find(s => s.code === c)).filter(Boolean)
+      : subs;
+    let covered = 0;
+    const total = coreSubs.length * 5;
+    const missingBySubj = [];
+    for (const s of coreSubs) {
+      const sItems = allResources.filter(i => i.subject_code === s.code);
+      const miss = [];
+      for (let m = 1; m <= 5; m++) {
+        if (sItems.some(i => i._group === String(m))) covered++;
+        else miss.push(`M${m}`);
+      }
+      if (miss.length) missingBySubj.push(`${s.name} (${miss.join(', ')})`);
+    }
+    return { covered, total, missingCount: total - covered, missingBySubj, coreSubs };
+  }
+
+  // ---------- Toast ----------
+  function showToast(msg, kind) {
+    let el = document.getElementById('sbToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'sbToast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.className = 'sb-toast on' + (kind === 'err' ? ' err' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 3400);
+  }
+
+  // ---------- Fetch public.study_notes ----------
+  async function loadNotes() {
+    if (!sb) {
+      notesError = 'Notes are temporarily unavailable. Please check your internet connection.';
+      notesLoaded = true;
+      rebuildNormalizedStore();
+      updateHeaderCount();
+      renderSubjectDashboardStrips();
+      if (libOpen) renderDashboard();
+      return;
+    }
+    try {
+      const { data, error } = await sb
+        .from('study_notes')
+        .select('id,subject_code,subject_name,module_no,title,description,file_path,file_url,file_size_bytes,uploaded_by,created_at')
+        .order('subject_code', { ascending: true })
+        .order('module_no', { ascending: true })
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      notes = data || [];
+      notesError = '';
+    } catch (err) {
+      notesError = err.message || 'Could not load study notes.';
+    }
+    notesLoaded = true;
+    rebuildNormalizedStore();
+    updateHeaderCount();
+    renderSubjectDashboardStrips();
+    if (libOpen) renderDashboard();
+  }
+
+  // ---------- Header Library Button (on untouched homepage) ----------
+  function updateHeaderCount() {
+    const total = allResources.length;
+    const btn = document.getElementById('sbOpenLibrary');
+    const cnt = document.getElementById('sbLibCount');
+    if (cnt) cnt.textContent = String(total);
+    if (btn) {
+      const lbl = `Open Library (${total} item${total === 1 ? '' : 's'})`;
+      btn.setAttribute('aria-label', lbl);
+      btn.setAttribute('title', lbl);
+    }
+  }
+
+  function renderHeaderControls() {
+    const topIn = document.querySelector('header.top .in');
+    if (!topIn) return;
+    let ctrls = document.getElementById('sbHeaderControls');
+    if (!ctrls) {
+      ctrls = document.createElement('div');
+      ctrls.id = 'sbHeaderControls';
+      ctrls.className = 'sb-hctrls';
+      topIn.appendChild(ctrls);
+    }
+    ctrls.innerHTML = `
+      <button type="button" class="sb-lib-trigger" id="sbOpenLibrary" aria-haspopup="dialog" aria-controls="sbLibDash">
+        ${ICONS.library}
+        <span>Library</span>
+        <span class="sb-lib-count" id="sbLibCount">${allResources.length}</span>
+      </button>
+    `;
+    updateHeaderCount();
+    document.getElementById('sbOpenLibrary').onclick = () => {
+      const curCy = (typeof st !== 'undefined' && st.cy) ? st.cy : 'sem1_c_cycle';
+      const curCode = (typeof st !== 'undefined' && st.subj) ? subjCodeForId(st.subj) : '';
+      openLibrary(curCode || 'ALL', curCy);
+    };
+  }
+
+  // ---------- Filtering ----------
+  function cycleItems(ck) {
+    return allResources.filter(i => i._cycle === ck);
+  }
+
+  function getFilteredItems(ignoreType) {
+    const q = libQuery.trim().toLowerCase();
+    let list = q ? allResources.slice() : cycleItems(activeCycle);
+
+    if (!q && activeSubj !== 'ALL') {
+      list = list.filter(i => i.subject_code === activeSubj);
+    }
+    if (!q && activeModFilter !== 'ALL') {
+      if (activeModFilter === 'others') {
+        list = list.filter(i => ['lab', 'qb', 'exam', 'syllabus'].includes(i._group));
+      } else {
+        list = list.filter(i => i._group === activeModFilter);
+      }
+    }
+    if (q) {
+      list = list.filter(i => {
+        const hay = `${i._cleanTitle} ${i.title} ${i._subjName} ${i.subject_name || ''} ${groupLabelFor(i._group, i.subject_code)} ${groupShortLabel(i._group)} ${i.isVideo ? 'lab video expt ' + i.videoNo : ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+    if (!ignoreType && activeType !== 'all') {
+      list = list.filter(i => i._type === activeType);
+    }
+    return sortItemsDeterministically(list);
+  }
+
+  // ---------- Inline Resource Reader Modal ----------
+  function ensureReaderModal() {
+    let back = document.getElementById('sbReaderBack');
+    if (back) return back;
+    back = document.createElement('div');
+    back.id = 'sbReaderBack';
+    back.className = 'sb-modal-back';
+    back.setAttribute('role', 'dialog');
+    back.setAttribute('aria-modal', 'true');
+    back.innerHTML = `
+      <div class="sb-modal sb-reader-modal">
+        <div class="sb-modal-head">
+          <h3 class="sb-modal-title" id="sbReaderTitle">Preview</h3>
+          <div class="sb-reader-acts">
+            <button type="button" class="sb-act-btn" id="sbReaderPrev" title="Previous">${ICONS.prev}<span class="sb-btn-txt">Prev</span></button>
+            <button type="button" class="sb-act-btn" id="sbReaderNext" title="Next"><span class="sb-btn-txt">Next</span>${ICONS.next}</button>
+            <a class="sb-act-btn" id="sbReaderOpen" href="#" target="_blank" rel="noopener">${ICONS.ext}<span class="sb-btn-txt">New Tab</span></a>
+            <a class="sb-act-btn dl" id="sbReaderDl" href="#" download>${ICONS.dl}<span class="sb-btn-txt">Download</span></a>
+            <button type="button" class="sb-close-btn" id="sbReaderClose" aria-label="Close preview">${ICONS.close}</button>
+          </div>
+        </div>
+        <div class="sb-reader-body" id="sbReaderBody"></div>
+      </div>
+    `;
+    document.body.appendChild(back);
+    back.addEventListener('click', e => { if (e.target === back) closeReader(); });
+    back.querySelector('#sbReaderClose').onclick = closeReader;
+    back.querySelector('#sbReaderPrev').onclick = () => { if (readerIdx > 0) { readerIdx--; renderReader(); } };
+    back.querySelector('#sbReaderNext').onclick = () => { if (readerIdx < readerList.length - 1) { readerIdx++; renderReader(); } };
+    return back;
+  }
+
+  function toPreviewUrl(item) {
+    const url = item.file_url || '';
+    if (item.isVideo || /drive\.google\.com\/file\/d\//i.test(url)) {
+      const m = url.match(/\/file\/d\/([^/]+)/);
+      if (m && m[1]) return { kind: 'iframe', url: `https://drive.google.com/file/d/${m[1]}/preview` };
+    }
+    const kind = item._kind.key;
+    if (kind === 'pdf') return { kind: 'iframe', url };
+    if (kind === 'img') return { kind: 'img', url };
+    if (kind === 'pptx' || kind === 'docx') {
+      return { kind: 'iframe', url: `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}` };
+    }
+    return { kind: 'fallback', url };
+  }
+
+  function openReader(uid, contextList) {
+    const list = (contextList && contextList.length) ? contextList.filter(i => !i._kind.isZip) : allResources.filter(i => !i._kind.isZip);
+    const idx = list.findIndex(i => i._uid === uid);
+    if (idx === -1) return;
+    readerList = list;
+    readerIdx = idx;
+    readerOpen = true;
+    const back = ensureReaderModal();
+    back.classList.add('open');
+    renderReader();
+  }
+
+  function renderReader() {
+    const item = readerList[readerIdx];
+    if (!item) return;
+    document.getElementById('sbReaderTitle').textContent = item._cleanTitle;
+    const prevBtn = document.getElementById('sbReaderPrev');
+    const nextBtn = document.getElementById('sbReaderNext');
+    prevBtn.disabled = readerIdx <= 0;
+    nextBtn.disabled = readerIdx >= readerList.length - 1;
+
+    const openLink = document.getElementById('sbReaderOpen');
+    openLink.href = item.file_url;
+
+    const dlLink = document.getElementById('sbReaderDl');
+    if (item._kind.isLink || item.isVideo) {
+      dlLink.hidden = true;
+    } else {
+      dlLink.hidden = false;
+      const fname = (item.file_path || 'resource').split('/').pop().replace(/^\d{10,}_/, '');
+      dlLink.href = item.file_url + (item.file_url.includes('?') ? '&' : '?') + 'download=' + encodeURIComponent(fname);
+    }
+
+    const body = document.getElementById('sbReaderBody');
+    const p = toPreviewUrl(item);
+    if (p.kind === 'iframe') {
+      body.innerHTML = `<iframe class="sb-reader-frame" src="${h(p.url)}" title="${h(item._cleanTitle)}" allow="autoplay; fullscreen"></iframe>`;
+    } else if (p.kind === 'img') {
+      body.innerHTML = `<img class="sb-reader-img" src="${h(p.url)}" alt="${h(item._cleanTitle)}">`;
+    } else {
+      body.innerHTML = `<div class="sb-reader-fallback">
+        <p>Inline preview is not available for this file type.</p>
+        <a class="sb-act-btn dl" href="${h(item.file_url)}" target="_blank" rel="noopener">${ICONS.ext}<span>Open in new tab</span></a>
+      </div>`;
+    }
+  }
+
+  function closeReader() {
+    readerOpen = false;
+    const back = document.getElementById('sbReaderBack');
+    if (back) {
+      back.classList.remove('open');
+      const body = back.querySelector('#sbReaderBody');
+      if (body) body.innerHTML = '';
+    }
+  }
+
+  // ---------- Upload Modal (Preserves File, External Link, & Bulk ZIP Import) ----------
   function loadJSZip() {
     if (window.JSZip) return Promise.resolve(window.JSZip);
     if (jszipPromise) return jszipPromise;
@@ -153,10 +657,6 @@
     return jszipPromise;
   }
 
-  function normPath(p) {
-    return String(p || '').replace(/\\/g, '/').replace(/^\.\//, '').replace(/^\/+/, '').trim();
-  }
-
   function inferCycleFromText(str, fallbackCycle) {
     const t = String(str || '').toLowerCase();
     if (/2nd[\s_-]*sem|sem[\s_-]*2|p[\s_-]*cycle/.test(t)) return 'sem2_p_cycle';
@@ -166,15 +666,15 @@
 
   function mapSubjectFromManifestOrPath(subjectCode, subjectName, pathStr, fallbackCycle) {
     const allSubs = getAllSubjectsFlat();
-    const codeClean = String(subjectCode || '').trim().toUpperCase();
+    const codeClean = String(subjectCode || '').trim();
     if (codeClean) {
-      const byCode = allSubs.find(s => s.code.toUpperCase() === codeClean);
+      const byCode = allSubs.find(s => s.code.toLowerCase() === codeClean.toLowerCase());
       if (byCode) return { code: byCode.code, name: byCode.name, cycle: byCode.cycle };
       return { code: codeClean, name: displayNameFor(codeClean, subjectName || codeClean), cycle: fallbackCycle };
     }
     const nameClean = String(subjectName || '').trim().toLowerCase();
     if (nameClean) {
-      const byName = allSubs.find(s => s.name.toLowerCase() === nameClean || s.rawName.toLowerCase() === nameClean);
+      const byName = allSubs.find(s => s.name.toLowerCase() === nameClean || (s.rawName || '').toLowerCase() === nameClean);
       if (byName) return { code: byName.code, name: byName.name, cycle: byName.cycle };
     }
     const hay = String(pathStr || '').toLowerCase();
@@ -186,11 +686,8 @@
       { re: /\b(bcspsc115|bcspsl116|bpops|pic|c[\s_-]*prog(?:ramming)?|pointer)\b/i, code: 'BCSPSC115' },
       { re: /\b(bfyetc113|machine[\s_-]*intelligence|prompt[\s_-]*eng|robotics|\bai\b)\b/i, code: 'BFYETC113' },
       { re: /\b(becesc114|ece|electronics|oscillator|amplifier|op[\s_-]*amp|modulation)\b/i, code: 'BECESC114' },
-      { re: /\b(bcsmat211|math(?:s|ematics)?[\s_-]*(?:2|ii)|interpolat|numerical)\b/i, code: 'BCSMAT211' },
-      { re: /\b(bcsphy212|phys(?:ics)?|quantum|semiconductor)\b/i, code: 'BCSPHY212' },
-      { re: /\b(beeesc214|eee|electrical|three[\s_-]*phase|dc[\s_-]*circuit)\b/i, code: 'BEEESC214' },
-      { re: /\b(bcscad213|caed|orthographic|cad)\b/i, code: 'BCSCAD213' },
-      { re: /\b(bcsplc215p|python|tuple)\b/i, code: 'BCSPLC215P' },
+      { re: /\b(bhsidl118|idt|design[\s_-]*thinking)\b/i, code: 'BHSIDL118' },
+      { re: /\b(english|communicative)\b/i, code: 'Communicative English' },
     ];
     for (const r of rules) {
       if (r.re.test(hay)) {
@@ -198,8 +695,7 @@
         return { code: meta.code, name: meta.name, cycle: cycleForSubjectCode(meta.code) };
       }
     }
-    const defList = getSubjectsForCycle(fallbackCycle);
-    const fb = defList.find(s => s.code === selectedSubj) || defList[0] || { code: 'BCSPSC115', name: 'C Programming', cycle: fallbackCycle };
+    const fb = getSubjectsForCycle(fallbackCycle)[0] || { code: 'BCSPSC115', name: 'C Programming', cycle: fallbackCycle };
     return { code: fb.code, name: fb.name, cycle: fb.cycle || fallbackCycle };
   }
 
@@ -229,7 +725,7 @@
       if (fp) pathSet.add(fp);
       const rawName = (fp.split('/').pop() || '').replace(/^\d{10,}_/, '');
       if (rawName) {
-        tripleSet.add(`${String(n.subject_code || '').toUpperCase()}|${resolveSection(n)}|${rawName}`);
+        tripleSet.add(`${String(n.subject_code || '').toUpperCase()}|${classifyGroup(n)}|${rawName}`);
       }
     }
     return { pathSet, tripleSet };
@@ -237,13 +733,12 @@
 
   async function inspectBulkZip(file) {
     bulkState = { zipName: file.name, items: [], readyCount: 0, dupCount: 0, overCount: 0, ignoredCount: 0, busy: true, doneText: '', error: '', progressPct: 0, progressLabel: 'Reading ZIP archive...' };
-    renderDrawerBody();
+    renderUploadModal();
     try {
       const JSZip = await loadJSZip();
       const zip = await JSZip.loadAsync(file);
       const allEntries = Object.values(zip.files);
 
-      // Find optional manifest.json at ZIP root (or inside a single top-level wrapper folder)
       let manifest = null;
       let manifestPrefix = '';
       const manifestEntry = allEntries.find(e => {
@@ -253,757 +748,187 @@
         return np.toLowerCase() === 'manifest.json' || /^[^/]+\/manifest\.json$/i.test(np);
       });
       if (manifestEntry) {
-        try {
-          const txt = await manifestEntry.async('string');
-          manifest = JSON.parse(txt);
-          const np = normPath(manifestEntry.name);
-          const slash = np.lastIndexOf('/');
-          manifestPrefix = slash !== -1 ? np.slice(0, slash + 1) : '';
-        } catch (mErr) {
-          throw new Error('Invalid manifest.json: ' + (mErr.message || mErr));
-        }
+        const txt = await manifestEntry.async('string');
+        manifest = JSON.parse(txt);
+        const np = normPath(manifestEntry.name);
+        const slash = np.lastIndexOf('/');
+        manifestPrefix = slash !== -1 ? np.slice(0, slash + 1) : '';
       }
 
       const manifestByPath = new Map();
       if (manifest && Array.isArray(manifest.files)) {
         for (const mf of manifest.files) {
-          if (mf && mf.path) {
-            manifestByPath.set(normPath(mf.path).toLowerCase(), mf);
-          }
+          if (mf && mf.path) manifestByPath.set(normPath(mf.path).toLowerCase(), mf);
         }
       }
-      const manifestCycle = manifest && manifest.semester
-        ? inferCycleFromText(manifest.semester, uploadSem)
-        : uploadSem;
+      const manifestCycle = manifest && manifest.semester ? inferCycleFromText(manifest.semester, uploadSem) : uploadSem;
 
       const { pathSet, tripleSet } = existingFileKeySet();
       const seenInBatch = new Set();
       const items = [];
-      let ignoredCount = 0;
-      let readyCount = 0;
-      let dupCount = 0;
-      let overCount = 0;
+      let ignoredCount = 0, readyCount = 0, dupCount = 0, overCount = 0;
 
       for (const entry of allEntries) {
         if (entry.dir) continue;
         const fullPath = normPath(entry.name);
         const baseName = fullPath.split('/').pop() || '';
         const lowerBase = baseName.toLowerCase();
-
         if (!baseName || fullPath.startsWith('__MACOSX/') || lowerBase === '.ds_store' || lowerBase === 'thumbs.db' || lowerBase === 'upload_guide.txt' || lowerBase === 'manifest.json') {
           ignoredCount++;
           continue;
         }
-
-        const relPath = (manifestPrefix && fullPath.startsWith(manifestPrefix))
-          ? fullPath.slice(manifestPrefix.length)
-          : fullPath;
+        const relPath = (manifestPrefix && fullPath.startsWith(manifestPrefix)) ? fullPath.slice(manifestPrefix.length) : fullPath;
         const mf = manifestByPath.get(normPath(relPath).toLowerCase()) || manifestByPath.get(fullPath.toLowerCase()) || null;
-
-        const cycle = mf && mf.semester
-          ? inferCycleFromText(mf.semester, manifestCycle)
-          : inferCycleFromText(relPath, manifestCycle);
+        const cycle = mf && mf.semester ? inferCycleFromText(mf.semester, manifestCycle) : inferCycleFromText(relPath, manifestCycle);
         const subj = mapSubjectFromManifestOrPath(mf && mf.subject_code, mf && mf.subject_name, relPath, cycle);
         const secKey = mapSectionFromString(mf && mf.section, relPath);
         const isMod = /^[1-5]$/.test(secKey);
         const module_no = isMod ? Number(secKey) : 6;
-        const sectionSlug = isMod ? `module-${secKey}` : (OTHER_SECTIONS.find(s => s.key === secKey)?.slug || 'others');
-        const sectionLabel = isMod ? `Module ${secKey}` : (OTHER_SECTIONS.find(s => s.key === secKey)?.label || 'Others');
+        const sectionSlug = isMod ? `module-${secKey}` : (UPLOAD_OTHER_SECTIONS.find(s => s.key === secKey)?.slug || 'others');
+        const sectionLabel = isMod ? `Module ${secKey}` : (UPLOAD_OTHER_SECTIONS.find(s => s.key === secKey)?.label || 'Others');
 
         const cleanFile = safeFilename(baseName);
-        const rawTitle = (mf && mf.title)
-          ? mf.title
-          : baseName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+        const rawTitle = (mf && mf.title) ? mf.title : baseName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
         const title = cleanTitle(rawTitle) || cleanFile;
-
-        // Size from ZIP metadata (uncompressedSize) when available
         const sizeBytes = Number(entry._data && entry._data.uncompressedSize) || 0;
         const tripleKey = `${subj.code.toUpperCase()}|${secKey}|${cleanFile.toLowerCase()}`;
         const plainFilePath = `${subj.code}/${cleanFile}`.toLowerCase();
 
         let status = 'ready';
-        if (sizeBytes > MAX_FILE_BYTES) {
-          status = 'oversized';
-          overCount++;
-        } else if (tripleSet.has(tripleKey) || pathSet.has(plainFilePath) || seenInBatch.has(tripleKey)) {
-          status = 'duplicate';
-          dupCount++;
-        } else {
-          seenInBatch.add(tripleKey);
-          readyCount++;
-        }
+        if (sizeBytes > MAX_FILE_BYTES) { status = 'oversized'; overCount++; }
+        else if (tripleSet.has(tripleKey) || pathSet.has(plainFilePath) || seenInBatch.has(tripleKey)) { status = 'duplicate'; dupCount++; }
+        else { seenInBatch.add(tripleKey); readyCount++; }
 
-        items.push({
-          entry,
-          fullPath,
-          baseName,
-          cleanFile,
-          title,
-          sizeBytes,
-          cycle: subj.cycle || cycle,
-          subject_code: subj.code,
-          subject_name: subj.name,
-          secKey,
-          module_no,
-          sectionSlug,
-          sectionLabel,
-          status,
-          tripleKey,
-        });
+        items.push({ entry, fullPath, baseName, cleanFile, title, sizeBytes, cycle: subj.cycle || cycle, subject_code: subj.code, subject_name: subj.name, secKey, module_no, sectionSlug, sectionLabel, status });
       }
 
-      bulkState = {
-        zipName: file.name,
-        hasManifest: !!manifest,
-        items,
-        readyCount,
-        dupCount,
-        overCount,
-        ignoredCount,
-        busy: false,
-        doneText: '',
-        error: items.length === 0 ? 'No uploadable files found in this ZIP.' : '',
-        progressPct: 0,
-        progressLabel: '',
-      };
+      bulkState = { zipName: file.name, hasManifest: !!manifest, items, readyCount, dupCount, overCount, ignoredCount, busy: false, doneText: '', error: items.length === 0 ? 'No uploadable files found in this ZIP.' : '', progressPct: 0, progressLabel: '' };
     } catch (err) {
-      bulkState = {
-        zipName: file.name,
-        hasManifest: false,
-        items: [],
-        readyCount: 0,
-        dupCount: 0,
-        overCount: 0,
-        ignoredCount: 0,
-        busy: false,
-        doneText: '',
-        error: err.message || 'Could not read ZIP file.',
-        progressPct: 0,
-        progressLabel: '',
-      };
+      bulkState = { zipName: file.name, hasManifest: false, items: [], readyCount: 0, dupCount: 0, overCount: 0, ignoredCount: 0, busy: false, doneText: '', error: err.message || 'Could not read ZIP file.', progressPct: 0, progressLabel: '' };
     }
-    renderDrawerBody();
+    renderUploadModal();
   }
 
   async function runBulkUpload() {
     if (!sb || !bulkState || bulkState.busy) return;
     const readyItems = bulkState.items.filter(i => i.status === 'ready');
     if (!readyItems.length) return;
-
-    bulkState.busy = true;
-    bulkState.error = '';
-    bulkState.doneText = '';
-    let uploaded = 0;
-    let skipped = bulkState.dupCount + bulkState.overCount;
-    let failed = 0;
+    bulkState.busy = true; bulkState.error = ''; bulkState.doneText = '';
+    let uploaded = 0, skipped = bulkState.dupCount + bulkState.overCount, failed = 0;
     const errors = [];
 
-    const updateProgress = (text, pct) => {
-      bulkState.progressLabel = text;
-      bulkState.progressPct = pct;
+    const setProg = (text, pct) => {
+      bulkState.progressLabel = text; bulkState.progressPct = pct;
       const msgEl = document.getElementById('sbUpMsg');
       const barEl = document.querySelector('#sbBulkPbar > i');
       if (msgEl) msgEl.textContent = text;
       if (barEl) barEl.style.width = `${pct}%`;
     };
-
     const startBtn = document.getElementById('sbBulkStartBtn');
     if (startBtn) startBtn.disabled = true;
 
     for (let i = 0; i < readyItems.length; i++) {
       const it = readyItems[i];
-      const idx = i + 1;
-      const pct = Math.round((i / readyItems.length) * 100);
-      updateProgress(`Uploading ${idx} / ${readyItems.length} — ${it.baseName}`, pct);
-
+      setProg(`Uploading ${i + 1} / ${readyItems.length} — ${it.baseName}`, Math.round((i / readyItems.length) * 100));
       try {
         const blob = await it.entry.async('blob');
-        if (blob.size > MAX_FILE_BYTES) {
-          it.status = 'oversized';
-          skipped++;
-          continue;
-        }
+        if (blob.size > MAX_FILE_BYTES) { it.status = 'oversized'; skipped++; continue; }
         const ext = extOf(it.baseName);
         const contentType = MIME_BY_EXT[ext] || blob.type || 'application/octet-stream';
-        const semSlug = getCycleSlug(it.cycle);
-        const subjectSlug = safeSlug(it.subject_code);
-        const file_path = `${semSlug}/${subjectSlug}/${it.sectionSlug}/${Date.now()}_${it.cleanFile}`;
-
-        const { error: upErr } = await sb.storage
-          .from('study-pdfs')
-          .upload(file_path, blob, { upsert: false, contentType });
+        const file_path = `${getCycleSlug(it.cycle)}/${safeSlug(it.subject_code)}/${it.sectionSlug}/${Date.now()}_${it.cleanFile}`;
+        const { error: upErr } = await sb.storage.from('study-pdfs').upload(file_path, blob, { upsert: false, contentType });
         if (upErr) throw upErr;
-
         const { data: urlData } = sb.storage.from('study-pdfs').getPublicUrl(file_path);
         const { error: dbErr } = await sb.from('study_notes').insert({
-          subject_code: it.subject_code,
-          subject_name: it.subject_name,
-          module_no: it.module_no,
-          title: it.title,
-          description: '',
-          file_path,
-          file_url: urlData.publicUrl,
-          file_size_bytes: blob.size,
-          uploaded_by: null,
+          subject_code: it.subject_code, subject_name: it.subject_name, module_no: it.module_no,
+          title: it.title, description: '', file_path, file_url: urlData.publicUrl, file_size_bytes: blob.size, uploaded_by: null,
         });
         if (dbErr) throw dbErr;
-
-        it.status = 'uploaded';
-        uploaded++;
+        it.status = 'uploaded'; uploaded++;
       } catch (err) {
-        it.status = 'failed';
-        failed++;
-        errors.push(`${it.baseName}: ${err.message || err}`);
+        it.status = 'failed'; failed++; errors.push(`${it.baseName}: ${err.message || err}`);
       }
     }
 
     const summary = `Uploaded ${uploaded}, Skipped ${skipped}, Failed ${failed}`;
-    bulkState.busy = false;
-    bulkState.progressPct = 100;
-    bulkState.progressLabel = summary;
-    bulkState.doneText = summary;
+    bulkState.busy = false; bulkState.progressPct = 100; bulkState.progressLabel = summary; bulkState.doneText = summary;
     if (errors.length) bulkState.error = errors.slice(0, 3).join(' | ');
     showToast(summary, failed > 0 ? 'err' : 'ok');
-
     await loadNotes();
+    if (uploadModalOpen) renderUploadModal();
   }
 
-  function showToast(msg, kind) {
-    let el = document.getElementById('sbToast');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'sbToast';
-      el.setAttribute('role', 'status');
-      el.setAttribute('aria-live', 'polite');
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    el.className = 'sb-toast on' + (kind === 'err' ? ' err' : '');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('on'), 3400);
-  }
-
-  // ---------- Subject & Syllabus Catalog ----------
-  function displayNameFor(code, fallback) {
-    return DISPLAY_NAMES[code] || fallback || code;
-  }
-
-  function getCycleKeys() {
-    return (typeof DATA !== 'undefined') ? Object.keys(DATA) : ['sem1_c_cycle', 'sem2_p_cycle'];
-  }
-
-  function getCycleShort(ck) {
-    if (ck === 'sem1_c_cycle') return '1st Sem';
-    if (ck === 'sem2_p_cycle') return '2nd Sem';
-    return (typeof DATA !== 'undefined' && DATA[ck]) ? DATA[ck].title : ck;
-  }
-
-  function getCycleSlug(ck) {
-    return ck === 'sem2_p_cycle' ? 'sem2' : 'sem1';
-  }
-
-  function getSubjectsForCycle(ck) {
-    const out = [];
-    const seen = new Set();
-    if (typeof DATA !== 'undefined' && DATA[ck]) {
-      (DATA[ck].subjects || []).forEach(s => {
-        seen.add(s.code);
-        const modTitles = {};
-        (s.modules || []).forEach(m => {
-          if (!m.isProg && m.moduleNo >= 1 && m.moduleNo <= 5 && m.title) {
-            modTitles[String(m.moduleNo)] = m.title;
-          }
-        });
-        out.push({
-          code: s.code,
-          name: displayNameFor(s.code, s.name),
-          rawName: s.name,
-          id: s.id,
-          cycle: ck,
-          modTitles,
-        });
-      });
-    }
-    if (ck === 'sem1_c_cycle') {
-      notes.forEach(n => {
-        if (!seen.has(n.subject_code) && !getSubjectsInCycleRaw('sem2_p_cycle').includes(n.subject_code)) {
-          seen.add(n.subject_code);
-          out.push({ code: n.subject_code, name: displayNameFor(n.subject_code, n.subject_name), rawName: n.subject_name, id: '', cycle: ck, modTitles: {} });
-        }
-      });
-      const order = ['BCSCHE112', 'BCSPSC115', 'BCSMAT111', 'BFYETC113', 'BECESC114'];
-      out.sort((a, b) => {
-        const ia = order.indexOf(a.code);
-        const ib = order.indexOf(b.code);
-        if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-        return a.code.localeCompare(b.code);
-      });
-    }
-    return out;
-  }
-
-  function getSubjectsInCycleRaw(ck) {
-    if (typeof DATA !== 'undefined' && DATA[ck]) {
-      return (DATA[ck].subjects || []).map(s => s.code);
-    }
-    return [];
-  }
-
-  function getAllSubjectsFlat() {
-    return getCycleKeys().flatMap(getSubjectsForCycle);
-  }
-
-  function getSubjectMeta(code) {
-    return getAllSubjectsFlat().find(s => s.code === code) || { code, name: displayNameFor(code, code), rawName: code, id: '', modTitles: {} };
-  }
-
-  function subjCodeForId(sid) {
-    if (!sid || typeof DATA === 'undefined') return '';
-    for (const cyc of Object.values(DATA)) {
-      const s = (cyc.subjects || []).find(z => z.id === sid);
-      if (s) return s.code;
-    }
-    return '';
-  }
-
-  function cycleForSubjectCode(code) {
-    if (typeof DATA !== 'undefined') {
-      for (const [ck, cyc] of Object.entries(DATA)) {
-        if ((cyc.subjects || []).some(s => s.code === code)) return ck;
-      }
-    }
-    return (typeof st !== 'undefined' && st.cy) ? st.cy : 'sem1_c_cycle';
-  }
-
-  // ---------- Section Classification (Modules 1-5 + 3 Other Sections) ----------
-  function resolveSection(n) {
-    const fp = String(n.file_path || '').toLowerCase();
-    // 1. Honor exact section slug embedded in uploaded file_path
-    if (fp.includes('/lab-manuals-videos/')) return 'lab';
-    if (fp.includes('/syllabus-textbooks/')) return 'syllabus';
-    if (fp.includes('/others/')) return 'others';
-    const pathMod = fp.match(/\/module-([1-5])\//);
-    if (pathMod && pathMod[1]) return pathMod[1];
-
-    // 2. Map legacy files cleanly into Modules 1-5 or the 3 Other Sections
-    const hay = (String(n.title || '') + ' ' + (fp.split('/').pop() || '')).toLowerCase();
-    if (/\b(lab[\s_-]*manual|lab[\s_-]*record|bcspsl|lab[\s_-]*video)\b/i.test(hay)) return 'lab';
-    if (/\b(syllabus|textbook|text[\s_-]*book|reference[\s_-]*book)\b/i.test(hay)) return 'syllabus';
-    if (/\b(question[\s_-]*bank|questionbank|model[\s_-]*paper)\b/i.test(hay)) return 'others';
-
-    // 3. Explicit module_no (1..5) from public.study_notes
-    const dbMod = n.module_number != null ? n.module_number : n.module_no;
-    if (dbMod != null && dbMod !== '') {
-      const num = Number(dbMod);
-      if (Number.isInteger(num) && num >= 1 && num <= 5) return String(num);
-    }
-
-    // 4. Regex fallback from title/filename
-    const m = hay.match(/(?:^|[^a-z0-9])(?:module|mod|m)[\s._-]*([1-5])(?:$|[^0-9])/i);
-    if (m && m[1]) return m[1];
-
-    return 'others';
-  }
-
-  function sectionLabelFor(code, key) {
-    if (key === 'lab') return 'Lab Manuals & Videos';
-    if (key === 'syllabus') return 'Syllabus & Textbooks';
-    if (key === 'others') return 'Others';
-    const meta = getSubjectMeta(code);
-    const t = meta.modTitles && meta.modTitles[String(key)];
-    return t ? `Module ${key}: ${t}` : `Module ${key}`;
-  }
-
-  function itemsForSubject(code) {
-    const sNotes = notes.filter(n => n.subject_code === code);
-    const sVids = code === CHEM_LAB_CODE ? CHEM_LAB_VIDEOS : [];
-    return { sNotes, sVids, total: sNotes.length + sVids.length };
-  }
-
-  function sectionsForSubject(code) {
-    const { sNotes, sVids } = itemsForSubject(code);
-    const mods = [1, 2, 3, 4, 5].map(num => {
-      const key = String(num);
-      const list = sNotes.filter(n => resolveSection(n) === key);
-      return { key, group: 'modules', label: sectionLabelFor(code, key), notes: list, vids: [], count: list.length };
-    });
-    const others = OTHER_SECTIONS.map(sec => {
-      const list = sNotes.filter(n => resolveSection(n) === sec.key);
-      const vids = sec.key === 'lab' ? sVids : [];
-      return { key: sec.key, group: 'others', label: sec.label, notes: list, vids, count: list.length + vids.length };
-    });
-    return { mods, others, all: mods.concat(others) };
-  }
-
-  function totalItemCount() {
-    return notes.length + CHEM_LAB_VIDEOS.length;
-  }
-
-  // ---------- 1. Fetch public.study_notes (100% open read) ----------
-  async function loadNotes() {
-    if (!sb) {
-      notesError = 'Notes are temporarily unavailable. Please check your internet connection.';
-      notesLoaded = true;
-      updateHeaderCount();
-      renderSubjectDashboardStrips();
-      if (drawerOpen) renderDrawerAll();
-      return;
-    }
-    try {
-      const { data, error } = await sb
-        .from('study_notes')
-        .select('id,subject_code,subject_name,module_no,title,description,file_path,file_url,file_size_bytes,uploaded_by,created_at')
-        .order('subject_code', { ascending: true })
-        .order('module_no', { ascending: true })
-        .order('created_at', { ascending: false });
-      if (error) throw error;
-      notes = data || [];
-      notesError = '';
-    } catch (err) {
-      notesError = err.message || 'Could not load study notes.';
-    }
-    notesLoaded = true;
-    updateHeaderCount();
-    renderSubjectDashboardStrips();
-    if (drawerOpen) renderDrawerAll();
-  }
-
-  // ---------- 2. Header Library Trigger Button ----------
-  function updateHeaderCount() {
-    const total = totalItemCount();
-    const btn = document.getElementById('sbOpenLibrary');
-    const cnt = document.getElementById('sbLibCount');
-    if (cnt) cnt.textContent = String(total);
-    if (btn) {
-      const lbl = `Open Library (${total} item${total === 1 ? '' : 's'})`;
-      btn.setAttribute('aria-label', lbl);
-      btn.setAttribute('title', lbl);
-    }
-  }
-
-  function renderHeaderControls() {
-    const topIn = document.querySelector('header.top .in');
-    if (!topIn) return;
-    let ctrls = document.getElementById('sbHeaderControls');
-    if (!ctrls) {
-      ctrls = document.createElement('div');
-      ctrls.id = 'sbHeaderControls';
-      ctrls.className = 'sb-hctrls';
-      topIn.appendChild(ctrls);
-    }
-    ctrls.innerHTML = `
-      <button type="button" class="sb-lib-trigger" id="sbOpenLibrary" aria-haspopup="dialog" aria-controls="sbDrawerRoot">
-        ${ICONS.library}
-        <span>Library</span>
-        <span class="sb-lib-count" id="sbLibCount">${totalItemCount()}</span>
-      </button>
-    `;
-    updateHeaderCount();
-    document.getElementById('sbOpenLibrary').onclick = () => {
-      const curCy = (typeof st !== 'undefined' && st.cy) ? st.cy : 'sem1_c_cycle';
-      const curCode = (typeof st !== 'undefined' && st.subj) ? subjCodeForId(st.subj) : '';
-      openLibrary(curCode || pickDefaultSubject(curCy), curCy);
-    };
-  }
-
-  function pickDefaultSubject(ck) {
-    const list = getSubjectsForCycle(ck);
-    const firstOk = list.find(s => itemsForSubject(s.code).total > 0);
-    return firstOk ? firstOk.code : (list[0]?.code || 'BCSCHE112');
-  }
-
-  // ---------- 3. Compact File & Video Row Renderers ----------
-  function noteRowHtml(n, metaOverride, allowDelete) {
-    const k = kindOf(n);
-    const title = cleanTitle(n.title);
-    const secKey = resolveSection(n);
-    const secShort = secKey === 'lab' ? 'Lab Manuals & Videos'
-      : secKey === 'syllabus' ? 'Syllabus & Textbooks'
-      : secKey === 'others' ? 'Others'
-      : `Module ${secKey}`;
-    const sizeTxt = k.isLink ? 'External Link' : fmtBytes(n.file_size_bytes);
-    const metaText = metaOverride ? `${metaOverride} · ${sizeTxt}` : `${secShort} · ${sizeTxt}`;
-    const fname = (n.file_path || 'resource').split('/').pop().replace(/^\d{10,}_/, '');
-    const dlUrl = k.isLink ? n.file_url : (n.file_url + (n.file_url.includes('?') ? '&' : '?') + 'download=' + encodeURIComponent(fname));
-
-    let actions = '';
-    if (k.isZip) {
-      actions = `<a class="sb-act-btn dl" href="${h(dlUrl)}" download title="Download ZIP">${ICONS.dl}<span>Download</span></a>`;
-    } else if (k.isLink) {
-      actions = `<a class="sb-act-btn" href="${h(n.file_url)}" target="_blank" rel="noopener">${ICONS.ext}<span>Open</span></a>`;
-    } else {
-      actions = `
-        <a class="sb-act-btn" href="${h(n.file_url)}" target="_blank" rel="noopener">${ICONS.ext}<span>View</span></a>
-        <a class="sb-act-btn dl" href="${h(dlUrl)}" download>${ICONS.dl}<span>Download</span></a>
-      `;
-    }
-
-    if (allowDelete && n.id) {
-      actions += `<button type="button" class="sb-act-btn del" data-sb-del="${h(n.id)}" title="Delete resource" aria-label="Delete ${h(title)}">${ICONS.trash}</button>`;
-    }
-
-    return `<article class="sb-row">
-      <div class="sb-ext-badge sb-ico-${k.key}" aria-hidden="true">${ICONS[k.key] || ICONS.pdf}<span class="sb-ext">${k.label}</span></div>
-      <div class="sb-row-main">
-        <h5 class="sb-row-title">${h(title)}</h5>
-        <p class="sb-row-meta">${h(metaText)}</p>
-      </div>
-      <div class="sb-row-acts">${actions}</div>
-    </article>`;
-  }
-
-  function videoRowHtml(v, showSubjectPrefix) {
-    return `<a class="sb-vid-row" href="${h(v.url)}" target="_blank" rel="noopener">
-      <span class="sb-vid-no">${h(v.no)}</span>
-      <span class="sb-vid-main">
-        <span class="sb-vid-title">${h(v.title)}</span>
-        <span class="sb-vid-meta">${showSubjectPrefix ? 'Engineering Chemistry · ' : ''}Lab Video · Expt ${h(v.no)}</span>
-      </span>
-      <span class="sb-act-btn">${ICONS.video}<span>Watch</span></span>
-    </a>`;
-  }
-
-  // ---------- 4. Library Drawer Shell ----------
-  function ensureDrawer() {
-    let root = document.getElementById('sbDrawerRoot');
-    if (root) return root;
-    root = document.createElement('div');
-    root.id = 'sbDrawerRoot';
-    root.setAttribute('aria-hidden', 'true');
-    root.innerHTML = `
-      <div class="sb-scrim" id="sbDrawerScrim"></div>
-      <aside class="sb-drawer" role="dialog" aria-modal="true" aria-labelledby="sbDrawerTitle">
-        <div class="sb-dr-sticky">
-          <div class="sb-dr-top">
-            <div class="sb-dr-title-wrap">
-              <h2 class="sb-dr-title" id="sbDrawerTitle">Library</h2>
-            </div>
-            <div class="sb-dr-acts" id="sbDrHeaderActs"></div>
-          </div>
-
-          <div class="sb-subbar">
-            <div class="sb-seg" id="sbSemSeg" role="group" aria-label="Choose semester"></div>
-            <div class="sb-seg" id="sbViewSeg" role="group" aria-label="Library view mode"></div>
-          </div>
-
-          <div class="sb-dr-controls" id="sbDrControls">
-            <label class="sb-dr-search" aria-label="Search across all subjects">
-              ${ICONS.search}
-              <input id="sbDrawerSearch" type="search" placeholder="Search notes, slides, lab videos..." autocomplete="off" spellcheck="false">
-              <button type="button" class="sb-sclr" id="sbDrawerSearchClr" aria-label="Clear search" hidden>&times;</button>
-            </label>
-            <div class="sb-select-stack" id="sbSelectStack">
-              <div class="sb-select-wrap">
-                <select id="sbSubjSelect" aria-label="Select subject"></select>
-                <span class="sb-sel-chev">${ICONS.chevDown}</span>
-              </div>
-              <div class="sb-select-wrap">
-                <select id="sbModSelect" aria-label="Select module or section"></select>
-                <span class="sb-sel-chev">${ICONS.chevDown}</span>
-              </div>
-            </div>
-          </div>
+  function ensureUploadModal() {
+    let back = document.getElementById('sbUploadBack');
+    if (back) return back;
+    back = document.createElement('div');
+    back.id = 'sbUploadBack';
+    back.className = 'sb-modal-back';
+    back.setAttribute('role', 'dialog');
+    back.setAttribute('aria-modal', 'true');
+    back.innerHTML = `
+      <div class="sb-modal">
+        <div class="sb-modal-head">
+          <h3 class="sb-modal-title">Upload Resource</h3>
+          <button type="button" class="sb-close-btn" id="sbUploadClose" aria-label="Close upload modal">${ICONS.close}</button>
         </div>
-        <div class="sb-dr-body" id="sbDrawerBody"></div>
-      </aside>
+        <div class="sb-modal-body" id="sbUploadBody"></div>
+      </div>
     `;
-    document.body.appendChild(root);
-
-    root.querySelector('#sbDrawerScrim').onclick = closeLibrary;
-
-    const si = root.querySelector('#sbDrawerSearch');
-    const clr = root.querySelector('#sbDrawerSearchClr');
-    si.addEventListener('input', e => {
-      drawerQuery = e.target.value;
-      clr.hidden = !drawerQuery;
-      document.getElementById('sbSelectStack').hidden = !!drawerQuery.trim();
-      renderDrawerBody();
-    });
-    clr.onclick = clearDrawerSearch;
-
-    root.querySelector('#sbSubjSelect').addEventListener('change', e => {
-      selectedSubj = e.target.value;
-      selectedSection = 'ALL';
-      renderModuleSelect();
-      renderDrawerBody();
-    });
-
-    root.querySelector('#sbModSelect').addEventListener('change', e => {
-      selectedSection = e.target.value;
-      renderDrawerBody();
-    });
-
-    return root;
+    document.body.appendChild(back);
+    back.addEventListener('click', e => { if (e.target === back && !(bulkState && bulkState.busy)) closeUploadModal(); });
+    back.querySelector('#sbUploadClose').onclick = () => { if (!(bulkState && bulkState.busy)) closeUploadModal(); };
+    return back;
   }
 
-  function clearDrawerSearch() {
-    drawerQuery = '';
-    const si = document.getElementById('sbDrawerSearch');
-    const clr = document.getElementById('sbDrawerSearchClr');
-    if (si) si.value = '';
-    if (clr) clr.hidden = true;
-    const stack = document.getElementById('sbSelectStack');
-    if (stack) stack.hidden = false;
-    renderDrawerBody();
-    si?.focus();
-  }
-
-  function openLibrary(subjectCode, cycleKey) {
-    const root = ensureDrawer();
-    activeCycle = cycleKey || ((typeof st !== 'undefined' && st.cy) ? st.cy : 'sem1_c_cycle');
-    selectedSubj = subjectCode || pickDefaultSubject(activeCycle);
-    selectedSection = 'ALL';
-    drawerView = 'files';
-    drawerQuery = '';
-
-    const si = root.querySelector('#sbDrawerSearch');
-    const clr = root.querySelector('#sbDrawerSearchClr');
-    if (si) si.value = '';
-    if (clr) clr.hidden = true;
-
-    drawerOpen = true;
-    root.classList.add('open');
-    root.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-
-    updateHeaderCount();
-    renderDrawerAll();
-
-    setTimeout(() => {
-      root.querySelector('#sbCloseBtn')?.focus({ preventScroll: true });
-    }, 60);
-  }
-
-  function closeLibrary() {
-    const root = document.getElementById('sbDrawerRoot');
-    if (!root) return;
-    drawerOpen = false;
-    root.classList.remove('open');
-    root.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && drawerOpen) closeLibrary();
-  });
-
-  // ---------- 5. Header Controls, Semester & View Toggles ----------
-  function renderDrawerHeaderActs() {
-    const el = document.getElementById('sbDrHeaderActs');
-    if (!el) return;
-    el.innerHTML = `
-      <button type="button" class="sb-hdr-btn${uploadAccOpen ? ' on' : ''}" id="sbUploadToggle">${ICONS.plus}<span>Upload</span></button>
-      <button type="button" class="sb-close-btn" id="sbCloseBtn" aria-label="Close Library">${ICONS.close}</button>
-    `;
-    el.querySelector('#sbCloseBtn').onclick = closeLibrary;
-    el.querySelector('#sbUploadToggle').onclick = () => {
-      uploadAccOpen = !uploadAccOpen;
-      if (uploadAccOpen) uploadSem = activeCycle;
-      renderDrawerHeaderActs();
-      renderDrawerBody();
-    };
-  }
-
-  function renderSemToggle() {
-    const seg = document.getElementById('sbSemSeg');
-    if (!seg) return;
-    seg.innerHTML = getCycleKeys().map(ck => `
-      <button type="button" class="sb-seg-btn${ck === activeCycle ? ' on' : ''}" data-sb-sem="${h(ck)}" aria-pressed="${ck === activeCycle}">${h(getCycleShort(ck))}</button>
-    `).join('');
-    seg.querySelectorAll('[data-sb-sem]').forEach(btn => {
-      btn.onclick = () => {
-        activeCycle = btn.dataset.sbSem;
-        const list = getSubjectsForCycle(activeCycle);
-        if (!list.some(s => s.code === selectedSubj)) {
-          selectedSubj = pickDefaultSubject(activeCycle);
-          selectedSection = 'ALL';
-        }
-        renderDrawerAll();
-      };
-    });
-  }
-
-  function renderViewToggle() {
-    const seg = document.getElementById('sbViewSeg');
-    if (!seg) return;
-    seg.innerHTML = `
-      <button type="button" class="sb-seg-btn${drawerView === 'files' ? ' on' : ''}" data-sb-view="files" aria-pressed="${drawerView === 'files'}">Files</button>
-      <button type="button" class="sb-seg-btn${drawerView === 'status' ? ' on' : ''}" data-sb-view="status" aria-pressed="${drawerView === 'status'}">Status</button>
-    `;
-    seg.querySelectorAll('[data-sb-view]').forEach(btn => {
-      btn.onclick = () => {
-        drawerView = btn.dataset.sbView;
-        renderDrawerAll();
-      };
-    });
-  }
-
-  // ---------- 6. Two Stacked Full-Width Native <select> Dropdowns ----------
-  function renderSubjectSelect() {
-    const sel = document.getElementById('sbSubjSelect');
-    if (!sel) return;
-    const subs = getSubjectsForCycle(activeCycle);
-    if (!subs.some(s => s.code === selectedSubj)) {
-      selectedSubj = pickDefaultSubject(activeCycle);
-    }
-    sel.innerHTML = subs.map(s => {
-      const cnt = itemsForSubject(s.code).total;
-      return `<option value="${h(s.code)}"${s.code === selectedSubj ? ' selected' : ''}>${h(s.name)} (${cnt})</option>`;
-    }).join('');
-  }
-
-  function renderModuleSelect() {
-    const sel = document.getElementById('sbModSelect');
-    if (!sel) return;
-    const total = itemsForSubject(selectedSubj).total;
-    const { mods, others } = sectionsForSubject(selectedSubj);
-
-    const optHtml = s => {
-      const suffix = s.count > 0 ? ` (${s.count})` : '';
-      return `<option value="${h(s.key)}"${selectedSection === s.key ? ' selected' : ''}>${h(s.label + suffix)}</option>`;
-    };
-
-    sel.innerHTML = `
-      <option value="ALL"${selectedSection === 'ALL' ? ' selected' : ''}>All Resources (${total})</option>
-      <optgroup label="Modules">${mods.map(optHtml).join('')}</optgroup>
-      <optgroup label="Other Sections">${others.map(optHtml).join('')}</optgroup>
-    `;
-  }
-
-  // ---------- 7. Direct Upload Resource Form & Delete Logic (no sign-in gate) ----------
-  function ownerPanelHtml() {
-    if (!uploadAccOpen) return '';
-
+  function openUploadModal(prefillSubj, prefillSection) {
+    uploadSem = activeCycle;
     const semSubs = getSubjectsForCycle(uploadSem);
-    const activeUploadSubj = semSubs.some(s => s.code === selectedSubj) ? selectedSubj : (semSubs[0]?.code || '');
-    const secOpts = [1, 2, 3, 4, 5].map(num => `<option value="${num}">${h(sectionLabelFor(activeUploadSubj, String(num)))}</option>`).join('')
+    if (prefillSubj && semSubs.some(s => s.code === prefillSubj)) uploadSubj = prefillSubj;
+    else if (activeSubj !== 'ALL' && semSubs.some(s => s.code === activeSubj)) uploadSubj = activeSubj;
+    else uploadSubj = semSubs[0]?.code || 'BCSMAT111';
+    uploadSection = prefillSection || '1';
+    uploadMode = 'file';
+    uploadModalOpen = true;
+    ensureUploadModal().classList.add('open');
+    renderUploadModal();
+  }
+
+  function closeUploadModal() {
+    uploadModalOpen = false;
+    const back = document.getElementById('sbUploadBack');
+    if (back) back.classList.remove('open');
+  }
+
+  function renderUploadModal() {
+    const body = document.getElementById('sbUploadBody');
+    if (!body) return;
+    const semSubs = getSubjectsForCycle(uploadSem);
+    if (!semSubs.some(s => s.code === uploadSubj)) uploadSubj = semSubs[0]?.code || '';
+
+    const secOpts = [1, 2, 3, 4, 5].map(num => `<option value="${num}"${uploadSection === String(num) ? ' selected' : ''}>${h(groupLabelFor(String(num), uploadSubj))}</option>`).join('')
       + `<optgroup label="Other Sections">`
-      + OTHER_SECTIONS.map(sec => `<option value="${sec.key}">${h(sec.label)}</option>`).join('')
+      + UPLOAD_OTHER_SECTIONS.map(sec => `<option value="${sec.key}"${uploadSection === sec.key ? ' selected' : ''}>${h(sec.label)}</option>`).join('')
       + `</optgroup>`;
 
-    const modeSeg = `<div class="sb-mode-seg" role="group" aria-label="Resource type">
-            <button type="button" class="sb-mode-btn${uploadMode === 'file' ? ' on' : ''}" data-sb-upmode="file">Upload File</button>
-            <button type="button" class="sb-mode-btn${uploadMode === 'link' ? ' on' : ''}" data-sb-upmode="link">External Link</button>
-            <button type="button" class="sb-mode-btn${uploadMode === 'bulk' ? ' on' : ''}" data-sb-upmode="bulk">Bulk ZIP Import</button>
-          </div>`;
+    const modeSeg = `<div class="sb-mode-seg" role="group" aria-label="Upload mode">
+      <button type="button" class="sb-mode-btn${uploadMode === 'file' ? ' on' : ''}" data-sb-upmode="file">Upload File</button>
+      <button type="button" class="sb-mode-btn${uploadMode === 'link' ? ' on' : ''}" data-sb-upmode="link">External Link</button>
+      <button type="button" class="sb-mode-btn${uploadMode === 'bulk' ? ' on' : ''}" data-sb-upmode="bulk">Bulk ZIP Import</button>
+    </div>`;
 
-    let bodyHtml = '';
     if (uploadMode === 'bulk') {
       const bs = bulkState;
       const previewHtml = bs ? `
         <div class="sb-bulk-summary">
-          <div class="sb-bulk-stats">
-            ${bs.busy && !bs.items.length
-              ? h(bs.progressLabel || 'Reading ZIP archive...')
-              : `${bs.readyCount} file${bs.readyCount === 1 ? '' : 's'} ready · ${bs.dupCount} duplicate${bs.dupCount === 1 ? '' : 's'} skipped${bs.overCount ? ` · ${bs.overCount} over 50 MB` : ''}${bs.hasManifest ? ' · manifest.json' : ''}`}
-          </div>
+          <div class="sb-bulk-stats">${bs.busy && !bs.items.length ? h(bs.progressLabel || 'Reading ZIP archive...') : `${bs.readyCount} ready · ${bs.dupCount} duplicate${bs.dupCount === 1 ? '' : 's'} skipped${bs.overCount ? ` · ${bs.overCount} over 50 MB` : ''}${bs.hasManifest ? ' · manifest.json' : ''}`}</div>
           ${bs.items.length ? `<div class="sb-bulk-list">${bs.items.slice(0, 60).map(it => {
             const tagCls = it.status === 'uploaded' || it.status === 'ready' ? 'ok' : (it.status === 'failed' || it.status === 'oversized' ? 'err' : '');
             const tagTxt = it.status === 'ready' ? 'Ready' : it.status === 'duplicate' ? 'Duplicate' : it.status === 'oversized' ? '>50 MB' : it.status === 'uploaded' ? 'Done' : 'Failed';
             return `<div class="sb-bulk-item${it.status === 'duplicate' || it.status === 'oversized' ? ' skip' : ''}">
               <span class="sb-bulk-item-l">
                 <span class="sb-bulk-item-t">${h(it.title)}</span>
-                <span class="sb-bulk-item-m">${h(it.subject_code)} · ${h(it.sectionLabel)}${it.sizeBytes ? ' · ' + fmtBytes(it.sizeBytes) : ''}</span>
+                <span class="sb-bulk-item-m">${h(it.subject_name)} · ${h(it.sectionLabel)}${it.sizeBytes ? ' · ' + fmtBytes(it.sizeBytes) : ''}</span>
               </span>
               <span class="sb-bulk-tag ${tagCls}">${tagTxt}</span>
             </div>`;
@@ -1011,15 +936,12 @@
           ${(bs.busy || bs.progressPct > 0) ? `<div class="sb-pbar" id="sbBulkPbar"><i style="width:${bs.progressPct}%"></i></div>` : ''}
         </div>
       ` : '';
-
-      bodyHtml = `<div class="sb-form" id="sbBulkForm">
+      body.innerHTML = `<div class="sb-form">
         ${modeSeg}
-        <label class="sb-field">Default Semester (used if not in manifest/folder path)
-          <select class="sb-input" id="sbUpSem">
-            ${getCycleKeys().map(ck => `<option value="${h(ck)}"${ck === uploadSem ? ' selected' : ''}>${h(getCycleShort(ck))}</option>`).join('')}
-          </select>
+        <label class="sb-field">Default Semester
+          <select class="sb-input" id="sbUpSem">${getCycleKeys().map(ck => `<option value="${h(ck)}"${ck === uploadSem ? ' selected' : ''}>${h(getCycleShort(ck))}</option>`).join('')}</select>
         </label>
-        <label class="sb-field">Select .zip archive (no cap on ZIP size; 50 MB max per extracted file)
+        <label class="sb-field">Select .zip archive (50 MB max per extracted file)
           <input class="sb-file-input" id="sbBulkZipInput" type="file" accept=".zip,application/zip,application/x-zip-compressed"${bs && bs.busy ? ' disabled' : ''}>
         </label>
         ${previewHtml}
@@ -1030,181 +952,116 @@
         </div>
       </div>`;
     } else {
-      bodyHtml = `<form class="sb-form" id="sbUploadForm">
-          <div class="sb-form-2">
-            <label class="sb-field">Semester
-              <select class="sb-input" id="sbUpSem">
-                ${getCycleKeys().map(ck => `<option value="${h(ck)}"${ck === uploadSem ? ' selected' : ''}>${h(getCycleShort(ck))}</option>`).join('')}
-              </select>
-            </label>
-            <label class="sb-field">Subject
-              <select class="sb-input" id="sbUpSubj" required>
-                ${semSubs.map(s => `<option value="${h(s.code)}" data-name="${h(s.name)}"${s.code === activeUploadSubj ? ' selected' : ''}>${h(s.name)}</option>`).join('')}
-              </select>
-            </label>
-          </div>
-          <label class="sb-field">Section
-            <select class="sb-input" id="sbUpSection" required>${secOpts}</select>
+      body.innerHTML = `<form class="sb-form" id="sbUploadForm">
+        ${modeSeg}
+        <div class="sb-form-2">
+          <label class="sb-field">Semester
+            <select class="sb-input" id="sbUpSem">${getCycleKeys().map(ck => `<option value="${h(ck)}"${ck === uploadSem ? ' selected' : ''}>${h(getCycleShort(ck))}</option>`).join('')}</select>
           </label>
-          ${modeSeg}
-          ${uploadMode === 'file'
-            ? `<label class="sb-field">File (PDF, PPTX, DOCX, PNG/JPG/WEBP, ZIP — max 50 MB)
-                <input class="sb-file-input" id="sbUpFile" type="file" accept=".pdf,.pptx,.ppt,.docx,.doc,.png,.jpg,.jpeg,.webp,.zip,application/zip,application/x-zip-compressed" required>
-              </label>`
-            : `<label class="sb-field">External URL (Google Drive, YouTube, etc.)
-                <input class="sb-input" id="sbUpUrl" type="url" placeholder="https://drive.google.com/..." required>
-              </label>`}
-          <label class="sb-field">Title (auto-filled from filename if left blank)
-            <input class="sb-input" id="sbUpTitle" type="text" placeholder="e.g. Module 2 — Sensors and Corrosion Notes">
+          <label class="sb-field">Subject
+            <select class="sb-input" id="sbUpSubj" required>${semSubs.map(s => `<option value="${h(s.code)}" data-name="${h(s.name)}"${s.code === uploadSubj ? ' selected' : ''}>${h(s.name)}</option>`).join('')}</select>
           </label>
-          <p class="sb-prog-msg" id="sbUpMsg" role="status"></p>
-          <div class="sb-form-acts">
-            <span class="sb-grp-cnt">${uploadMode === 'file' ? 'Bucket: study-pdfs' : 'Saved to study_notes'}</span>
-            <button type="submit" class="sb-submit-btn" id="sbUpSubmit">${uploadMode === 'file' ? 'Upload &amp; Publish' : 'Add Link'}</button>
-          </div>
-        </form>`;
+        </div>
+        <label class="sb-field">Section
+          <select class="sb-input" id="sbUpSection" required>${secOpts}</select>
+        </label>
+        ${uploadMode === 'file'
+          ? `<label class="sb-field">File (PDF, PPTX, DOCX, PNG/JPG/WEBP, ZIP — max 50 MB)
+              <input class="sb-file-input" id="sbUpFile" type="file" accept=".pdf,.pptx,.ppt,.docx,.doc,.png,.jpg,.jpeg,.webp,.zip,application/zip,application/x-zip-compressed" required>
+            </label>`
+          : `<label class="sb-field">External URL (Google Drive, YouTube, etc.)
+              <input class="sb-input" id="sbUpUrl" type="url" placeholder="https://drive.google.com/..." required>
+            </label>`}
+        <label class="sb-field">Title (auto-filled from filename if blank)
+          <input class="sb-input" id="sbUpTitle" type="text" placeholder="e.g. Module 2 — Sensors and Corrosion Notes">
+        </label>
+        <p class="sb-prog-msg" id="sbUpMsg" role="status"></p>
+        <div class="sb-form-acts">
+          <span class="sb-grp-cnt">${uploadMode === 'file' ? 'Direct upload to Library' : 'Saved directly to Library'}</span>
+          <button type="submit" class="sb-submit-btn" id="sbUpSubmit">${uploadMode === 'file' ? 'Upload &amp; Publish' : 'Add Link'}</button>
+        </div>
+      </form>`;
     }
 
-    return `<details class="sb-upload-acc" id="sbUploadAcc" open>
-      <summary>
-        <span>Upload Resource</span>
-        <span class="sb-grp-cnt">Direct upload</span>
-      </summary>
-      <div class="sb-upload-body">${bodyHtml}</div>
-    </details>`;
-  }
-
-  function wireOwnerPanelEvents(container) {
-    const acc = container.querySelector('#sbUploadAcc');
-    if (acc) {
-      acc.addEventListener('toggle', () => {
-        if (!acc.open) {
-          uploadAccOpen = false;
-          renderDrawerHeaderActs();
-        }
-      });
-    }
-
-    container.querySelector('#sbUpSem')?.addEventListener('change', e => {
-      uploadSem = e.target.value;
-      renderDrawerBody();
-    });
-
-    container.querySelector('#sbUpSubj')?.addEventListener('change', e => {
-      const code = e.target.value;
-      const secSel = container.querySelector('#sbUpSection');
-      if (secSel) {
-        secSel.innerHTML = [1, 2, 3, 4, 5].map(num => `<option value="${num}">${h(sectionLabelFor(code, String(num)))}</option>`).join('')
-          + `<optgroup label="Other Sections">`
-          + OTHER_SECTIONS.map(sec => `<option value="${sec.key}">${h(sec.label)}</option>`).join('')
-          + `</optgroup>`;
-      }
-    });
-
-    container.querySelectorAll('[data-sb-upmode]').forEach(btn => {
+    body.querySelectorAll('[data-sb-upmode]').forEach(btn => {
       btn.onclick = () => {
         if (bulkState && bulkState.busy) return;
         uploadMode = btn.dataset.sbUpmode;
-        renderDrawerBody();
+        renderUploadModal();
       };
     });
-
-    container.querySelector('#sbBulkZipInput')?.addEventListener('change', e => {
-      const f = e.target.files[0];
-      if (f) inspectBulkZip(f);
+    body.querySelector('#sbUpSem')?.addEventListener('change', e => {
+      uploadSem = e.target.value;
+      renderUploadModal();
     });
-
-    container.querySelector('#sbBulkStartBtn')?.addEventListener('click', runBulkUpload);
-
-    container.querySelector('#sbUpFile')?.addEventListener('change', e => {
+    body.querySelector('#sbUpSubj')?.addEventListener('change', e => {
+      uploadSubj = e.target.value;
+      renderUploadModal();
+    });
+    body.querySelector('#sbUpSection')?.addEventListener('change', e => { uploadSection = e.target.value; });
+    body.querySelector('#sbBulkZipInput')?.addEventListener('change', e => { const f = e.target.files[0]; if (f) inspectBulkZip(f); });
+    body.querySelector('#sbBulkStartBtn')?.addEventListener('click', runBulkUpload);
+    body.querySelector('#sbUpFile')?.addEventListener('change', e => {
       const f = e.target.files[0];
-      const titleInput = container.querySelector('#sbUpTitle');
+      const titleInput = body.querySelector('#sbUpTitle');
       if (f && titleInput && !titleInput.value.trim()) {
-        const base = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
-        titleInput.value = cleanTitle(base);
+        titleInput.value = cleanTitle(f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim());
       }
     });
-
-    container.querySelector('#sbUploadForm')?.addEventListener('submit', async e => {
+    body.querySelector('#sbUploadForm')?.addEventListener('submit', async e => {
       e.preventDefault();
       if (!sb) return showToast('Supabase unavailable.', 'err');
-      const semSel = container.querySelector('#sbUpSem');
-      const subjSel = container.querySelector('#sbUpSubj');
-      const secSel = container.querySelector('#sbUpSection');
-      const titleInput = container.querySelector('#sbUpTitle');
-      const msg = container.querySelector('#sbUpMsg');
-      const submitBtn = container.querySelector('#sbUpSubmit');
+      const semSel = body.querySelector('#sbUpSem');
+      const subjSel = body.querySelector('#sbUpSubj');
+      const secSel = body.querySelector('#sbUpSection');
+      const titleInput = body.querySelector('#sbUpTitle');
+      const msg = body.querySelector('#sbUpMsg');
+      const submitBtn = body.querySelector('#sbUpSubmit');
 
       const semSlug = getCycleSlug(semSel.value);
       const subject_code = subjSel.value;
       const subject_name = subjSel.options[subjSel.selectedIndex]?.dataset?.name || displayNameFor(subject_code);
-      const subjectSlug = safeSlug(subject_code);
       const secVal = secSel.value;
       const isMod = /^[1-5]$/.test(secVal);
       const module_no = isMod ? Number(secVal) : 6;
-      const sectionSlug = isMod
-        ? `module-${secVal}`
-        : (OTHER_SECTIONS.find(s => s.key === secVal)?.slug || 'others');
+      const sectionSlug = isMod ? `module-${secVal}` : (UPLOAD_OTHER_SECTIONS.find(s => s.key === secVal)?.slug || 'others');
       const ts = Date.now();
 
       submitBtn.disabled = true;
       try {
-        let file_path = '';
-        let file_url = '';
-        let file_size_bytes = 0;
-        let title = titleInput.value.trim();
-
+        let file_path = '', file_url = '', file_size_bytes = 0, title = titleInput.value.trim();
         if (uploadMode === 'file') {
-          const file = container.querySelector('#sbUpFile').files[0];
+          const file = body.querySelector('#sbUpFile').files[0];
           if (!file) throw new Error('Please choose a file.');
           if (file.size > MAX_FILE_BYTES) throw new Error('File exceeds 50 MB limit.');
-          if (!title) {
-            title = cleanTitle(file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim());
-          }
+          if (!title) title = cleanTitle(file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim());
           const cleanFile = safeFilename(file.name);
-          file_path = `${semSlug}/${subjectSlug}/${sectionSlug}/${ts}_${cleanFile}`;
+          file_path = `${semSlug}/${safeSlug(subject_code)}/${sectionSlug}/${ts}_${cleanFile}`;
           file_size_bytes = file.size;
-
-          const ext = extOf(file.name);
-          const contentType = file.type || (ext === 'zip' ? 'application/zip' : 'application/octet-stream');
-
+          const contentType = file.type || MIME_BY_EXT[extOf(file.name)] || 'application/octet-stream';
           msg.textContent = `Uploading ${cleanFile} (${fmtBytes(file.size)})...`;
-          const { error: upErr } = await sb.storage
-            .from('study-pdfs')
-            .upload(file_path, file, { upsert: false, contentType });
+          const { error: upErr } = await sb.storage.from('study-pdfs').upload(file_path, file, { upsert: false, contentType });
           if (upErr) throw upErr;
-
           const { data: urlData } = sb.storage.from('study-pdfs').getPublicUrl(file_path);
           file_url = urlData.publicUrl;
         } else {
-          const rawUrl = container.querySelector('#sbUpUrl').value.trim();
+          const rawUrl = body.querySelector('#sbUpUrl').value.trim();
           if (!/^https?:\/\//i.test(rawUrl)) throw new Error('Please enter a valid http(s) URL.');
           if (!title) throw new Error('Please enter a title for the link.');
-          file_path = `ext/${semSlug}/${subjectSlug}/${sectionSlug}/${ts}_${safeSlug(title)}`;
+          file_path = `ext/${semSlug}/${safeSlug(subject_code)}/${sectionSlug}/${ts}_${safeSlug(title)}`;
           file_url = rawUrl;
-          file_size_bytes = 0;
           msg.textContent = 'Saving link...';
         }
-
         const { error: dbErr } = await sb.from('study_notes').insert({
-          subject_code,
-          subject_name,
-          module_no,
-          title,
-          description: '',
-          file_path,
-          file_url,
-          file_size_bytes,
-          uploaded_by: null,
+          subject_code, subject_name, module_no, title, description: '',
+          file_path, file_url, file_size_bytes, uploaded_by: null,
         });
         if (dbErr) throw dbErr;
-
-        msg.textContent = '';
         showToast(`Published "${title}" to ${subject_name}.`);
         activeCycle = semSel.value;
-        selectedSubj = subject_code;
-        selectedSection = secVal;
-        uploadAccOpen = false;
+        activeSubj = subject_code;
+        activeModFilter = 'ALL';
+        closeUploadModal();
         await loadNotes();
       } catch (err) {
         msg.textContent = err.message || 'Upload failed.';
@@ -1219,65 +1076,312 @@
     if (!sb) return;
     const row = notes.find(n => n.id === id);
     if (!row) return;
-    if (!window.confirm(`Delete "${cleanTitle(row.title)}" from the Library?`)) return;
-
+    if (!window.confirm(`Delete "${stripCodesFromTitle(row.title)}" from the Library?`)) return;
     try {
       const { error: dbErr } = await sb.from('study_notes').delete().eq('id', row.id);
       if (dbErr) throw dbErr;
-
       if (!isExternalRow(row) && row.file_path) {
         const { error: stErr } = await sb.storage.from('study-pdfs').remove([row.file_path]);
         if (stErr) console.warn('Storage remove warning:', stErr.message);
       }
-
-      showToast(`Deleted "${cleanTitle(row.title)}".`);
+      showToast(`Deleted "${stripCodesFromTitle(row.title)}".`);
       await loadNotes();
     } catch (err) {
       showToast('Delete failed: ' + (err.message || err), 'err');
     }
   }
 
-  // ---------- 8. Drawer Body Renderers ("Files" & "Status" 5×5 Matrix) ----------
-  function renderStatusMatrix(body) {
+  // ---------- Full-Screen Library Dashboard Shell ----------
+  function ensureDashboard() {
+    let root = document.getElementById('sbLibDash');
+    if (root) return root;
+    root = document.createElement('div');
+    root.id = 'sbLibDash';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', 'Library Dashboard');
+    root.innerHTML = `
+      <header class="sb-cmdbar">
+        <div class="sb-cmd-left">
+          <button type="button" class="sb-back-btn" id="sbBackHome" aria-label="Back to Question Bank">
+            ${ICONS.back}<span class="sb-back-txt">Back to Question Bank</span>
+          </button>
+          <h2 class="sb-brand">Library</h2>
+          <div class="sb-seg" id="sbSemSeg" role="group" aria-label="Choose semester"></div>
+        </div>
+        <label class="sb-cmd-search" aria-label="Search all resources">
+          ${ICONS.search}
+          <input id="sbLibSearch" type="search" placeholder="Search all resources..." autocomplete="off" spellcheck="false">
+          <button type="button" class="sb-sclr" id="sbLibSearchClr" aria-label="Clear search" hidden>&times;</button>
+        </label>
+        <div class="sb-cmd-right">
+          <button type="button" class="sb-hdr-btn" id="sbStatusBtn" title="Module Coverage Status Table" aria-pressed="false">
+            ${ICONS.grid}<span class="sb-status-txt">Status Table</span><span class="sb-hdr-pill" id="sbStatusPill">0/0</span>
+          </button>
+          <button type="button" class="sb-hdr-btn primary" id="sbOpenUpload">
+            ${ICONS.plus}<span>Upload</span>
+          </button>
+          <button type="button" class="sb-admin-toggle" id="sbAdminToggle" aria-pressed="false" title="Toggle Admin Mode to show Delete buttons">
+            <span class="sb-sw" aria-hidden="true"></span><span class="sb-admin-txt">Admin Mode</span>
+          </button>
+        </div>
+      </header>
+      <div class="sb-workspace">
+        <nav class="sb-rail" aria-label="Subjects">
+          <div class="sb-rail-label">Subjects</div>
+          <div class="sb-rail-list" id="sbRailList"></div>
+        </nav>
+        <section class="sb-main" id="sbMain">
+          <div class="sb-main-inner" id="sbMainInner"></div>
+        </section>
+      </div>
+    `;
+    document.body.appendChild(root);
+
+    root.querySelector('#sbBackHome').onclick = closeLibrary;
+    root.querySelector('#sbStatusBtn').onclick = () => {
+      libView = libView === 'status' ? 'files' : 'status';
+      renderDashboard();
+    };
+    root.querySelector('#sbOpenUpload').onclick = () => openUploadModal();
+    root.querySelector('#sbAdminToggle').onclick = () => {
+      adminMode = !adminMode;
+      renderDashboard();
+    };
+
+    const si = root.querySelector('#sbLibSearch');
+    const clr = root.querySelector('#sbLibSearchClr');
+    si.addEventListener('input', e => {
+      libQuery = e.target.value;
+      clr.hidden = !libQuery;
+      if (libView === 'status' && libQuery.trim()) libView = 'files';
+      renderDashboard();
+    });
+    clr.onclick = clearSearch;
+
+    return root;
+  }
+
+  function clearSearch() {
+    libQuery = '';
+    const si = document.getElementById('sbLibSearch');
+    const clr = document.getElementById('sbLibSearchClr');
+    if (si) si.value = '';
+    if (clr) clr.hidden = true;
+    renderDashboard();
+    si?.focus();
+  }
+
+  function openLibrary(subjectCode, cycleKey) {
+    const root = ensureDashboard();
+    activeCycle = cycleKey || ((typeof st !== 'undefined' && st.cy) ? st.cy : 'sem1_c_cycle');
+    activeSubj = subjectCode || 'ALL';
+    activeModFilter = 'ALL';
+    activeType = 'all';
+    libView = 'files';
+    libQuery = '';
+    const si = root.querySelector('#sbLibSearch');
+    const clr = root.querySelector('#sbLibSearchClr');
+    if (si) si.value = '';
+    if (clr) clr.hidden = true;
+    libOpen = true;
+    root.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderDashboard();
+    setTimeout(() => root.querySelector('#sbBackHome')?.focus({ preventScroll: true }), 40);
+  }
+
+  function closeLibrary() {
+    if (readerOpen) closeReader();
+    if (uploadModalOpen) closeUploadModal();
+    const root = document.getElementById('sbLibDash');
+    if (!root) return;
+    libOpen = false;
+    root.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (readerOpen) { closeReader(); return; }
+      if (uploadModalOpen) { if (!(bulkState && bulkState.busy)) closeUploadModal(); return; }
+      if (libOpen) closeLibrary();
+    }
+  });
+
+  // ---------- Row Renderer ----------
+  function resourceRowHtml(item, showSubjPill, allowDelete) {
+    const k = item._kind;
+    const sizeTxt = item.isVideo ? 'Video' : (k.isLink ? 'Link' : fmtBytes(item.file_size_bytes));
+    const fname = item.isVideo ? '' : (item.file_path || 'resource').split('/').pop().replace(/^\d{10,}_/, '');
+    const dlUrl = (k.isLink || item.isVideo)
+      ? item.file_url
+      : (item.file_url + (item.file_url.includes('?') ? '&' : '?') + 'download=' + encodeURIComponent(fname));
+    const modPill = groupShortLabel(item._group);
+
+    let acts = '';
+    if (k.isZip) {
+      acts = `<a class="sb-act-btn dl" href="${h(dlUrl)}" download>${ICONS.dl}<span>Download</span></a>`;
+    } else if (item.isVideo) {
+      acts = `<button type="button" class="sb-act-btn" data-sb-view="${h(item._uid)}">${ICONS.eye}<span>View</span></button>`
+        + `<a class="sb-act-btn dl" href="${h(item.file_url)}" target="_blank" rel="noopener">${ICONS.ext}<span>Watch</span></a>`;
+    } else if (k.isLink) {
+      acts = `<a class="sb-act-btn" href="${h(item.file_url)}" target="_blank" rel="noopener">${ICONS.ext}<span>Open</span></a>`;
+    } else {
+      acts = `<button type="button" class="sb-act-btn" data-sb-view="${h(item._uid)}">${ICONS.eye}<span>View</span></button>`
+        + `<a class="sb-act-btn dl" href="${h(dlUrl)}" download>${ICONS.dl}<span>Download</span></a>`;
+    }
+
+    if (allowDelete && !item.isVideo && item.id) {
+      acts += `<button type="button" class="sb-act-btn del" data-sb-del="${h(item.id)}" title="Delete" aria-label="Delete ${h(item._cleanTitle)}">${ICONS.trash}</button>`;
+    }
+
+    return `<article class="sb-row">
+      <span class="sb-ext-badge sb-ico-${k.key}" aria-hidden="true">${h(k.label)}</span>
+      <div class="sb-row-main">
+        <h4 class="sb-row-title" title="${h(item._cleanTitle)}">${h(item._cleanTitle)}</h4>
+        <div class="sb-row-pills">
+          ${showSubjPill ? `<span class="sb-pill">${h(item._subjName)}</span>` : ''}
+          <span class="sb-pill">${h(modPill)}</span>
+          <span class="sb-size">${h(sizeTxt)}</span>
+        </div>
+      </div>
+      <div class="sb-row-acts">${acts}</div>
+    </article>`;
+  }
+
+  // ---------- Render Dashboard ----------
+  function renderTopBarControls() {
+    const semSeg = document.getElementById('sbSemSeg');
+    if (semSeg) {
+      semSeg.innerHTML = getCycleKeys().map(ck => `
+        <button type="button" class="sb-seg-btn${ck === activeCycle ? ' on' : ''}" data-sb-sem="${h(ck)}" aria-pressed="${ck === activeCycle}">${h(getCycleShort(ck))}</button>
+      `).join('');
+      semSeg.querySelectorAll('[data-sb-sem]').forEach(btn => {
+        btn.onclick = () => {
+          activeCycle = btn.dataset.sbSem;
+          activeSubj = 'ALL';
+          activeModFilter = 'ALL';
+          renderDashboard();
+        };
+      });
+    }
+
+    const cov = coreCoverageStats(activeCycle);
+    const statusBtn = document.getElementById('sbStatusBtn');
+    const statusPill = document.getElementById('sbStatusPill');
+    if (statusPill) statusPill.textContent = `${cov.covered}/${cov.total}`;
+    if (statusBtn) {
+      statusBtn.classList.toggle('active', libView === 'status');
+      statusBtn.setAttribute('aria-pressed', String(libView === 'status'));
+    }
+
+    const adm = document.getElementById('sbAdminToggle');
+    if (adm) {
+      adm.classList.toggle('on', adminMode);
+      adm.setAttribute('aria-pressed', String(adminMode));
+    }
+  }
+
+  function renderRail() {
+    const listEl = document.getElementById('sbRailList');
+    if (!listEl) return;
     const subs = getSubjectsForCycle(activeCycle);
-    let uploadedSlots = 0;
-    const totalSlots = subs.length * 5;
-    const missingBySubj = [];
+    const cyItems = cycleItems(activeCycle);
+
+    const rows = [{ code: 'ALL', name: 'All Resources', count: cyItems.length }].concat(
+      subs.map(s => ({
+        code: s.code,
+        name: s.name,
+        count: cyItems.filter(i => i.subject_code === s.code).length,
+      }))
+    );
+
+    listEl.innerHTML = rows.map(r => {
+      const on = libView === 'files' && activeSubj === r.code;
+      return `<button type="button" class="sb-rail-btn${on ? ' on' : ''}" data-sb-subj="${h(r.code)}" aria-pressed="${on}">
+        <span class="sb-rail-name">${h(r.name)}</span>
+        <span class="sb-rail-cnt">${r.count}</span>
+      </button>`;
+    }).join('');
+
+    listEl.querySelectorAll('[data-sb-subj]').forEach(btn => {
+      btn.onclick = () => {
+        activeSubj = btn.dataset.sbSubj;
+        activeModFilter = 'ALL';
+        libView = 'files';
+        renderDashboard();
+      };
+    });
+  }
+
+  function renderStatusView(inner) {
+    const cov = coreCoverageStats(activeCycle);
+    const subs = getSubjectsForCycle(activeCycle);
+    const missingStrip = cov.missingCount > 0
+      ? `<div class="sb-missing-strip" role="status" aria-live="polite"><strong>Missing Modules (${cov.missingCount}):</strong> ${h(cov.missingBySubj.join(' · '))}</div>`
+      : `<div class="sb-missing-strip all-ok" role="status" aria-live="polite"><strong>Missing Modules (0):</strong> All modules uploaded.</div>`;
 
     const rowsHtml = subs.map(s => {
-      const { mods } = sectionsForSubject(s.code);
-      const missingMods = [];
-      const cells = mods.map(m => {
-        const ok = m.count > 0;
-        if (ok) uploadedSlots++;
-        else missingMods.push(`M${m.key}`);
-        const tip = `${m.label} — ${ok ? `${m.count} file${m.count === 1 ? '' : 's'}` : 'Not uploaded yet'}`;
+      const sItems = allResources.filter(i => i.subject_code === s.code);
+      const isSupporting = SUPPORTING_ONLY_CODES.has(s.code);
+      const otherCnt = sItems.filter(i => ['lab', 'qb', 'exam', 'syllabus'].includes(i._group)).length;
+
+      if (isSupporting) {
+        return `<tr>
+          <td>
+            <span class="sb-mx-subj">${h(s.name)}</span>
+            <span class="sb-mx-sub">Supporting resources (${sItems.length})</span>
+          </td>
+          <td colspan="5"><span class="sb-mx-na">No module split — ${sItems.length} supporting file${sItems.length === 1 ? '' : 's'}</span></td>
+          <td class="sb-mx-cell">
+            <button type="button" class="sb-mx-btn" data-sb-jump-subj="${h(s.code)}" data-sb-jump-mod="ALL" title="${h(s.name + ' — ' + sItems.length + ' files')}">
+              <span class="sb-mx-dot ok" aria-hidden="true"></span><span>${sItems.length}</span>
+            </button>
+          </td>
+        </tr>`;
+      }
+
+      const modCells = [1, 2, 3, 4, 5].map(m => {
+        const key = String(m);
+        const cnt = sItems.filter(i => i._group === key).length;
+        const ok = cnt > 0;
+        const lbl = groupLabelFor(key, s.code);
+        const tip = ok ? `${lbl} — ${cnt} file${cnt === 1 ? '' : 's'} (click to view)` : `${lbl} — Missing (click to upload)`;
         return `<td class="sb-mx-cell">
-          <button type="button" class="sb-mx-btn" data-sb-jump-subj="${h(s.code)}" data-sb-jump-mod="${h(m.key)}" title="${h(tip)}" aria-label="${h(s.name + ' ' + tip)}">
-            <span class="sb-mx-dot ${ok ? 'ok' : 'miss'}" aria-hidden="true"></span>
+          <button type="button" class="sb-mx-btn" data-sb-mx="${ok ? 'open' : 'upload'}" data-sb-mx-subj="${h(s.code)}" data-sb-mx-mod="${key}" title="${h(tip)}" aria-label="${h(s.name + ' ' + tip)}">
+            <span class="sb-mx-dot ${ok ? 'ok' : 'miss'}" aria-hidden="true"></span>${ok ? `<span>${cnt}</span>` : ''}
           </button>
         </td>`;
       }).join('');
-      if (missingMods.length) {
-        missingBySubj.push(`${s.name} (${missingMods.join(', ')})`);
-      }
+
+      const otherCell = `<td class="sb-mx-cell">
+        <button type="button" class="sb-mx-btn" data-sb-jump-subj="${h(s.code)}" data-sb-jump-mod="others" title="${h(s.name + ' Labs, Question Banks & Others')}">
+          ${otherCnt > 0 ? `<span class="sb-mx-dot ok" aria-hidden="true"></span><span>${otherCnt}</span>` : `<span>—</span>`}
+        </button>
+      </td>`;
+
       return `<tr>
         <td>
-          <span class="sb-mx-subj" title="${h(s.name)}">${h(s.name)}</span>
-          <span class="sb-mx-code">${h(s.code)}</span>
+          <span class="sb-mx-subj">${h(s.name)}</span>
+          <span class="sb-mx-sub">${sItems.length} resource${sItems.length === 1 ? '' : 's'}</span>
         </td>
-        ${cells}
+        ${modCells}
+        ${otherCell}
       </tr>`;
     }).join('');
 
-    const missingCount = totalSlots - uploadedSlots;
-    const missingStripHtml = missingCount > 0
-      ? `<div class="sb-missing-strip" role="status" aria-live="polite"><strong>Missing Modules (${missingCount}):</strong> ${h(missingBySubj.join(' · '))}</div>`
-      : `<div class="sb-missing-strip all-ok" role="status" aria-live="polite"><strong>Missing Modules (0):</strong> All modules uploaded.</div>`;
-
-    body.innerHTML = ownerPanelHtml() + missingStripHtml + `
+    inner.innerHTML = `
+      <div class="sb-view-head">
+        <div>
+          <h3 class="sb-view-title">Module Coverage Status</h3>
+          <p class="sb-view-sub">Click a green cell to open its files, or a red cell to upload into that module.</p>
+        </div>
+        <button type="button" class="sb-hdr-btn" id="sbBackToFiles">${ICONS.back}<span>Back to Files</span></button>
+      </div>
+      ${missingStrip}
       <div class="sb-matrix-card">
-        <table class="sb-matrix" aria-label="Module upload status matrix">
+        <table class="sb-matrix" aria-label="Module coverage status table">
           <thead>
             <tr>
               <th>Subject</th>
@@ -1286,6 +1390,7 @@
               <th>M3</th>
               <th>M4</th>
               <th>M5</th>
+              <th>Others</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -1293,164 +1398,152 @@
       </div>
       <div class="sb-mx-legend">
         <span class="sb-mx-leg-items">
-          <span class="sb-mx-leg-item"><span class="sb-mx-dot ok" aria-hidden="true"></span>Uploaded</span>
-          <span class="sb-mx-leg-item"><span class="sb-mx-dot miss" aria-hidden="true"></span>Missing</span>
+          <span class="sb-mx-leg-item"><span class="sb-mx-dot ok" aria-hidden="true"></span>Uploaded (click to view)</span>
+          <span class="sb-mx-leg-item"><span class="sb-mx-dot miss" aria-hidden="true"></span>Missing (click to upload)</span>
         </span>
-        <span class="sb-mx-total">${uploadedSlots} / ${totalSlots} modules uploaded</span>
+        <span class="sb-mx-total">${cov.covered} / ${cov.total} core modules covered</span>
       </div>
     `;
 
-    wireOwnerPanelEvents(body);
-    body.querySelectorAll('[data-sb-jump-subj]').forEach(btn => {
+    inner.querySelector('#sbBackToFiles')?.addEventListener('click', () => { libView = 'files'; renderDashboard(); });
+    inner.querySelectorAll('[data-sb-mx]').forEach(btn => {
       btn.onclick = () => {
-        selectedSubj = btn.dataset.sbJumpSubj;
-        selectedSection = btn.dataset.sbJumpMod;
-        drawerView = 'files';
-        renderDrawerAll();
+        const sCode = btn.dataset.sbMxSubj;
+        const mKey = btn.dataset.sbMxMod;
+        if (btn.dataset.sbMx === 'open') {
+          activeSubj = sCode;
+          activeModFilter = mKey;
+          activeType = 'all';
+          libView = 'files';
+          renderDashboard();
+        } else {
+          openUploadModal(sCode, mKey);
+        }
+      };
+    });
+    inner.querySelectorAll('[data-sb-jump-subj]').forEach(btn => {
+      btn.onclick = () => {
+        activeSubj = btn.dataset.sbJumpSubj;
+        activeModFilter = btn.dataset.sbJumpMod;
+        activeType = 'all';
+        libView = 'files';
+        renderDashboard();
       };
     });
   }
 
-  function renderDrawerBody() {
-    const body = document.getElementById('sbDrawerBody');
-    if (!body) return;
-
-    const controls = document.getElementById('sbDrControls');
-    if (controls) controls.hidden = drawerView === 'status';
-
+  function renderFilesView(inner) {
     if (!notesLoaded) {
-      body.innerHTML = ownerPanelHtml() + `<div class="sb-empty-state"><p>Loading library...</p></div>`;
-      wireOwnerPanelEvents(body);
+      inner.innerHTML = `<div class="sb-empty-state"><p>Loading library...</p></div>`;
       return;
     }
     if (notesError) {
-      body.innerHTML = ownerPanelHtml() + `<p class="sb-err">${h(notesError)}</p>`;
-      wireOwnerPanelEvents(body);
+      inner.innerHTML = `<p class="sb-err">${h(notesError)}</p>`;
       return;
     }
 
-    if (drawerView === 'status') {
-      renderStatusMatrix(body);
-      return;
-    }
+    const q = libQuery.trim();
+    const baseItems = getFilteredItems(true);
+    const filtered = getFilteredItems(false);
 
-    const q = drawerQuery.trim().toLowerCase();
-    const stack = document.getElementById('sbSelectStack');
-    if (stack) stack.hidden = !!q;
-
-    // Global Search across ALL subjects and sections
-    if (q) {
-      const mNotes = notes.filter(n =>
-        (n.title + ' ' + (n.description || '') + ' ' + n.file_path + ' ' + n.subject_code + ' ' + n.subject_name + ' module ' + (n.module_no || '')).toLowerCase().includes(q)
-      );
-      const mVids = CHEM_LAB_VIDEOS.filter(v =>
-        ('bcsche112 engineering chemistry lab video expt ' + v.no + ' ' + v.title).toLowerCase().includes(q)
-      );
-      const tot = mNotes.length + mVids.length;
-      const bar = `<div class="sb-search-bar">
-        <span>Showing ${tot} match${tot === 1 ? '' : 'es'} across all subjects</span>
-        <button type="button" class="sb-clear-link" id="sbSearchBarClear">Clear</button>
-      </div>`;
-
-      if (!tot) {
-        body.innerHTML = ownerPanelHtml() + bar + `<div class="sb-empty-state"><p>No files or lab videos match &ldquo;${h(drawerQuery.trim())}&rdquo;.</p></div>`;
-        wireOwnerPanelEvents(body);
-        body.querySelector('#sbSearchBarClear')?.addEventListener('click', clearDrawerSearch);
-        return;
-      }
-
-      const listHtml = [
-        ...mNotes.map(n => {
-          const sName = displayNameFor(n.subject_code, n.subject_name);
-          const sk = resolveSection(n);
-          const sLbl = sk === 'lab' ? 'Lab Manuals & Videos'
-            : sk === 'syllabus' ? 'Syllabus & Textbooks'
-            : sk === 'others' ? 'Others'
-            : `Module ${sk}`;
-          return noteRowHtml(n, `${sName} · ${sLbl}`, true);
-        }),
-        ...mVids.map(v => videoRowHtml(v, true)),
-      ].join('');
-
-      body.innerHTML = ownerPanelHtml() + bar + `<div class="sb-grp-list">${listHtml}</div>`;
-      wireOwnerPanelEvents(body);
-      wireDeleteButtons(body);
-      body.querySelector('#sbSearchBarClear')?.addEventListener('click', clearDrawerSearch);
-      return;
-    }
-
-    // Filtered Subject + Module/Section view (zero green/red clutter dots)
-    const meta = getSubjectMeta(selectedSubj);
-    const { all } = sectionsForSubject(selectedSubj);
-
-    const renderGroup = sec => {
-      const cntTxt = sec.vids.length && !sec.notes.length
-        ? `${sec.vids.length} videos`
-        : `${sec.count} file${sec.count === 1 ? '' : 's'}`;
-      const rightHtml = sec.vids.length
-        ? `<a class="sb-act-btn" href="${h(CHEM_LAB_FOLDER)}" target="_blank" rel="noopener">${ICONS.ext}<span>Drive Folder</span></a>`
-        : `<span class="sb-grp-cnt">${cntTxt}</span>`;
-
-      return `<div class="sb-grp-block">
-        <div class="sb-grp-head">
-          <h3 class="sb-grp-title">${h(sec.label)}</h3>
-          <div class="sb-grp-r">${rightHtml}</div>
-        </div>
-        <div class="sb-grp-list">
-          ${sec.notes.map(n => noteRowHtml(n, null, true)).join('')}
-          ${sec.vids.map(v => videoRowHtml(v, false)).join('')}
-        </div>
-      </div>`;
+    const typeCounts = {
+      all: baseItems.length,
+      notes: baseItems.filter(i => i._type === 'notes').length,
+      ppts: baseItems.filter(i => i._type === 'ppts').length,
+      exams: baseItems.filter(i => i._type === 'exams').length,
+      labs: baseItems.filter(i => i._type === 'labs').length,
     };
 
-    if (selectedSection !== 'ALL') {
-      const sec = all.find(s => s.key === selectedSection);
-      if (!sec || sec.count === 0) {
-        body.innerHTML = ownerPanelHtml() + `<div class="sb-grp-block">
-          <div class="sb-grp-head"><h3 class="sb-grp-title">${h(sec ? sec.label : 'Section')}</h3></div>
-          <div class="sb-empty-state"><p>No resources uploaded for this section yet.</p></div>
-        </div>`;
-        wireOwnerPanelEvents(body);
-        return;
+    const headingTitle = q
+      ? 'Search Results'
+      : (activeSubj === 'ALL' ? 'All Resources' : displayNameFor(activeSubj));
+    const headingSub = q
+      ? `${filtered.length} match${filtered.length === 1 ? '' : 'es'} across all subjects`
+      : `${filtered.length} resource${filtered.length === 1 ? '' : 's'}${activeModFilter !== 'ALL' ? ' · ' + (activeModFilter === 'others' ? 'Labs, Question Banks & Others' : groupLabelFor(activeModFilter, activeSubj === 'ALL' ? '' : activeSubj)) : ''}`;
+
+    const chipsHtml = `<div class="sb-chip-row" role="group" aria-label="Filter by resource type">${TYPE_CHIPS.map(c => `
+      <button type="button" class="sb-chip${activeType === c.key ? ' on' : ''}" data-sb-type="${c.key}" aria-pressed="${activeType === c.key}">
+        <span>${c.label}</span><span class="sb-chip-cnt">${typeCounts[c.key] ?? 0}</span>
+      </button>
+    `).join('')}</div>`;
+
+    const activeFilterBar = (q || activeModFilter !== 'ALL')
+      ? `<div class="sb-search-bar">
+          <span>${q ? `Showing ${filtered.length} match${filtered.length === 1 ? '' : 'es'} for "${h(q)}"` : `Filtered to ${h(activeModFilter === 'others' ? 'Labs, Question Banks & Others' : groupLabelFor(activeModFilter, activeSubj))}`}</span>
+          <button type="button" class="sb-clear-link" id="sbClearFilter">${q ? 'Clear search' : 'Show all modules'}</button>
+        </div>`
+      : '';
+
+    let contentHtml = '';
+    if (!filtered.length) {
+      contentHtml = `<div class="sb-empty-state"><p>${q ? `No resources match "${h(q)}".` : 'No resources uploaded for this view yet.'}</p></div>`;
+    } else if (activeSubj !== 'ALL' && !q) {
+      // Deterministic grouped view inside a single subject
+      const groups = new Map();
+      for (const item of filtered) {
+        if (!groups.has(item._group)) groups.set(item._group, []);
+        groups.get(item._group).push(item);
       }
-      body.innerHTML = ownerPanelHtml() + renderGroup(sec);
-      wireOwnerPanelEvents(body);
-      wireDeleteButtons(body);
-      return;
+      const orderedKeys = [...groups.keys()].sort((a, b) => groupOrderIndex(a) - groupOrderIndex(b));
+      contentHtml = orderedKeys.map(gk => {
+        const list = groups.get(gk);
+        const hasChemVids = list.some(i => i.isVideo);
+        const rightHtml = hasChemVids
+          ? `<a class="sb-act-btn" href="${h(CHEM_LAB_FOLDER)}" target="_blank" rel="noopener">${ICONS.ext}<span>Drive Folder</span></a>`
+          : `<span class="sb-grp-cnt">${list.length} item${list.length === 1 ? '' : 's'}</span>`;
+        return `<div class="sb-grp-block">
+          <div class="sb-grp-head">
+            <h4 class="sb-grp-title">${h(groupLabelFor(gk, activeSubj))}</h4>
+            <div class="sb-grp-r">${rightHtml}</div>
+          </div>
+          <div class="sb-grp-list">${list.map(it => resourceRowHtml(it, false, adminMode)).join('')}</div>
+        </div>`;
+      }).join('');
+    } else {
+      // Flat sorted list across all subjects (or search results)
+      contentHtml = `<div class="sb-grp-block"><div class="sb-grp-list">${filtered.map(it => resourceRowHtml(it, true, adminMode)).join('')}</div></div>`;
     }
 
-    const filled = all.filter(s => s.count > 0);
-    if (!filled.length) {
-      body.innerHTML = ownerPanelHtml() + `<div class="sb-empty-state"><p>No resources uploaded for ${h(meta.name)} yet.</p></div>`;
-      wireOwnerPanelEvents(body);
-      return;
-    }
+    inner.innerHTML = `
+      <div class="sb-view-head">
+        <div>
+          <h3 class="sb-view-title">${h(headingTitle)}</h3>
+          <p class="sb-view-sub">${h(headingSub)}</p>
+        </div>
+      </div>
+      ${chipsHtml}
+      ${activeFilterBar}
+      ${contentHtml}
+    `;
 
-    body.innerHTML = ownerPanelHtml() + filled.map(renderGroup).join('');
-    wireOwnerPanelEvents(body);
-    wireDeleteButtons(body);
-  }
-
-  function wireDeleteButtons(container) {
-    container.querySelectorAll('[data-sb-del]').forEach(btn => {
+    inner.querySelectorAll('[data-sb-type]').forEach(btn => {
+      btn.onclick = () => { activeType = btn.dataset.sbType; renderDashboard(); };
+    });
+    inner.querySelector('#sbClearFilter')?.addEventListener('click', () => {
+      if (q) clearSearch();
+      else { activeModFilter = 'ALL'; renderDashboard(); }
+    });
+    inner.querySelectorAll('[data-sb-view]').forEach(btn => {
+      btn.onclick = () => openReader(btn.dataset.sbView, filtered);
+    });
+    inner.querySelectorAll('[data-sb-del]').forEach(btn => {
       btn.onclick = () => handleDeleteNote(btn.dataset.sbDel);
     });
   }
 
-  function renderDrawerAll() {
-    renderDrawerHeaderActs();
-    renderSemToggle();
-    renderViewToggle();
-    renderSubjectSelect();
-    renderModuleSelect();
-    renderDrawerBody();
+  function renderDashboard() {
+    renderTopBarControls();
+    renderRail();
+    const inner = document.getElementById('sbMainInner');
+    if (!inner) return;
+    if (libView === 'status') renderStatusView(inner);
+    else renderFilesView(inner);
   }
 
-  // ---------- 9. Preserved Subject-Dashboard Strips (uses updated clean cards) ----------
+  // ---------- Preserved Subject-Dashboard Strips (on untouched homepage subject view) ----------
   function renderSubjectDashboardStrips() {
     const app = document.getElementById('app');
     if (!app) return;
-
     app.querySelectorAll('#sbSubjStrips, .sb-mod-ind').forEach(el => el.remove());
 
     const curSubj = (typeof st !== 'undefined' && st.subj) ? st.subj : null;
@@ -1458,22 +1551,17 @@
     const code = subjCodeForId(curSubj);
     if (!code) return;
 
-    const { mods, others } = sectionsForSubject(code);
-    const activeModKey = (typeof st !== 'undefined' && st.mod && Number(st.mod) >= 1 && Number(st.mod) <= 5)
-      ? String(st.mod)
-      : '1';
-    const activeSlot = mods.find(s => s.key === activeModKey);
-    const labItems = others.flatMap(o => o.notes);
-    const labVids = others.flatMap(o => o.vids);
-    const labTotal = labItems.length + labVids.length;
+    const sItems = allResources.filter(i => i.subject_code === code);
+    const activeModKey = (typeof st !== 'undefined' && st.mod && Number(st.mod) >= 1 && Number(st.mod) <= 5) ? String(st.mod) : '1';
+    const modItems = sItems.filter(i => i._group === activeModKey);
+    const otherItems = sItems.filter(i => !['1', '2', '3', '4', '5'].includes(i._group));
 
     const modSel = app.querySelector('.sctl select[data-f="mod"]');
-    if (modSel && activeSlot) {
-      const ok = activeSlot.count > 0;
+    if (modSel) {
+      const ok = modItems.length > 0;
       const badge = document.createElement('span');
       badge.className = `sb-mod-ind${ok ? '' : ' miss'}`;
-      badge.title = `${activeSlot.label}: ${ok ? activeSlot.count + ' file(s)' : 'No notes uploaded yet'}`;
-      badge.innerHTML = `<span class="sb-sdot ${ok ? 'ok' : 'miss'}" aria-hidden="true"></span><span>${ok ? `${activeSlot.count} note${activeSlot.count === 1 ? '' : 's'}` : '0 notes'}</span>`;
+      badge.innerHTML = `<span class="sb-sdot ${ok ? 'ok' : 'miss'}" aria-hidden="true"></span><span>${ok ? `${modItems.length} note${modItems.length === 1 ? '' : 's'}` : '0 notes'}</span>`;
       modSel.insertAdjacentElement('afterend', badge);
     }
 
@@ -1486,41 +1574,33 @@
 
     if (!notesLoaded) {
       wrap.innerHTML += `<div class="sb-inline-muted"><span>Loading module notes...</span></div>`;
-    } else if (activeSlot && activeSlot.count > 0) {
+    } else if (modItems.length > 0) {
       wrap.innerHTML += `<section class="sb-inline-strip">
-        <div class="sb-inline-head">
-          <span class="sb-inline-title"><span class="sb-sdot ok"></span>Module ${h(activeModKey)} Notes &amp; Files (${activeSlot.count})</span>
-        </div>
-        <div class="sb-inline-grid">${activeSlot.notes.map(n => noteRowHtml(n, `Module ${activeModKey}`, false)).join('')}</div>
+        <div class="sb-inline-head"><span class="sb-inline-title"><span class="sb-sdot ok"></span>Module ${h(activeModKey)} Notes &amp; Files (${modItems.length})</span></div>
+        <div class="sb-inline-grid">${modItems.map(i => resourceRowHtml(i, false, false)).join('')}</div>
       </section>`;
     } else {
-      wrap.innerHTML += `<div class="sb-inline-muted">
-        <span class="sb-sdot miss" aria-hidden="true"></span>
-        <span>No notes uploaded for Module ${h(activeModKey)} yet</span>
-      </div>`;
+      wrap.innerHTML += `<div class="sb-inline-muted"><span class="sb-sdot miss" aria-hidden="true"></span><span>No notes uploaded for Module ${h(activeModKey)} yet</span></div>`;
     }
 
-    if (notesLoaded && labTotal > 0) {
+    if (notesLoaded && otherItems.length > 0) {
+      const hasVids = otherItems.some(i => i.isVideo);
       wrap.innerHTML += `<details class="sb-lab-acc">
         <summary>
-          <span class="sb-lab-acc-l">
-            <span class="sb-chev">${ICONS.chev}</span>
-            <span class="sb-sdot ok" aria-hidden="true"></span>
-            <span>Lab &amp; General Resources (${labTotal})</span>
-          </span>
-          ${labVids.length ? `<a class="sb-act-btn" href="${h(CHEM_LAB_FOLDER)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICONS.ext}<span>Drive Folder</span></a>` : ''}
+          <span class="sb-lab-acc-l"><span class="sb-chev">${ICONS.chev}</span><span class="sb-sdot ok" aria-hidden="true"></span><span>Lab &amp; General Resources (${otherItems.length})</span></span>
+          ${hasVids ? `<a class="sb-act-btn" href="${h(CHEM_LAB_FOLDER)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ICONS.ext}<span>Drive Folder</span></a>` : ''}
         </summary>
-        <div class="sb-lab-acc-body">
-          ${labItems.map(n => noteRowHtml(n, null, false)).join('')}
-          ${labVids.map(v => videoRowHtml(v, false)).join('')}
-        </div>
+        <div class="sb-lab-acc-body">${otherItems.map(i => resourceRowHtml(i, false, false)).join('')}</div>
       </details>`;
     }
 
     anchor.insertAdjacentElement('afterend', wrap);
+    wrap.querySelectorAll('[data-sb-view]').forEach(btn => {
+      btn.onclick = () => openReader(btn.dataset.sbView, sItems);
+    });
   }
 
-  // ---------- 10. Expose API, Wrap render(), & Boot ----------
+  // ---------- Expose API, Hook Homepage render(), & Boot ----------
   window.__ISE_PORTAL__ = {
     openLibrary,
     closeLibrary,
@@ -1541,6 +1621,7 @@
   }
 
   async function init() {
+    rebuildNormalizedStore();
     renderHeaderControls();
     hookRender();
     renderSubjectDashboardStrips();
