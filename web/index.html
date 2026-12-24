@@ -5320,11 +5320,12 @@ function readHash(){
  if(s&&subs().some(z=>z.id===s)){st.subj=s;const m=p.get('m');if(m&&+m>=1&&+m<=5)st.mod=m;else if(s==='maths1')st.mod='1'}
  const srt=p.get('srt');if(srt==='len')st.srt='len';
  if(p.get('fx')==='1'&&st.subj){st.fixed=true;st.fxMod=p.get('fm')||''}
+ if(p.get('cie2')==='1'&&st.subj){st.cie2=true;st.fixed=false}
  if(st.subj)st.exam='CIE-1';
 }
 function writeHash(){
  const p=new URLSearchParams();p.set('c',st.cy);
- if(st.subj)p.set('s',st.subj);if(st.fixed)p.set('fx','1');if(st.fxMod)p.set('fm',st.fxMod);if(st.mod)p.set('m',st.mod);if(st.exam)p.set('e',st.exam);if(st.mk)p.set('k',st.mk);if(st.srt)p.set('srt',st.srt);
+ if(st.subj)p.set('s',st.subj);if(st.cie2)p.set('cie2','1');if(st.fixed)p.set('fx','1');if(st.fxMod)p.set('fm',st.fxMod);if(st.mod)p.set('m',st.mod);if(st.exam)p.set('e',st.exam);if(st.mk)p.set('k',st.mk);if(st.srt)p.set('srt',st.srt);
  try{history.replaceState(null,'','#'+p)}catch(e){}
 }
 function fmtQ(t){
@@ -5389,7 +5390,7 @@ function render(){
  const fm=ae&&ae.dataset&&ae.dataset.em&&ae.dataset.mn?[ae.dataset.em,ae.dataset.mn]:null;
  $('#cyc').innerHTML=Object.keys(DATA).map(k=>`<button data-a="cy" data-v="${k}" aria-pressed="${k===st.cy}" class="${k===st.cy?'on':''}">${esc(DATA[k].title)}</button>`).join('');
  
- $('#app').innerHTML=(st.subj&&st.fixed&&!st.q.trim())?fixedView():((st.subj||st.q.trim())?viewer():dashboard());
+ $('#app').innerHTML=(st.subj&&st.cie2&&!st.q.trim())?cie2View():((st.subj&&st.fixed&&!st.q.trim())?fixedView():((st.subj||st.q.trim())?viewer():dashboard()));
  if(fa){const el=$('[data-f="'+fa+'"]');if(el)el.focus()}
  if(fc){const el=$('#cyc [data-v="'+fc+'"]');if(el)el.focus()}
  if(fm){const el=$('.emt input[data-em="'+fm[0]+'"][data-mn="'+fm[1]+'"]');if(el)el.focus()}
@@ -5529,6 +5530,72 @@ function fixedBtn(s){
  const n=fixedCount(s);
  return `<button type="button" class="b fx-btn" data-a="fixed" data-v="${s.id}" aria-pressed="${!!st.fixed}" title="${st.fixed?'Back to full Question Bank':'View all fixed questions organized by module & topic'}">Fixed${n?` <span class="fxc">${n}</span>`:''}</button>`;
 }
+/* Reusable subject-wise CIE-2 paper patterns (add any subject key below to enable its CIE-2 tab) */
+const CIE2_PATTERNS={
+ chem1:{
+  title:'Chemistry · CIE-2 Question Paper Pattern',
+  subtitle:'Modules 3, 4 & 5 · Attempt ANY ONE choice from each part',
+  parts:[
+   {
+    heading:'Part 1 — Module 3 (Attempt ANY ONE)',
+    choices:[
+     {label:'Choice 1',items:[
+      {part:'(a) 1.',id:'chem1_q24',text:'Differentiate between organic memory and inorganic memory.'},
+      {part:'(a) 2.',id:'chem1_q19',text:'Explain the classification of memory devices.'},
+      {part:'(a) 3.',id:'chem1_q21',text:'Explain TiO₂ RAM (synthesis, properties and applications).'},
+      {part:'(b)',empty:'Not specified on pattern sheet'}
+     ]},
+     {label:'Choice 2',items:[
+      {part:'(a)',ids:['chem1_q27','chem1_q22'],text:'Explain the construction and working of LED and OLED.'},
+      {part:'(b)',id:'chem1_q25',text:'Explain the properties and applications of AMOLED and QLED.'}
+     ]}
+    ]
+   },
+   {
+    heading:'Part 2 — Module 4 OR Module 5 (Attempt ANY ONE)',
+    choices:[
+     {label:'Choice 1 (Module 4)',items:[
+      {part:'(a)',ids:['chem1_q29','chem1_q31','chem1_q32'],text:'Explain Quantum Dot-Sensitized Solar Cells (QDSSCs), PVC & PMMA, and Polyaniline.'},
+      {part:'(b)',ids:['chem1_q33','chem1_q36'],text:'Numerical problems on polymer molecular weight (Mₙ, Mw and PDI).'}
+     ]},
+     {label:'Choice 2 (Module 5)',items:[
+      {part:'(a)',id:'chem1_q41',text:'Define E-waste and explain the sources and composition of E-waste.'},
+      {part:'(b)',id:'chem1_cie2_m5_num',text:'Representative numerical problem on E-waste metal recovery & recycling efficiency.'}
+     ]}
+    ]
+   }
+  ]
+ }
+};
+function cie2Btn(s){
+ if(!s||!CIE2_PATTERNS[s.id])return '';
+ return `<button type="button" class="b fx-btn" data-a="cie2" data-v="${s.id}" aria-pressed="${!!st.cie2}" title="${st.cie2?'Back to full Question Bank':'Open CIE-2 Question Paper Pattern'}">CIE-2</button>`;
+}
+function cie2View(){
+ const s=subs().find(z=>z.id===st.subj);
+ if(!s||!CIE2_PATTERNS[s.id])return viewer();
+ const pat=CIE2_PATTERNS[s.id],col=colour(s);
+ const partsHtml=pat.parts.map(part=>{
+  const chHtml=part.choices.map((ch,ci)=>{
+   const orDiv=ci>0?`<div style="text-align:center;margin:10px 0"><span style="display:inline-block;padding:2px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);font:700 11px/1.3 var(--fb);letter-spacing:.08em;color:var(--mute)">OR</span></div>`:'';
+   const rows=ch.items.map(it=>{
+    if(it.empty){
+     return `<div style="padding:10px 12px;border:1px dashed var(--bd);border-radius:10px;font-size:13px;color:var(--mute);margin-top:6px"><b>${esc(it.part)}</b> ${esc(it.empty)}</div>`;
+    }
+    const ids=it.ids||[it.id];
+    const btns=ids.map((id,idx)=>{
+     const lbl=ids.length>1?(st.open[id]?`Hide answer (${idx+1})`:`Show answer (${idx+1})`):(st.open[id]?'Hide answer':'Show answer');
+     return `<button class="b" data-a="ans" data-v="${id}" aria-expanded="${!!st.open[id]}">${lbl}</button>`;
+    }).join('');
+    const openAns=ids.filter(id=>st.open[id]).map(id=>ansHtml(id,'')).join('');
+    return `<article class="q" style="--sc:${col};margin-top:8px"><span class="qn">${esc(it.part)}</span><p class="qt">${esc(it.text)}</p><div class="qact noprint">${btns}</div>${openAns}</article>`;
+   }).join('');
+   return `${orDiv}<section class="fx-grp" style="--sc:${col};margin-top:8px"><div class="fx-gh"><div><span class="fx-gt">${esc(ch.label)}</span></div></div><div class="list" style="--sc:${col}">${rows}</div></section>`;
+  }).join('');
+  return `<section class="fx-sec" style="margin-top:16px"><h2 style="margin:0 0 8px;font:700 15.5px/1.2 var(--fd);color:var(--ink)">${esc(part.heading)}</h2>${chHtml}</section>`;
+ }).join('');
+ return `<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}<button type="button" class="b" data-a="open" data-v="${s.id}">← Normal Questions</button></div></div></div>${partsHtml}`;
+}
 function fixedView(){
  const s=subs().find(z=>z.id===st.subj);
  if(!s)return dashboard();
@@ -5633,7 +5700,7 @@ function viewer(){
  return `<div class="ph"><h2>${esc(DATA[st.cy].title)} Question Bank</h2><p>${s?esc(s.name)+' ('+esc(s.code)+')':'Search results'}</p><p>${esc(modL)}</p><p>Exam: ${esc(s&&st.exam?exL:'All')} | Weightage: ${st.mk?st.mk+' Marks':'All'}</p></div>
  <div class="noprint"><button class="lnk" data-a="home">← All subjects</button>
   <div class="vh" style="--sc:${s?colour(s):'var(--gold)'}"><div class="vt"><div><h1>${s?esc(s.name):'Search results'}</h1></div></div>
-   <div class="filters">${s?rdPill(s):''}${s?fixedBtn(s):''}${s?hidBtn(s):''}</div>${s?tpChips(s):''}</div></div>
+   <div class="filters">${s?rdPill(s):''}${s?cie2Btn(s):''}${s?fixedBtn(s):''}${s?hidBtn(s):''}</div>${s?tpChips(s):''}</div></div>
  ${studyBar(s,list)}${qaBar(s)}${skBar(s)}${TD?topicDash(s):''}${TV?`<div class="tpbar noprint"><button type="button" class="b" data-a="tp" data-v="">← All topics</button><b>${esc(st.tp)}</b><span>${list.length} Q</span></div>`:''}<div class="list"${TD?' hidden':''} style="--sc:${s?colour(s):'var(--a1)'}">${rows||(st.test?'':emptyQ(s))}</div>`;
 }
 
@@ -5816,7 +5883,7 @@ function closeDoc(){
  if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus();
 }
 const defEx=()=>'CIE-1';
-function resetView(){st.tp='';st.mp='';st.subj=null;st.fixed=false;st.fxMod='';st.mod=st.mk='';st.exam=''}
+function resetView(){st.tp='';st.mp='';st.subj=null;st.cie2=false;st.fixed=false;st.fxMod='';st.mod=st.mk='';st.exam=''}
 
 /* ===== Questions with Answers: PDF text extraction + strict question-to-solution matching =====
    Sources: every PDF listed in UPLOADS.solutions and UPLOADS.notes, plus PDFs added with "Add solution PDFs".
@@ -5956,8 +6023,9 @@ document.addEventListener('click',e=>{
  const a=b.dataset.a,v=b.dataset.v;
  if(a==='cy'){resetView();st.cy=v;LS.set('qb_cy',v)}
  else if(a==='home'){resetView();st.q='';st.hid=false}
- else if(a==='open'){st.tp='';st.hid=false;st.fixed=false;st.fxMod='';st.subj=v;st.mod=st.mk=st.as='';st.exam='';if(v==='maths1')st.mod='1'}
- else if(a==='fixed'){if(st.fixed&&st.subj===v){st.fixed=false;st.fxMod=''}else{st.tp='';st.hid=false;st.q='';st.subj=v;st.fixed=true;st.fxMod='';st.mod=st.mk=st.as=''}}
+ else if(a==='open'){st.tp='';st.hid=false;st.cie2=false;st.fixed=false;st.fxMod='';st.subj=v;st.mod=st.mk=st.as='';st.exam='';if(v==='maths1')st.mod='1'}
+ else if(a==='cie2'){if(st.cie2&&st.subj===v){st.cie2=false}else{st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=true;st.fixed=false;st.fxMod='';st.mod=st.mk=st.as=''}}
+ else if(a==='fixed'){if(st.fixed&&st.subj===v){st.fixed=false;st.fxMod=''}else{st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=false;st.fixed=true;st.fxMod='';st.mod=st.mk=st.as=''}}
  else if(a==='fxmod'){st.fxMod=v||''}
  else if(a==='fxreset'){st.fxMod='all';st.sf=''}
  else if(a==='fxall'){const s=subs().find(z=>z.id===st.subj);const secs=fixedGroupsFor(s);const vis=st.fxMod&&st.fxMod!=='all'?secs.filter(z=>String(z.mod.moduleNo)===String(st.fxMod)):secs;const ids=vis.flatMap(z=>z.groups.flatMap(g=>(st.sf?g.items.filter(o=>passSF(o.x.id)):g.items).map(o=>o.x.id)));ids.forEach(id=>{st.open[id]=(v==='1')})}
@@ -5984,7 +6052,7 @@ document.addEventListener('click',e=>{
  else if(a==='dlq'){dlQ();return}
  else if(a==='print'){try{window.print()}catch(e){dlQ()}return}
  render();
- if(a==='open'||a==='fixed'||a==='openqa'||a==='jump'||a==='home'||a==='cy'||a==='tp')window.scrollTo(0,0);
+ if(a==='open'||a==='cie2'||a==='fixed'||a==='openqa'||a==='jump'||a==='home'||a==='cy'||a==='tp')window.scrollTo(0,0);
 });
 document.addEventListener('change',e=>{const d=e.target.dataset||{},f=d.f;if(d.qa==='files'){qaLocal([...e.target.files]);e.target.value='';return}if(d.em){const sb=allSubs().find(z=>z.id===d.sid),cur=emOf(d.sid,d.em,sb).slice(),n=+d.mn,i=cur.indexOf(n);if(e.target.checked&&i<0)cur.push(n);if(!e.target.checked&&i>=0)cur.splice(i,1);cur.sort((a,b)=>a-b);EM[d.sid]=EM[d.sid]||{};EM[d.sid][d.em]=cur;LS.set('qb_exmods',EM);st.exam=d.em;render();return}if(f){st[f]=e.target.value;if(f==='mod')st.tp='';if(f==='subj'){st.mod=st.mk='';st.exam=''}render()}});
 $('#dl').addEventListener('click',async e=>{const d=e.currentTarget;if(!d.dataset.path)return;e.preventDefault();try{const r=await fetch(d.dataset.path);if(!r.ok)throw 0;await saveFile(d.dataset.name,await r.blob())}catch(x){window.open(d.dataset.path,'_blank')}});
