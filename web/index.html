@@ -582,6 +582,52 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .tt th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:5px 6px;border-bottom:1px solid var(--bd)}
 .tt td:nth-child(-n+2){white-space:nowrap}.tt td{padding:7px 6px;border-bottom:1px solid var(--bd);vertical-align:top}
 .tt tr:last-child td{border-bottom:0}
+.cie2-tt{margin:0 0 18px;border:1px solid var(--bd);border-radius:14px;background:var(--solid);overflow:hidden}
+.cie2-tt>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;cursor:pointer;user-select:none;background:var(--solid);transition:background-color .14s}
+.cie2-tt>summary::-webkit-details-marker{display:none}
+.cie2-tt>summary:hover{background:var(--surf2)}
+.cie2-h{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cie2-t{font:700 13.5px/1.2 var(--fd);color:var(--ink)}
+.cie2-ref{font:500 11.5px/1.2 var(--fb);color:var(--mute)}
+.cie2-sright{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
+.cie2-chev{font-size:12px;color:var(--mute);transition:transform .16s ease}
+.cie2-tt[open]>summary .cie2-chev{transform:rotate(90deg);color:var(--ink)}
+.cie2-body{border-top:1px solid var(--bd);overflow-x:auto}
+.cie2-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.cie2-tbl th{text-align:left;font:700 10.5px/1 var(--fb);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 12px;background:var(--surf2);border-bottom:1px solid var(--bd);white-space:nowrap}
+.cie2-tbl td{padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:middle;color:var(--ink)}
+.cie2-tbl tbody tr:last-child td{border-bottom:0}
+.cie2-tbl td.cie2-d,.cie2-tbl td.cie2-tm{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cie2-tbl td.cie2-d{font-weight:650}
+.cie2-tbl td.cie2-tm{color:var(--mute);font-size:12px}
+.cie2-tbl td.cie2-st{width:64px;text-align:right;white-space:nowrap}
+.cie2-row.is-next td{background:var(--surf2)}
+.cie2-row.is-next td.cie2-d{box-shadow:inset 3px 0 0 var(--foc)}
+.cie2-row.is-now td{background:var(--surf2)}
+.cie2-row.is-now td.cie2-d{box-shadow:inset 3px 0 0 #16A34A}
+.cie2-row.is-done td{opacity:.58}
+.cie2-row.is-done .cie2-link{text-decoration:line-through;text-decoration-color:var(--mute)}
+.cie2-code{font:600 11.5px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute);margin-right:6px}
+.cie2-link{border:0;background:none;padding:0;margin:0;font:600 12.5px/1.3 var(--fb);color:var(--ink);cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:2px;transition:color .12s,text-decoration-color .12s}
+.cie2-link:hover{color:var(--foc);text-decoration-color:var(--foc)}
+.cie2-sep{color:var(--mute);margin:0 5px}
+.cie2-tag{display:inline-block;padding:2px 7px;border-radius:999px;font:700 10.5px/1.2 var(--fb);letter-spacing:.02em;border:1px solid var(--bd);color:var(--mute);background:var(--solid)}
+.cie2-tag.next{border-color:var(--foc);color:var(--foc)}
+.cie2-tag.now{border-color:#16A34A;color:#16A34A}
+.cie2-tag.done{border-color:var(--bd);color:var(--mute)}
+@media (max-width:640px){
+  .cie2-tt>summary{padding:10px 12px}
+  .cie2-tbl thead{display:none}
+  .cie2-tbl,.cie2-tbl tbody,.cie2-tbl tr,.cie2-tbl td{display:block;width:100%;box-sizing:border-box}
+  .cie2-tbl tr{padding:9px 12px;border-bottom:1px solid var(--bd);position:relative}
+  .cie2-tbl tr:last-child{border-bottom:0}
+  .cie2-tbl td{padding:2px 0;border:0}
+  .cie2-tbl td.cie2-d{padding-right:58px}
+  .cie2-tbl td.cie2-st{position:absolute;top:9px;right:12px;width:auto}
+  .cie2-row.is-next td.cie2-d,.cie2-row.is-now td.cie2-d{box-shadow:none}
+  .cie2-row.is-next{box-shadow:inset 3px 0 0 var(--foc)}
+  .cie2-row.is-now{box-shadow:inset 3px 0 0 #16A34A}
+}
 </style>
 <style>
 .sbs h4{margin:0 0 8px}
@@ -3397,12 +3443,43 @@ function render(){
 const ex=s=>{const c={'CIE-1':0,'CIE-2':0,SEE:0};s.modules.forEach(m=>m.questions.forEach(x=>(x.examTarget||[]).forEach(k=>{if(k in c)c[k]++})));return c};
 const dbtn=(m,s,l)=>`<button class="b" data-a="${m}" data-v="${s.id}">${l}</button>`;
 const ANS_OK=new Set(['chem1','cprog1','ai1','ece1']);/* subjects studied on the site: Show answer only here */
-const CIE1_DATE=new Date(2026,10,2);/* CIE 1 starts 2 Nov 2026 */
-function cieLeft(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((CIE1_DATE-t)/864e5)}
-function cieTxt(){const d=cieLeft();return d>1?d+' days to go':d===1?'Tomorrow!':d===0?'Today — all the best!':'CIE 1 started'}
-function cieChip(){return `<div class="cie-chip"><span class="cie-l">CIE 1 · 2 Nov 2026</span><b id="cie-d">${cieTxt()}</b></div>`}
-setInterval(()=>{const e=document.getElementById('cie-d');if(e)e.textContent=cieTxt()},60000);
-const EXAMS={maths1:[2026,10,2,'11:00 AM','12:15 PM'],chem1:[2026,10,2,'3:30 PM','4:45 PM'],ai1:[2026,10,3,'11:00 AM','12:15 PM'],ece1:[2026,10,3,'3:30 PM','4:45 PM'],cprog1:[2026,10,4,'11:00 AM','12:15 PM']};
+const CIE1_DATE=new Date('2026-12-28T11:00:00+05:30');/* CIE-II starts 28 Dec 2026 (IST) */
+const CIE2_SLOTS=[
+ {day:'Mon, 28 Dec 2026',time:'11:00 AM – 12:15 PM',start:'2026-12-28T11:00:00+05:30',end:'2026-12-28T12:15:00+05:30',items:[{code:'BCSMAT111',name:'Mathematics-I',open:'maths1'}]},
+ {day:'Mon, 28 Dec 2026',time:'3:30 PM – 4:45 PM',start:'2026-12-28T15:30:00+05:30',end:'2026-12-28T16:45:00+05:30',items:[{code:'BCSCHE112',name:'Engineering Chemistry',open:'chem1'}]},
+ {day:'Tue, 29 Dec 2026',time:'11:00 AM – 12:15 PM',start:'2026-12-29T11:00:00+05:30',end:'2026-12-29T12:15:00+05:30',items:[{code:'BFYETC113',name:'Machine Intelligence (AI)',open:'ai1'}]},
+ {day:'Tue, 29 Dec 2026',time:'3:30 PM – 4:45 PM',start:'2026-12-29T15:30:00+05:30',end:'2026-12-29T16:45:00+05:30',items:[{code:'BECESC114',name:'Basic Electronics (ECE)',open:'ece1'}]},
+ {day:'Wed, 30 Dec 2026',time:'11:00 AM – 12:15 PM',start:'2026-12-30T11:00:00+05:30',end:'2026-12-30T12:15:00+05:30',items:[{code:'BCSPSC115',name:'Programming in C',open:'cprog1'}]},
+ {day:'Wed, 30 Dec 2026',time:'3:30 PM – 5:30 PM',start:'2026-12-30T15:30:00+05:30',end:'2026-12-30T17:30:00+05:30',items:[{code:'BHSSKA117 / BHSBKA117',name:'Kannada'},{code:'BHSENG117',name:'Communicative English',lib:'Communicative English'},{code:'BHSIDL118',name:'IDT',lib:'BHSIDL118'}]}
+];
+function istDayKey(ms){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ms))}
+function cieLeft(){const now=istDayKey(Date.now()),start=istDayKey(CIE1_DATE.getTime());return Math.round((new Date(start+'T00:00:00+05:30')-new Date(now+'T00:00:00+05:30'))/864e5)}
+function cieTxt(){const now=Date.now(),lastEnd=Date.parse(CIE2_SLOTS[CIE2_SLOTS.length-1].end);if(now>lastEnd)return 'CIE-II completed';const d=cieLeft();return d>1?d+' days to go':d===1?'Tomorrow':d===0?'Today':'In progress'}
+function cieChip(){return `<div class="cie-chip"><span class="cie-l">CIE-II · 28–30 Dec 2026</span><b id="cie-d">${cieTxt()}</b></div>`}
+function cie2RowsHtml(){
+ const now=Date.now();
+ let nextFound=false;
+ return CIE2_SLOTS.map(slot=>{
+  const sMs=Date.parse(slot.start),eMs=Date.parse(slot.end);
+  let cls='cie2-row',tag='';
+  if(now>eMs){cls+=' is-done';tag='<span class="cie2-tag done">Done</span>'}
+  else if(now>=sMs){cls+=' is-now';nextFound=true;tag='<span class="cie2-tag now">Now</span>'}
+  else if(!nextFound){cls+=' is-next';nextFound=true;tag='<span class="cie2-tag next">Next</span>'}
+  const subjHtml=slot.items.map(it=>{
+   const code=`<span class="cie2-code">${esc(it.code)}</span>`;
+   if(it.open)return `<button type="button" class="cie2-link" data-a="open" data-v="${it.open}">${code}${esc(it.name)}</button>`;
+   if(it.lib)return `<button type="button" class="cie2-link" onclick="window.__ISE_PORTAL__&&window.__ISE_PORTAL__.openLibrary('${it.lib}','sem1_c_cycle')">${code}${esc(it.name)}</button>`;
+   return `<span>${code}${esc(it.name)}</span>`;
+  }).join('<span class="cie2-sep">·</span>');
+  return `<tr class="${cls}"><td class="cie2-d">${esc(slot.day)}</td><td class="cie2-tm">${esc(slot.time)}</td><td>${subjHtml}</td><td class="cie2-st">${tag}</td></tr>`;
+ }).join('');
+}
+function cie2Timetable(){
+ if(st.cy!=='sem1_c_cycle')return '';
+ return `<details class="cie2-tt noprint" open><summary><span class="cie2-h"><span class="cie2-t">CIE-II Time Table</span><span class="cie2-ref">Ref: BIET/AUTO/CIE/ODD-2026-27/16 · Dated 15-12-2026 · 1st Sem B.E. (Chemistry Cycle)</span></span><span class="cie2-sright"><span class="cie2-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-body"><table class="cie2-tbl" aria-label="CIE-II Time Table"><thead><tr><th>Date</th><th>Time (IST)</th><th>Subject</th><th style="text-align:right">Status</th></tr></thead><tbody id="cie2-tb">${cie2RowsHtml()}</tbody></table></div></details>`;
+}
+setInterval(()=>{const e=document.getElementById('cie-d');if(e)e.textContent=cieTxt();const tb=document.getElementById('cie2-tb');if(tb)tb.innerHTML=cie2RowsHtml()},60000);
+const EXAMS={maths1:[2026,11,28,'11:00 AM','12:15 PM'],chem1:[2026,11,28,'3:30 PM','4:45 PM'],ai1:[2026,11,29,'11:00 AM','12:15 PM'],ece1:[2026,11,29,'3:30 PM','4:45 PM'],cprog1:[2026,11,30,'11:00 AM','12:15 PM']};
 const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function exEnd(e){const m=/(\d+):(\d+) (AM|PM)/.exec(e[4]);let h=+m[1]%12+(m[3]==='PM'?12:0);return new Date(e[0],e[1],e[2],h,+m[2])}
 function exState(e){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d=Math.round((new Date(e[0],e[1],e[2])-t)/864e5);
@@ -3540,6 +3617,7 @@ function fixedView(){
 function dashboard(){
  const L=subs(),tq=L.reduce((n,s)=>n+nq(s),0),tm=L.reduce((n,s)=>n+s.modules.length,0),tc=L.reduce((n,s)=>n+(s.credits||0),0);
  return `<section class="hero"><h1>1st Year ISE Question Bank</h1><p class="sub">${esc(DATA[st.cy].title)} · Question Bank</p><p class="sub" style="margin-top:4px"><b>${tq}</b> questions in total · <b>${tq-L.reduce((n,x)=>n+pc(x).g,0)}</b> remaining</p>${cieChip()}</section>
+ ${cie2Timetable()}
  <div class="grid">${L.map((s,i)=>{const c=ex(s),t=c['CIE-1']+c['CIE-2']+c.SEE;return `<section class="sc" style="--sc:${colour(s)};--i:${i+1}">
   <span class="code">${esc(s.code)}</span><h2>${esc(s.name)}</h2>
   <p class="cnt">${s.credits?s.modules.length+' modules · '+nq(s)+' questions · <b>'+(nq(s)-pc(s).g)+' remaining</b>':'<span class="pend">Syllabus details coming soon</span>'}</p>
