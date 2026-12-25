@@ -662,6 +662,12 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .cie-tog button.on{background:var(--ink);color:var(--bg)}
 .cie2-prog{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:var(--surf);font:650 13px/1 var(--fb);color:var(--ink);font-variant-numeric:tabular-nums}
 .lnk{margin-top:12px;scroll-margin-top:88px}
+
+.imp-tag{display:inline-flex;align-items:center;gap:4px;margin-left:7px;padding:2px 7px;border-radius:999px;background:rgba(220,38,38,.10);border:1px solid rgba(220,38,38,.32);color:#B91C1C;font:700 10.5px/1.2 var(--fb);letter-spacing:.03em;vertical-align:middle;white-space:nowrap}
+:root[data-theme=dark] .imp-tag{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.35);color:#FCA5A5}
+.imp-tog{display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;background:var(--surf);border:1px solid var(--bd);box-sizing:border-box;vertical-align:middle}
+.imp-tog button{border:0;background:transparent;color:var(--mute);font:650 13px/1 var(--fb);height:32px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.imp-tog button.on{background:#B91C1C;color:#fff}
 </style><style id="sb-css">
 :root{
   --sb-bg:#F8FAFC;
@@ -1020,7 +1026,97 @@ const DATA={
         "marks": 6,
         "examTarget": [
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m1_q7",
+        "topic": "Maclaurin’s Series Expansions",
+        "text": "Show that Maclaurin’s series expansion of e^(sin x) is 1 + x + x²/2 − x⁴/8 …",
+        "marks": 6,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m1_q26",
+        "topic": "Jacobians & Transformations",
+        "text": "If u = x + 3y² − z³, v = 4x²yz, w = 2z² − xy, then show that ∂(u,v,w)/∂(x,y,z) = 20 at (1, −1, 0).",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m1_q28",
+        "topic": "Jacobians & Transformations",
+        "text": "If x + y + z = u, y + z = v, z = uvw, then show that ∂(x,y,z)/∂(u,v,w) = uv.",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m1_q30",
+        "topic": "Maxima & Minima of Functions of Two Variables",
+        "text": "Identify the extreme values of the function f(x,y) = x³ + y³ − 3xy + 1.",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m1_q31",
+        "topic": "Maxima & Minima of Functions of Two Variables",
+        "text": "Identify the extreme values of the function f(x,y) = x³ + y³ − 3x − 12y + 20.",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m1_q35",
+        "topic": "Maxima & Minima of Functions of Two Variables",
+        "text": "Identify the extreme values of the function f(x,y) = x³y²(1 − x − y) for x, y ≠ 0.",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m1_q22",
+        "topic": "Total Derivatives & Composite Functions",
+        "text": "If u = f(2x − 3y, 3y − 4z, 4z − 2x), show that 6 ∂u/∂x + 4 ∂u/∂y + 3 ∂u/∂z = 0.",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m1_q11",
+        "topic": "Partial Differentiation & Euler’s Theorem",
+        "text": "If u = log((x² + y²)/(x + y)), then show that x·uₓ + y·u_y = 1.",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "maths1_m1_q2",
@@ -1068,15 +1164,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m1_q7",
-        "topic": "Maclaurin’s Series Expansions",
-        "text": "Show that Maclaurin’s series expansion of e^(sin x) is 1 + x + x²/2 − x⁴/8 …",
-        "marks": 6,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m1_q8",
         "topic": "Maclaurin’s Series Expansions",
         "text": "Construct Maclaurin’s series expansion of aˣ up to third degree term.",
@@ -1098,15 +1185,6 @@ const DATA={
         "id": "maths1_m1_q10",
         "topic": "Partial Differentiation & Euler’s Theorem",
         "text": "If u = log(x³ + y³ + z³ − 3xyz), then show that ∂u/∂x + ∂u/∂y + ∂u/∂z = 3/(x + y + z).",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m1_q11",
-        "topic": "Partial Differentiation & Euler’s Theorem",
-        "text": "If u = log((x² + y²)/(x + y)), then show that x·uₓ + y·u_y = 1.",
         "marks": 7,
         "examTarget": [
          "SEE"
@@ -1203,15 +1281,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m1_q22",
-        "topic": "Total Derivatives & Composite Functions",
-        "text": "If u = f(2x − 3y, 3y − 4z, 4z − 2x), show that 6 ∂u/∂x + 4 ∂u/∂y + 3 ∂u/∂z = 0.",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m1_q23",
         "topic": "Total Derivatives & Composite Functions",
         "text": "If z = f(x,y) and x = eᵘ + e⁻ᵛ, y = e⁻ᵘ − eᵛ, then show that x·zₓ − y·z_y = zᵤ − zᵥ.",
@@ -1239,15 +1308,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m1_q26",
-        "topic": "Jacobians & Transformations",
-        "text": "If u = x + 3y² − z³, v = 4x²yz, w = 2z² − xy, then show that ∂(u,v,w)/∂(x,y,z) = 20 at (1, −1, 0).",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m1_q27",
         "topic": "Jacobians & Transformations",
         "text": "If u = yz/x, v = zx/y, w = xy/z, then compute ∂(u,v,w)/∂(x,y,z).",
@@ -1257,36 +1317,9 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m1_q28",
-        "topic": "Jacobians & Transformations",
-        "text": "If x + y + z = u, y + z = v, z = uvw, then show that ∂(x,y,z)/∂(u,v,w) = uv.",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m1_q29",
         "topic": "Jacobians & Transformations",
         "text": "If x = r sin θ cos φ, y = r sin θ sin φ, z = r cos θ, then show that ∂(x,y,z)/∂(r,θ,φ) = r² sin θ.",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m1_q30",
-        "topic": "Maxima & Minima of Functions of Two Variables",
-        "text": "Identify the extreme values of the function f(x,y) = x³ + y³ − 3xy + 1.",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m1_q31",
-        "topic": "Maxima & Minima of Functions of Two Variables",
-        "text": "Identify the extreme values of the function f(x,y) = x³ + y³ − 3x − 12y + 20.",
         "marks": 7,
         "examTarget": [
          "SEE"
@@ -1314,15 +1347,6 @@ const DATA={
         "id": "maths1_m1_q34",
         "topic": "Maxima & Minima of Functions of Two Variables",
         "text": "Identify the extreme values of the function f(x,y) = x²y − 3x² − 2y² − 4y + 3.",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m1_q35",
-        "topic": "Maxima & Minima of Functions of Two Variables",
-        "text": "Identify the extreme values of the function f(x,y) = x³y²(1 − x − y) for x, y ≠ 0.",
         "marks": 7,
         "examTarget": [
          "SEE"
@@ -1359,6 +1383,126 @@ const DATA={
       ],
       "questions": [
        {
+        "id": "maths1_m2_q4",
+        "topic": "Unit Normal & Angle Between Surfaces",
+        "text": "Determine the angle between the surfaces x² + y² + z² = 9 and z = x² + y² − 3 at (2, −1, 2).",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m2_q5",
+        "topic": "Unit Normal & Angle Between Surfaces",
+        "text": "Determine the angle between the surfaces x² + y² − z² = 4 and z = x² + y² − 13 at (2, 1, 2).",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m2_q8",
+        "topic": "Directional Derivatives",
+        "text": "Determine the directional derivative of φ = x²yz + 4xz² at (1, −2, −1) along a⃗ = 2î − ĵ − 2k̂.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m2_q9",
+        "topic": "Directional Derivatives",
+        "text": "Determine the directional derivative of φ = 4xz³ − 3x²y²z at (2, −1, 2) along a⃗ = 2î − 3ĵ + 6k̂.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m2_q26",
+        "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
+        "text": "Obtain the scale factors of the cylindrical coordinate system.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m2_q28",
+        "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
+        "text": "Show that the cylindrical coordinate system is orthogonal.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m2_q15",
+        "topic": "Divergence, Curl & Vector Identities",
+        "text": "Determine div F⃗ and curl F⃗ where F⃗ = ∇(x³ + y³ + z³ − 3xyz).",
+        "marks": 7,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "maths1_m2_q18",
+        "topic": "Divergence, Curl & Vector Identities",
+        "text": "If F⃗ = (x + y + 1)î + ĵ − (x + y)k̂, determine F⃗ · curl F⃗.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "maths1_m2_q25",
+        "topic": "Solenoidal, Irrotational & Scalar Potential",
+        "text": "Determine the constant a such that F⃗ = (axy − z³)î + (a − 2)x²ĵ + (1 − a)xz²k̂ is irrotational and hence compute scalar function φ such that F⃗ = ∇φ.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "maths1_m2_q27",
+        "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
+        "text": "Obtain the scale factors of the spherical coordinate system.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
         "id": "maths1_m2_q1",
         "topic": "Unit Normal & Angle Between Surfaces",
         "text": "Determine the unit vector normal to the surface x²y + 2xz = 4 at (2, −2, 3).",
@@ -1389,26 +1533,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m2_q4",
-        "topic": "Unit Normal & Angle Between Surfaces",
-        "text": "Determine the angle between the surfaces x² + y² + z² = 9 and z = x² + y² − 3 at (2, −1, 2).",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m2_q5",
-        "topic": "Unit Normal & Angle Between Surfaces",
-        "text": "Determine the angle between the surfaces x² + y² − z² = 4 and z = x² + y² − 13 at (2, 1, 2).",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m2_q6",
         "topic": "Unit Normal & Angle Between Surfaces",
         "text": "Determine the angle between normal to the surface xy = z² at the points (4, 1, 2) and (3, 3, −3).",
@@ -1422,26 +1546,6 @@ const DATA={
         "id": "maths1_m2_q7",
         "topic": "Unit Normal & Angle Between Surfaces",
         "text": "Determine the angle between normal to the surface x²yz = 1 at the points (−1, 1, 1) and (1, −1, −1).",
-        "marks": 7,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m2_q8",
-        "topic": "Directional Derivatives",
-        "text": "Determine the directional derivative of φ = x²yz + 4xz² at (1, −2, −1) along a⃗ = 2î − ĵ − 2k̂.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m2_q9",
-        "topic": "Directional Derivatives",
-        "text": "Determine the directional derivative of φ = 4xz³ − 3x²y²z at (2, −1, 2) along a⃗ = 2î − 3ĵ + 6k̂.",
         "marks": 7,
         "examTarget": [
          "CIE-2",
@@ -1499,16 +1603,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m2_q15",
-        "topic": "Divergence, Curl & Vector Identities",
-        "text": "Determine div F⃗ and curl F⃗ where F⃗ = ∇(x³ + y³ + z³ − 3xyz).",
-        "marks": 7,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m2_q16",
         "topic": "Divergence, Curl & Vector Identities",
         "text": "If F⃗ = ∇(xy³z²), determine the div F⃗ and curl F⃗ at (1, −1, 1).",
@@ -1522,16 +1616,6 @@ const DATA={
         "id": "maths1_m2_q17",
         "topic": "Divergence, Curl & Vector Identities",
         "text": "If F⃗ = x²yî + y²zĵ + z²xk̂, determine curl(curl F⃗).",
-        "marks": 7,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m2_q18",
-        "topic": "Divergence, Curl & Vector Identities",
-        "text": "If F⃗ = (x + y + 1)î + ĵ − (x + y)k̂, determine F⃗ · curl F⃗.",
         "marks": 7,
         "examTarget": [
          "CIE-2",
@@ -1592,46 +1676,6 @@ const DATA={
         "id": "maths1_m2_q24",
         "topic": "Solenoidal, Irrotational & Scalar Potential",
         "text": "Determine the constants a, b, c such that F⃗ = (x + y + az)î + (bx + 2y − z)ĵ + (x + cy + 2z)k̂ is irrotational and hence compute φ such that F⃗ = ∇φ.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m2_q25",
-        "topic": "Solenoidal, Irrotational & Scalar Potential",
-        "text": "Determine the constant a such that F⃗ = (axy − z³)î + (a − 2)x²ĵ + (1 − a)xz²k̂ is irrotational and hence compute scalar function φ such that F⃗ = ∇φ.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m2_q26",
-        "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-        "text": "Obtain the scale factors of the cylindrical coordinate system.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m2_q27",
-        "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-        "text": "Obtain the scale factors of the spherical coordinate system.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m2_q28",
-        "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-        "text": "Show that the cylindrical coordinate system is orthogonal.",
         "marks": 7,
         "examTarget": [
          "CIE-2",
@@ -1708,7 +1752,69 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "maths1_m3_q6",
+        "topic": "Exact & Reducible to Exact ODEs",
+        "text": "Solve dy/dx + (y cos x + sin y + y) / (sin x + x cos y + x) = 0.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "maths1_m3_q12",
+        "topic": "Exact & Reducible to Exact ODEs",
+        "text": "Solve (x² + y² + x)dx + xydy = 0.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "maths1_m3_q20",
+        "topic": "Higher-Order Homogeneous ODEs",
+        "text": "Solve (4D⁴ − 8D³ − 7D² + 11D + 6)y = 0.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "maths1_m3_q21",
+        "topic": "Higher-Order Non-Homogeneous ODEs (PI)",
+        "text": "Solve d²y/dx² − 6dy/dx + 9y = eˣ.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "maths1_m3_q29",
+        "topic": "Higher-Order Non-Homogeneous ODEs (PI)",
+        "text": "Solve y″ + 3y′ + 2y = 12x².",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "maths1_m3_q2",
@@ -1744,16 +1850,6 @@ const DATA={
         "id": "maths1_m3_q5",
         "topic": "Bernoulli’s Differential Equations",
         "text": "Solve Bernoulli’s differential equation xy(1 + xy²)(dy/dx) = 1.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m3_q6",
-        "topic": "Exact & Reducible to Exact ODEs",
-        "text": "Solve dy/dx + (y cos x + sin y + y) / (sin x + x cos y + x) = 0.",
         "marks": 7,
         "examTarget": [
          "CIE-2",
@@ -1804,16 +1900,6 @@ const DATA={
         "id": "maths1_m3_q11",
         "topic": "Exact & Reducible to Exact ODEs",
         "text": "Solve (4xy + 3y² − x)dx + x(x + 2y)dy = 0.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m3_q12",
-        "topic": "Exact & Reducible to Exact ODEs",
-        "text": "Solve (x² + y² + x)dx + xydy = 0.",
         "marks": 7,
         "examTarget": [
          "CIE-2",
@@ -1891,26 +1977,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m3_q20",
-        "topic": "Higher-Order Homogeneous ODEs",
-        "text": "Solve (4D⁴ − 8D³ − 7D² + 11D + 6)y = 0.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m3_q21",
-        "topic": "Higher-Order Non-Homogeneous ODEs (PI)",
-        "text": "Solve d²y/dx² − 6dy/dx + 9y = eˣ.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m3_q22",
         "topic": "Higher-Order Non-Homogeneous ODEs (PI)",
         "text": "Solve 6d²y/dx² + 17dy/dx + 12y = e⁻ˣ.",
@@ -1981,16 +2047,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m3_q29",
-        "topic": "Higher-Order Non-Homogeneous ODEs (PI)",
-        "text": "Solve y″ + 3y′ + 2y = 12x².",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m3_q30",
         "topic": "Higher-Order Non-Homogeneous ODEs (PI)",
         "text": "Solve (D³ + 8)y = x⁴ + 2x + 1.",
@@ -2017,6 +2073,84 @@ const DATA={
       "title": "Linear Algebra – 1",
       "questions": [
        {
+        "id": "maths1_m4_q3",
+        "topic": "Matrix Rank via Row Reduced Echelon Form (RREF)",
+        "text": "Compute the rank of the matrix by reducing it into Echelon form, A = [1 0 2 1; 0 1 −2 1; 1 −1 4 0; −2 2 8 0]",
+        "marks": 6,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m4_q16",
+        "topic": "Gauss-Elimination Method",
+        "text": "Solve the system of equations by the Gauss-Elimination method: x + y + z = 9, x − 2y + 3z = 8, 2x + y − z = 3",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m4_q23",
+        "topic": "Gauss-Seidel Iterative Method",
+        "text": "Solve the system of equations by the Gauss-Seidel method: 10x + y + z = 12, x + 10y + z = 12, x + y + 10z = 12",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m4_q24",
+        "topic": "Gauss-Seidel Iterative Method",
+        "text": "Solve the system of equations by the Gauss-Seidel method: 20x + y − 2z = 17, 3x + 20y − z = −18, 2x − 3y + 20z = 25",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m4_q29",
+        "topic": "Traffic Flow Network Applications",
+        "text": "The flow of traffic through a network of streets is given in the figure. (1) Determine x₁, x₂, x₃, x₄ to balance the traffic flow. (2) Determine the traffic flow at x₄ = 0. (3) Determine the traffic flow at x₄ = 100.",
+        "marks": 8,
+        "img": "https://wvcbtaeeplsddnuhtbyb.supabase.co/storage/v1/object/public/study-images/img-052.webp",
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "maths1_m4_q11",
+        "topic": "System Consistency & Parameter Analysis (λ, μ, k)",
+        "text": "Identify the values of λ and μ for which the system x + y + z = 6, x + 2y + 3z = 10, x + 2y + λz = μ may have (i) a unique solution (ii) infinitely many solutions (iii) no solution.",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "maths1_m4_q19",
+        "topic": "Gauss-Jordan Method",
+        "text": "Solve the system of equations by the Gauss-Jordan method: 2x + y + z = 10, 3x + 2y + 3z = 18, x + 4y + 9z = 16",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
         "id": "maths1_m4_q1",
         "topic": "Matrix Rank via Row Reduced Echelon Form (RREF)",
         "text": "Compute the rank of the matrix by reducing it into Echelon form, A = [1 2 3 2; 2 3 5 1; 1 3 4 5]",
@@ -2029,15 +2163,6 @@ const DATA={
         "id": "maths1_m4_q2",
         "topic": "Matrix Rank via Row Reduced Echelon Form (RREF)",
         "text": "Compute the rank of the matrix by reducing it into Echelon form, A = [1 2 1; 2 3 3; 3 5 4; 2 1 5]",
-        "marks": 6,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m4_q3",
-        "topic": "Matrix Rank via Row Reduced Echelon Form (RREF)",
-        "text": "Compute the rank of the matrix by reducing it into Echelon form, A = [1 0 2 1; 0 1 −2 1; 1 −1 4 0; −2 2 8 0]",
         "marks": 6,
         "examTarget": [
          "SEE"
@@ -2107,15 +2232,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m4_q11",
-        "topic": "System Consistency & Parameter Analysis (λ, μ, k)",
-        "text": "Identify the values of λ and μ for which the system x + y + z = 6, x + 2y + 3z = 10, x + 2y + λz = μ may have (i) a unique solution (ii) infinitely many solutions (iii) no solution.",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m4_q12",
         "topic": "System Consistency & Parameter Analysis (λ, μ, k)",
         "text": "Identify for what value of k the system x + y + z = 1, x + 2y + 4z = k, x + 4y + 10z = k² possesses a solution; solve completely in each case.",
@@ -2152,15 +2268,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m4_q16",
-        "topic": "Gauss-Elimination Method",
-        "text": "Solve the system of equations by the Gauss-Elimination method: x + y + z = 9, x − 2y + 3z = 8, 2x + y − z = 3",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m4_q17",
         "topic": "Gauss-Elimination Method",
         "text": "Solve the system of equations by the Gauss-Elimination method: 4x + y + z = 4, x + 4y − 2z = 4, 3x + 2y − 4z = 6",
@@ -2173,15 +2280,6 @@ const DATA={
         "id": "maths1_m4_q18",
         "topic": "Gauss-Jordan Method",
         "text": "Solve the system of equations by the Gauss-Jordan method: x + y + z = 9, 2x − 3y + 4z = 13, 3x + 4y + 5z = 40",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m4_q19",
-        "topic": "Gauss-Jordan Method",
-        "text": "Solve the system of equations by the Gauss-Jordan method: 2x + y + z = 10, 3x + 2y + 3z = 18, x + 4y + 9z = 16",
         "marks": 7,
         "examTarget": [
          "SEE"
@@ -2209,24 +2307,6 @@ const DATA={
         "id": "maths1_m4_q22",
         "topic": "Gauss-Jordan Method",
         "text": "Solve the system of equations by the Gauss-Jordan method: 2x + 3y − z = 5, 4x + 4y − 3z = 3, 2x − 3y + 2z = 2",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m4_q23",
-        "topic": "Gauss-Seidel Iterative Method",
-        "text": "Solve the system of equations by the Gauss-Seidel method: 10x + y + z = 12, x + 10y + z = 12, x + y + 10z = 12",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m4_q24",
-        "topic": "Gauss-Seidel Iterative Method",
-        "text": "Solve the system of equations by the Gauss-Seidel method: 20x + y − 2z = 17, 3x + 20y − z = −18, 2x − 3y + 20z = 25",
         "marks": 7,
         "examTarget": [
          "SEE"
@@ -2265,16 +2345,6 @@ const DATA={
         "text": "Determine the balanced traffic flow at each intersection (see the figure below).",
         "marks": 8,
         "img": "https://wvcbtaeeplsddnuhtbyb.supabase.co/storage/v1/object/public/study-images/img-051.webp",
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m4_q29",
-        "topic": "Traffic Flow Network Applications",
-        "text": "The flow of traffic through a network of streets is given in the figure. (1) Determine x₁, x₂, x₃, x₄ to balance the traffic flow. (2) Determine the traffic flow at x₄ = 0. (3) Determine the traffic flow at x₄ = 100.",
-        "marks": 8,
-        "img": "https://wvcbtaeeplsddnuhtbyb.supabase.co/storage/v1/object/public/study-images/img-052.webp",
         "examTarget": [
          "SEE"
         ]
@@ -2332,6 +2402,72 @@ const DATA={
       ],
       "questions": [
        {
+        "id": "maths1_m5_q7",
+        "topic": "Rayleigh’s Power Method",
+        "text": "Compute the largest eigenvalue and corresponding eigenvector of [[25, 1, 2], [1, 3, 0], [2, 0, −4]] using Rayleigh’s power method with initial vector [1, 0, 0]ᵀ.",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m5_q12",
+        "topic": "Diagonalization of Matrices",
+        "text": "Diagonalize the matrix A = [[1, −1], [−1, 1]] and hence determine A⁴.",
+        "marks": 8,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m5_q14",
+        "topic": "Diagonalization of Matrices",
+        "text": "Diagonalize the matrix A = [[1, 2], [3, 4]].",
+        "marks": 8,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m5_q18",
+        "topic": "Cayley–Hamilton Theorem",
+        "text": "Verify Cayley–Hamilton theorem for the matrix A = [[1, 0, 2], [0, 2, 1], [2, 0, 3]] and determine A⁻¹.",
+        "marks": 8,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m5_q22",
+        "topic": "Moore–Penrose Pseudoinverse",
+        "text": "Determine A⁺ where A = [[1, 1], [0, 1], [−1, 1]] by using the Moore–Penrose pseudoinverse.",
+        "marks": 6,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "maths1_m5_q3",
+        "topic": "Eigenvalues & Eigenvectors",
+        "text": "Determine all eigenvalues and corresponding eigenvectors of the matrix [[1, 1, 3], [1, 5, 1], [3, 1, 1]].",
+        "marks": 7,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
         "id": "maths1_m5_q1",
         "topic": "Eigenvalues & Eigenvectors",
         "text": "Determine all eigenvalues and corresponding eigenvectors of the matrix [[5, 4], [1, 2]].",
@@ -2344,15 +2480,6 @@ const DATA={
         "id": "maths1_m5_q2",
         "topic": "Eigenvalues & Eigenvectors",
         "text": "Determine all eigenvalues and corresponding eigenvectors of the matrix [[−19, 7], [−42, 16]].",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m5_q3",
-        "topic": "Eigenvalues & Eigenvectors",
-        "text": "Determine all eigenvalues and corresponding eigenvectors of the matrix [[1, 1, 3], [1, 5, 1], [3, 1, 1]].",
         "marks": 7,
         "examTarget": [
          "SEE"
@@ -2380,15 +2507,6 @@ const DATA={
         "id": "maths1_m5_q6",
         "topic": "Eigenvalues & Eigenvectors",
         "text": "Determine all eigenvalues and corresponding eigenvectors of the matrix [[2, 1, 1], [0, 1, 0], [1, 1, 2]].",
-        "marks": 7,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m5_q7",
-        "topic": "Rayleigh’s Power Method",
-        "text": "Compute the largest eigenvalue and corresponding eigenvector of [[25, 1, 2], [1, 3, 0], [2, 0, −4]] using Rayleigh’s power method with initial vector [1, 0, 0]ᵀ.",
         "marks": 7,
         "examTarget": [
          "SEE"
@@ -2431,27 +2549,9 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m5_q12",
-        "topic": "Diagonalization of Matrices",
-        "text": "Diagonalize the matrix A = [[1, −1], [−1, 1]] and hence determine A⁴.",
-        "marks": 8,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m5_q13",
         "topic": "Diagonalization of Matrices",
         "text": "Diagonalize the matrix A = [[1, −2], [−5, 4]].",
-        "marks": 8,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m5_q14",
-        "topic": "Diagonalization of Matrices",
-        "text": "Diagonalize the matrix A = [[1, 2], [3, 4]].",
         "marks": 8,
         "examTarget": [
          "SEE"
@@ -2485,15 +2585,6 @@ const DATA={
         ]
        },
        {
-        "id": "maths1_m5_q18",
-        "topic": "Cayley–Hamilton Theorem",
-        "text": "Verify Cayley–Hamilton theorem for the matrix A = [[1, 0, 2], [0, 2, 1], [2, 0, 3]] and determine A⁻¹.",
-        "marks": 8,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "maths1_m5_q19",
         "topic": "Cayley–Hamilton Theorem",
         "text": "Determine A³ and A⁻¹ by using Cayley–Hamilton theorem where A = [[2, 4], [1, 1]].",
@@ -2515,15 +2606,6 @@ const DATA={
         "id": "maths1_m5_q21",
         "topic": "Moore–Penrose Pseudoinverse",
         "text": "Determine A⁺ where A = [[2, 3], [3, 5], [−2, −4]] by using the Moore–Penrose pseudoinverse.",
-        "marks": 6,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "maths1_m5_q22",
-        "topic": "Moore–Penrose Pseudoinverse",
-        "text": "Determine A⁺ where A = [[1, 1], [0, 1], [−1, 1]] by using the Moore–Penrose pseudoinverse.",
         "marks": 6,
         "examTarget": [
          "SEE"
@@ -3075,7 +3157,9 @@ const DATA={
         ],
         "topic": "Important Questions",
         "slot": "Important",
-        "slotTip": "Important Module 1 question"
+        "slotTip": "Important Module 1 question",
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "cprog1_m1_q7",
@@ -3087,7 +3171,9 @@ const DATA={
         ],
         "topic": "Important Questions",
         "slot": "Important",
-        "slotTip": "Important Module 1 question"
+        "slotTip": "Important Module 1 question",
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "cprog1_m1_q8",
@@ -3099,19 +3185,9 @@ const DATA={
         ],
         "topic": "Important Questions",
         "slot": "Important",
-        "slotTip": "Important Module 1 question"
-       },
-       {
-        "id": "cprog1_m1_q5",
-        "text": "Explain the basic structure of a ‘C’ program.",
-        "marks": null,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Important Questions",
-        "slot": "Important",
-        "slotTip": "Important Module 1 question"
+        "slotTip": "Important Module 1 question",
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "cprog1_m1_q3",
@@ -3123,7 +3199,70 @@ const DATA={
         ],
         "topic": "Important Questions",
         "slot": "Important",
-        "slotTip": "Important Module 1 question"
+        "slotTip": "Important Module 1 question",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "cprog1_m1_q2",
+        "text": "Describe the memory map of a ‘C’ program with a neat diagram.",
+        "marks": null,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Module 1 Questions",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "cprog1_m1_q5",
+        "text": "Explain the basic structure of a ‘C’ program.",
+        "marks": null,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Important Questions",
+        "slot": "Important",
+        "slotTip": "Important Module 1 question",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "cprog1_m1_q6",
+        "text": "Briefly explain about ‘C’.",
+        "marks": null,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Module 1 Questions",
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "cprog1_m1_q9",
+        "text": "Define variable and state the conditions for a valid variable. Give two examples each for valid and invalid variables.",
+        "marks": null,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Module 1 Questions",
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "cprog1_m1_q15",
+        "text": "Discuss the role of Storage Class Specifiers in C. Explain any two storage classes.",
+        "marks": 8,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "cprog1_m1_q1",
@@ -3136,38 +3275,7 @@ const DATA={
         "topic": "Module 1 Questions"
        },
        {
-        "id": "cprog1_m1_q2",
-        "text": "Describe the memory map of a ‘C’ program with a neat diagram.",
-        "marks": null,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Module 1 Questions"
-       },
-       {
-        "id": "cprog1_m1_q6",
-        "text": "Briefly explain about ‘C’.",
-        "marks": null,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Module 1 Questions"
-       },
-       {
-        "id": "cprog1_m1_q9",
-        "text": "Define variable and state the conditions for a valid variable. Give two examples each for valid and invalid variables.",
-        "marks": null,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Module 1 Questions"
-       },
-       {
         "id": "cprog1_m1_q10",
-        "hidden": true,
         "text": "Explain the types of computer languages with examples.",
         "marks": 6,
         "examTarget": [
@@ -3177,7 +3285,6 @@ const DATA={
        },
        {
         "id": "cprog1_m1_q11",
-        "hidden": true,
         "text": "List the phases of the system development life cycle (SDLC). Explain with a neat diagram.",
         "marks": 6,
         "examTarget": [
@@ -3187,7 +3294,6 @@ const DATA={
        },
        {
         "id": "cprog1_m1_q12",
-        "hidden": true,
         "text": "Explain the structure of a C program with an example.",
         "marks": 6,
         "examTarget": [
@@ -3197,7 +3303,6 @@ const DATA={
        },
        {
         "id": "cprog1_m1_q13",
-        "hidden": true,
         "text": "Draw and explain the memory map of a C program.",
         "marks": 8,
         "examTarget": [
@@ -3207,7 +3312,6 @@ const DATA={
        },
        {
         "id": "cprog1_m1_q14",
-        "hidden": true,
         "text": "List four basic data types in C. Explain the typical storage size and range for each.",
         "marks": 8,
         "examTarget": [
@@ -3216,18 +3320,7 @@ const DATA={
         ]
        },
        {
-        "id": "cprog1_m1_q15",
-        "hidden": true,
-        "text": "Discuss the role of Storage Class Specifiers in C. Explain any two storage classes.",
-        "marks": 8,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ]
-       },
-       {
         "id": "cprog1_m1_q16",
-        "hidden": true,
         "text": "Define an Expression in C. Explain arithmetic and relational operators with examples.",
         "marks": 8,
         "examTarget": [
@@ -3237,7 +3330,6 @@ const DATA={
        },
        {
         "id": "cprog1_m1_q17",
-        "hidden": true,
         "text": "Explain the concepts of Operator Precedence and Associativity. Give a simple C expression and show how these rules are applied to evaluate it.",
         "marks": 8,
         "examTarget": [
@@ -3247,7 +3339,6 @@ const DATA={
        },
        {
         "id": "cprog1_m1_q18",
-        "hidden": true,
         "text": "Illustrate the steps involved in creating, compiling and running a C program.",
         "marks": 8,
         "examTarget": [
@@ -3257,7 +3348,6 @@ const DATA={
        },
        {
         "id": "cprog1_m1_q19",
-        "hidden": true,
         "text": "Define Computer and explain block diagram of computer with a neat diagram.",
         "marks": 8,
         "examTarget": [
@@ -3267,7 +3357,6 @@ const DATA={
        },
        {
         "id": "cprog1_m1_q20",
-        "hidden": true,
         "text": "Define variable. Explain rules for valid variable names with examples.",
         "marks": 6,
         "examTarget": [
@@ -3277,7 +3366,6 @@ const DATA={
        },
        {
         "id": "cprog1_m1_q21",
-        "hidden": true,
         "text": "List the Four C Scopes (or visibility scopes). Explain each scope with respect to where an identifier is accessible.",
         "marks": 8,
         "examTarget": [
@@ -3297,6 +3385,18 @@ const DATA={
       "title": "Console I/O and Statements",
       "questions": [
        {
+        "id": "cprog1_m2_q11",
+        "text": "Differentiate between while and do-while loop",
+        "marks": 6,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Statements & Loops",
+        "imp": true,
+        "freq": 4
+       },
+       {
         "id": "cprog1_m2_q1",
         "text": "Explain the difference between formatted and unformatted input/output functions in C. Give suitable examples for each.",
         "marks": 8,
@@ -3304,7 +3404,59 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "Console I/O & Formatting"
+        "topic": "Console I/O & Formatting",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "cprog1_m2_q5",
+        "text": "List all jump statements in C. Explain their purpose with examples.",
+        "marks": 8,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Statements & Loops",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "cprog1_m2_q9",
+        "text": "Explain the different types of selection statements available in C with examples.",
+        "marks": 8,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Statements & Loops",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "cprog1_m2_q14",
+        "text": "A math app needs to determine the type of roots for a quadratic equation based on user input. Develop a C program to calculate and display the roots based on the given coefficients.",
+        "marks": 8,
+        "slot": "Part C",
+        "slotTip": "Part C fixed questions: programs, arrays and strings",
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Applied C Programs",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "cprog1_m2_q12",
+        "text": "A teacher wants to find whether a particular student’s roll number exists in the class attendance list. Develop a C program using linear search to check if the roll number is present.",
+        "marks": 8,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Applied C Programs",
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "cprog1_m2_q2",
@@ -3337,16 +3489,6 @@ const DATA={
         "topic": "Console I/O & Formatting"
        },
        {
-        "id": "cprog1_m2_q5",
-        "text": "List all jump statements in C. Explain their purpose with examples.",
-        "marks": 8,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Statements & Loops"
-       },
-       {
         "id": "cprog1_m2_q6",
         "text": "Define an expression statement in C. Explain with examples.",
         "marks": 6,
@@ -3377,16 +3519,6 @@ const DATA={
         "topic": "Applied C Programs"
        },
        {
-        "id": "cprog1_m2_q9",
-        "text": "Explain the different types of selection statements available in C with examples.",
-        "marks": 8,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Statements & Loops"
-       },
-       {
         "id": "cprog1_m2_q10",
         "text": "Explain True or False statements in C with example",
         "marks": 8,
@@ -3395,26 +3527,6 @@ const DATA={
          "SEE"
         ],
         "topic": "Statements & Loops"
-       },
-       {
-        "id": "cprog1_m2_q11",
-        "text": "Differentiate between while and do-while loop",
-        "marks": 6,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Statements & Loops"
-       },
-       {
-        "id": "cprog1_m2_q12",
-        "text": "A teacher wants to find whether a particular student’s roll number exists in the class attendance list. Develop a C program using linear search to check if the roll number is present.",
-        "marks": 8,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Applied C Programs"
        },
        {
         "id": "cprog1_m2_q13",
@@ -3427,18 +3539,6 @@ const DATA={
          "SEE"
         ],
         "topic": "Statements & Loops"
-       },
-       {
-        "id": "cprog1_m2_q14",
-        "text": "A math app needs to determine the type of roots for a quadratic equation based on user input. Develop a C program to calculate and display the roots based on the given coefficients.",
-        "marks": 8,
-        "slot": "Part C",
-        "slotTip": "Part C fixed questions: programs, arrays and strings",
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Applied C Programs"
        }
       ],
       "topics": "printf, scanf, character and string I/O, selection, iteration and jump statements",
@@ -3457,42 +3557,6 @@ const DATA={
       ],
       "questions": [
        {
-        "id": "cprog1_m3_q4",
-        "text": "Describe the relationship between arrays and pointers with a suitable example.",
-        "marks": null,
-        "topic": "Important Questions",
-        "slot": "Important",
-        "slotTip": "Important Module 3 question",
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "cprog1_m3_q5",
-        "text": "Develop a C program to sort a set of N numbers using Bubble Sort (N = 5).",
-        "marks": null,
-        "topic": "Important Questions",
-        "slot": "Important",
-        "slotTip": "Important Module 3 question",
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "cprog1_m3_q6",
-        "text": "Develop a C program to search an element using Binary Search.",
-        "marks": null,
-        "topic": "Important Questions",
-        "slot": "Important",
-        "slotTip": "Important Module 3 question",
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
         "id": "cprog1_m3_q7",
         "text": "Explain sequential search algorithm. Develop a C program to search for a given element in an array (Linear Search).",
         "marks": null,
@@ -3502,7 +3566,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "cprog1_m3_q1",
@@ -3514,7 +3580,9 @@ const DATA={
         "examTarget": [
          "CIE-1",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "cprog1_m3_q2",
@@ -3526,7 +3594,63 @@ const DATA={
         "examTarget": [
          "CIE-1",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "cprog1_m3_q4",
+        "text": "Describe the relationship between arrays and pointers with a suitable example.",
+        "marks": null,
+        "topic": "Important Questions",
+        "slot": "Important",
+        "slotTip": "Important Module 3 question",
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "cprog1_m3_q5",
+        "text": "Develop a C program to sort a set of N numbers using Bubble Sort (N = 5).",
+        "marks": null,
+        "topic": "Important Questions",
+        "slot": "Important",
+        "slotTip": "Important Module 3 question",
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "cprog1_m3_q6",
+        "text": "Develop a C program to search an element using Binary Search.",
+        "marks": null,
+        "topic": "Important Questions",
+        "slot": "Important",
+        "slotTip": "Important Module 3 question",
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "cprog1_m3_q8",
+        "text": "Develop a C program to swap the values of two integer variables using pointers. [Jan/Feb 2026]",
+        "marks": 6,
+        "topic": "Module 3 Questions",
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "cprog1_m3_q3",
@@ -3537,16 +3661,6 @@ const DATA={
         "slotTip": "Part C fixed questions: programs, arrays and strings",
         "examTarget": [
          "CIE-1",
-         "SEE"
-        ]
-       },
-       {
-        "id": "cprog1_m3_q8",
-        "text": "Develop a C program to swap the values of two integer variables using pointers. [Jan/Feb 2026]",
-        "marks": 6,
-        "topic": "Module 3 Questions",
-        "examTarget": [
-         "CIE-2",
          "SEE"
         ]
        }
@@ -3571,19 +3685,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
-       },
-       {
-        "id": "cprog1_m4_q2",
-        "text": "Explain function parameters and differentiate between Call by Value and Call by Reference with suitable examples.",
-        "marks": null,
-        "topic": "Important Questions",
-        "slot": "Important",
-        "slotTip": "Important Module 4 question",
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "cprog1_m4_q3",
@@ -3595,19 +3699,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
-       },
-       {
-        "id": "cprog1_m4_q4",
-        "text": "Explain the purpose of argc and argv (command-line arguments in main()) with a suitable example.",
-        "marks": null,
-        "topic": "Important Questions",
-        "slot": "Important",
-        "slotTip": "Important Module 4 question",
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "cprog1_m4_q5",
@@ -3619,7 +3713,37 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "cprog1_m4_q2",
+        "text": "Explain function parameters and differentiate between Call by Value and Call by Reference with suitable examples.",
+        "marks": null,
+        "topic": "Important Questions",
+        "slot": "Important",
+        "slotTip": "Important Module 4 question",
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "cprog1_m4_q4",
+        "text": "Explain the purpose of argc and argv (command-line arguments in main()) with a suitable example.",
+        "marks": null,
+        "topic": "Important Questions",
+        "slot": "Important",
+        "slotTip": "Important Module 4 question",
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "cprog1_m4_q6",
@@ -3629,7 +3753,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        }
       ],
       "topics": "Function arguments, argc and argv, return, recursion, prototypes, pointers to functions, dynamic allocation"
@@ -3638,18 +3764,6 @@ const DATA={
       "moduleNo": 5,
       "title": "Structures, Unions and Enumerations",
       "questions": [
-       {
-        "id": "cprog1_m5_q1",
-        "text": "Explain Structure declaration and initialization in C with syntax and example.",
-        "marks": null,
-        "topic": "Important Questions",
-        "slot": "Important",
-        "slotTip": "Important Module 5 question",
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
        {
         "id": "cprog1_m5_q2",
         "text": "Explain Union in C with syntax, example, and key differences between Structure and Union.",
@@ -3660,7 +3774,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "cprog1_m5_q3",
@@ -3672,11 +3788,13 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
-        "id": "cprog1_m5_q4",
-        "text": "Develop a C program to pass a structure variable as a function argument.",
+        "id": "cprog1_m5_q1",
+        "text": "Explain Structure declaration and initialization in C with syntax and example.",
         "marks": null,
         "topic": "Important Questions",
         "slot": "Important",
@@ -3684,17 +3802,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
-       },
-       {
-        "id": "cprog1_m5_q5",
-        "text": "Explain structure pointers with their declaration, initialization, and usage using the arrow (->) operator with examples. [Jan/Feb 2026]",
-        "marks": 6,
-        "topic": "Module 5 Questions",
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "cprog1_m5_q6",
@@ -3704,13 +3814,41 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "cprog1_m5_q7",
         "text": "A local library needs to store and display details of its books, including title, author, and year of publication. Design a structure that can hold these details and develop a C program to display a list of all books entered. [Jan/Feb 2026]",
         "marks": 8,
         "topic": "Module 5 Questions",
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "cprog1_m5_q5",
+        "text": "Explain structure pointers with their declaration, initialization, and usage using the arrow (->) operator with examples. [Jan/Feb 2026]",
+        "marks": 6,
+        "topic": "Module 5 Questions",
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "cprog1_m5_q4",
+        "text": "Develop a C program to pass a structure variable as a function argument.",
+        "marks": null,
+        "topic": "Important Questions",
+        "slot": "Important",
+        "slotTip": "Important Module 5 question",
         "examTarget": [
          "CIE-2",
          "SEE"
@@ -3821,28 +3959,14 @@ const DATA={
       "title": "Power Supplies and Amplifiers",
       "questions": [
        {
-        "id": "ece1_q7",
-        "text": "What is voltage regulator? With neat circuit diagram, explain the operation of a voltage regulator using zener diode. (Repeated 4×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "ece1_q17",
         "text": "What is an amplifier? Explain the types of amplifiers. (Repeated 4×)",
         "marks": null,
         "examTarget": [
          "SEE"
-        ]
-       },
-       {
-        "id": "ece1_q5",
-        "text": "Discuss the need of filter circuit. With circuit diagram and waveforms explain the operation of smoothing C – filter for half wave rectifier. (Repeated 3×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "ece1_q13",
@@ -3850,15 +3974,9 @@ const DATA={
         "marks": null,
         "examTarget": [
          "SEE"
-        ]
-       },
-       {
-        "id": "ece1_q18",
-        "text": "Define the following parameters: Gain, Input and Output resistance, Frequency response, Bandwidth and Phase shift. (Repeated 3×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "ece1_q1",
@@ -3866,7 +3984,59 @@ const DATA={
         "marks": null,
         "examTarget": [
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_q11",
+        "text": "A 5V zener diode has a maximum rated power dissipation of 500 mW. If the diode is to be used in a simple regulator circuit to supply a regulated 5V to a load having a resistance of 500 Ω, determine a suitable value of series resistor for operation in conjunction with a supply of 9V. (Repeated 2×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_q20",
+        "text": "What is negative feedback? Derive expression for the overall gain of amplifier with negative feedback. (Repeated 2×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_q7",
+        "text": "What is voltage regulator? With neat circuit diagram, explain the operation of a voltage regulator using zener diode. (Repeated 4×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ece1_q5",
+        "text": "Discuss the need of filter circuit. With circuit diagram and waveforms explain the operation of smoothing C – filter for half wave rectifier. (Repeated 3×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ece1_q18",
+        "text": "Define the following parameters: Gain, Input and Output resistance, Frequency response, Bandwidth and Phase shift. (Repeated 3×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "ece1_q2",
@@ -3874,7 +4044,19 @@ const DATA={
         "marks": null,
         "examTarget": [
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ece1_q10",
+        "text": "The RC smoothing filter in a 50 Hz mains operated a half-wave rectifier circuit consists of R1= 150Ω and C2 = 1,000μF. If 1 V of ripple appears at the input of the circuit, determine the amount of ripple appearing at the output. (Repeated 2×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "ece1_q3",
@@ -3911,22 +4093,6 @@ const DATA={
        {
         "id": "ece1_q9",
         "text": "A half wave rectifier uses a silicon diode is fed from a supply of 240 V, 50 Hz with step down transformer of ratio 3:1. Resistive load connected is 10 KΩ. The diode forward resistance is 75Ω and transformer secondary is 10 Ω. Calculate i) secondary r.m.s voltage ii) peak voltage and iii) regulated DC voltage across load. (Repeated 2×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_q10",
-        "text": "The RC smoothing filter in a 50 Hz mains operated a half-wave rectifier circuit consists of R1= 150Ω and C2 = 1,000μF. If 1 V of ripple appears at the input of the circuit, determine the amount of ripple appearing at the output. (Repeated 2×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_q11",
-        "text": "A 5V zener diode has a maximum rated power dissipation of 500 mW. If the diode is to be used in a simple regulator circuit to supply a regulated 5V to a load having a resistance of 500 Ω, determine a suitable value of series resistor for operation in conjunction with a supply of 9V. (Repeated 2×)",
         "marks": null,
         "examTarget": [
          "SEE"
@@ -3971,14 +4137,6 @@ const DATA={
         "examTarget": [
          "SEE"
         ]
-       },
-       {
-        "id": "ece1_q20",
-        "text": "What is negative feedback? Derive expression for the overall gain of amplifier with negative feedback. (Repeated 2×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
        }
       ],
       "topics": "Rectifiers, ripple filters, voltage regulators, voltage doubler, SMPS, amplifier gain, bandwidth, negative feedback"
@@ -3993,7 +4151,9 @@ const DATA={
         "marks": null,
         "examTarget": [
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "ece1_q22",
@@ -4001,7 +4161,39 @@ const DATA={
         "marks": null,
         "examTarget": [
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ece1_q35",
+        "text": "With a neat circuit diagram, input output waveforms and output voltage expression explain the operation of OPAMP differentiator. (Repeated 3×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ece1_q37",
+        "text": "With a neat circuit diagram, input output waveforms and output voltage expression explain the operation of OPAMP summing amplifier (Repeated 3×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ece1_q23",
+        "text": "Find the frequency of oscillation of a three-stage ladder RC network oscillator in which C = 10 nF and R = 10 kΩ. (Repeated 2×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "ece1_q24",
@@ -4009,15 +4201,9 @@ const DATA={
         "marks": null,
         "examTarget": [
          "SEE"
-        ]
-       },
-       {
-        "id": "ece1_q28",
-        "text": "Explain the ideal characteristics of an OPAMP. (Repeated 3×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "ece1_q29",
@@ -4025,7 +4211,49 @@ const DATA={
         "marks": null,
         "examTarget": [
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_q26",
+        "text": "Explain with necessary diagrams and equations the operation of single stage astable multivibrator using operational amplifier. (Repeated 2×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_q28",
+        "text": "Explain the ideal characteristics of an OPAMP. (Repeated 3×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ece1_q31",
+        "text": "Explain different configurations of OPAMP (Repeated 2×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ece1_q36",
+        "text": "With a neat circuit diagram, input output waveforms and output voltage expression explain the operation of OPAMP Integrator. (Repeated 2×)",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "ece1_q33",
@@ -4036,40 +4264,8 @@ const DATA={
         ]
        },
        {
-        "id": "ece1_q35",
-        "text": "With a neat circuit diagram, input output waveforms and output voltage expression explain the operation of OPAMP differentiator. (Repeated 3×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_q37",
-        "text": "With a neat circuit diagram, input output waveforms and output voltage expression explain the operation of OPAMP summing amplifier (Repeated 3×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_q23",
-        "text": "Find the frequency of oscillation of a three-stage ladder RC network oscillator in which C = 10 nF and R = 10 kΩ. (Repeated 2×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "ece1_q25",
         "text": "The frequency sensitivity arms of the Wein bridge oscillator uses C1 = C2 = 0.01μF and R1=10KΩ while R2 is kept variable. The frequency is to be varied from 10 KHz to 50 KHz by varying R2. Find the minimum and maximum values of R2. (Repeated 2×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_q26",
-        "text": "Explain with necessary diagrams and equations the operation of single stage astable multivibrator using operational amplifier. (Repeated 2×)",
         "marks": null,
         "examTarget": [
          "SEE"
@@ -4092,14 +4288,6 @@ const DATA={
         ]
        },
        {
-        "id": "ece1_q31",
-        "text": "Explain different configurations of OPAMP (Repeated 2×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
         "id": "ece1_q32",
         "text": "With a neat circuit diagram, input output waveforms and output voltage expression explain the operation of Non-Inverting amplifier. (Repeated 2×)",
         "marks": null,
@@ -4110,14 +4298,6 @@ const DATA={
        {
         "id": "ece1_q34",
         "text": "With a neat circuit diagram, input output waveforms and output voltage expression explain the operation of Voltage follower. (Repeated 2×)",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_q36",
-        "text": "With a neat circuit diagram, input output waveforms and output voltage expression explain the operation of OPAMP Integrator. (Repeated 2×)",
         "marks": null,
         "examTarget": [
          "SEE"
@@ -4147,7 +4327,9 @@ const DATA={
         "examTarget": [
          "CIE-1",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "ece1_m3_q2",
@@ -4158,7 +4340,9 @@ const DATA={
         "examTarget": [
          "CIE-1",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "ece1_m3_q3",
@@ -4167,16 +4351,9 @@ const DATA={
         "examTarget": [
          "CIE-1",
          "SEE"
-        ]
-       },
-       {
-        "id": "ece1_m3_q4",
-        "text": "With a neat block diagram, explain the functions of transmitter and receiver in detail.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "ece1_m3_q5",
@@ -4185,7 +4362,20 @@ const DATA={
         "examTarget": [
          "CIE-1",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_m3_q7",
+        "text": "Explain digital modulation schemes: ASK, PSK, and FSK with waveforms and equations.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "ece1_m3_q6",
@@ -4194,11 +4384,13 @@ const DATA={
         "examTarget": [
          "CIE-1",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
-        "id": "ece1_m3_q7",
-        "text": "Explain digital modulation schemes: ASK, PSK, and FSK with waveforms and equations.",
+        "id": "ece1_m3_q4",
+        "text": "With a neat block diagram, explain the functions of transmitter and receiver in detail.",
         "marks": 6,
         "examTarget": [
          "CIE-1",
@@ -4213,6 +4405,66 @@ const DATA={
       "title": "Embedded Systems and Sensors",
       "questions": [
        {
+        "id": "ece1_m4_q3",
+        "topic": "Embedded Systems Basics & Classification",
+        "text": "Mention the major application areas of embedded systems.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_m4_q7",
+        "topic": "Embedded Systems Basics & Classification",
+        "text": "Explain the purpose of embedded systems.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_m4_q10",
+        "topic": "Sensors, Actuators & 7-Segment LED Display",
+        "text": "Define Sensors and Actuators. Distinguish between them.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_m4_q11",
+        "topic": "Sensors, Actuators & 7-Segment LED Display",
+        "text": "Briefly describe LED. Explain interfacing of 7-segment LED display with microcontroller.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ece1_m4_q12",
+        "topic": "Sensors, Actuators & 7-Segment LED Display",
+        "text": "Explain the different configurations of 7-segment LED display.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 2
+       },
+       {
         "id": "ece1_m4_q1",
         "topic": "Embedded Systems Basics & Classification",
         "text": "Define Embedded System. Compare embedded systems and general computing systems.",
@@ -4220,7 +4472,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "ece1_m4_q2",
@@ -4230,32 +4484,50 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
-        "id": "ece1_m4_q3",
-        "topic": "Embedded Systems Basics & Classification",
-        "text": "Mention the major application areas of embedded systems.",
+        "id": "ece1_m4_q5",
+        "topic": "Processors, Memory & Architecture",
+        "text": "Distinguish between microprocessor and microcontroller systems.",
         "marks": 6,
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ece1_m4_q6",
+        "topic": "Processors, Memory & Architecture",
+        "text": "Distinguish between RISC and CISC.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ece1_m4_q8",
+        "topic": "Processors, Memory & Architecture",
+        "text": "Explain the types of ROM.",
+        "marks": 6,
+        "examTarget": [
+         "CIE-2",
+         "SEE"
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "ece1_m4_q4",
         "topic": "Embedded Systems Basics & Classification",
         "text": "Mention the types of embedded system based on central core.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_m4_q7",
-        "topic": "Embedded Systems Basics & Classification",
-        "text": "Explain the purpose of embedded systems.",
         "marks": 6,
         "examTarget": [
          "CIE-2",
@@ -4273,69 +4545,9 @@ const DATA={
         ]
        },
        {
-        "id": "ece1_m4_q5",
-        "topic": "Processors, Memory & Architecture",
-        "text": "Distinguish between microprocessor and microcontroller systems.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_m4_q6",
-        "topic": "Processors, Memory & Architecture",
-        "text": "Distinguish between RISC and CISC.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_m4_q8",
-        "topic": "Processors, Memory & Architecture",
-        "text": "Explain the types of ROM.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
         "id": "ece1_m4_q13",
         "topic": "Processors, Memory & Architecture",
         "text": "Distinguish between General Purpose Processor (GPP) and Application Specific Instruction Set Processor (ASIC/ASIP).",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_m4_q10",
-        "topic": "Sensors, Actuators & 7-Segment LED Display",
-        "text": "Define Sensors and Actuators. Distinguish between them.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_m4_q11",
-        "topic": "Sensors, Actuators & 7-Segment LED Display",
-        "text": "Briefly describe LED. Explain interfacing of 7-segment LED display with microcontroller.",
-        "marks": 6,
-        "examTarget": [
-         "CIE-2",
-         "SEE"
-        ]
-       },
-       {
-        "id": "ece1_m4_q12",
-        "topic": "Sensors, Actuators & 7-Segment LED Display",
-        "text": "Explain the different configurations of 7-segment LED display.",
         "marks": 6,
         "examTarget": [
          "CIE-2",
@@ -4362,7 +4574,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "ece1_m5_q2",
@@ -4372,7 +4586,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "ece1_m5_q3",
@@ -4382,7 +4598,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "ece1_m5_q4",
@@ -4392,7 +4610,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "ece1_m5_q5",
@@ -4402,7 +4622,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "ece1_m5_q6",
@@ -4412,7 +4634,9 @@ const DATA={
         "examTarget": [
          "CIE-2",
          "SEE"
-        ]
+        ],
+        "imp": true,
+        "freq": 1
        }
       ],
       "topics": "Number systems and conversions, complements, Boolean algebra, logic gates, half adder, full adder",
@@ -4440,16 +4664,6 @@ const DATA={
       "title": "Introduction to AI and AI Technologies",
       "questions": [
        {
-        "id": "ai1_m1_q1",
-        "text": "What are the three cognitive skills on which AI focuses? Elaborate.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "AI Foundations & Types"
-       },
-       {
         "id": "ai1_m1_q2",
         "text": "Differentiate between the following: (1) Weak AI and strong AI; (2) Reactive machines and limited memory AI systems; (3) Augmented and artificial intelligence.",
         "marks": 7,
@@ -4457,7 +4671,9 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "AI Foundations & Types"
+        "topic": "AI Foundations & Types",
+        "imp": true,
+        "freq": 4
        },
        {
         "id": "ai1_m1_q3",
@@ -4467,7 +4683,9 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "AI Foundations & Types"
+        "topic": "AI Foundations & Types",
+        "imp": true,
+        "freq": 4
        },
        {
         "id": "ai1_m1_q4",
@@ -4477,7 +4695,9 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "AI Foundations & Types"
+        "topic": "AI Foundations & Types",
+        "imp": true,
+        "freq": 4
        },
        {
         "id": "ai1_m1_q5",
@@ -4487,7 +4707,67 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "Supervised, Unsupervised & RL"
+        "topic": "Supervised, Unsupervised & RL",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ai1_m1_q15",
+        "text": "Write short notes on: (1) Reinforcement learning; (2) Regression analysis; (3) K-nn; (4) K-means; (5) Gradient descent; (6) SVM.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Supervised, Unsupervised & RL",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ai1_m1_q8",
+        "text": "Define reinforcement learning and explain its types.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Supervised, Unsupervised & RL",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m1_q10",
+        "text": "Explain any three popularly used clustering techniques.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Clustering & Ensemble Methods",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m1_q11",
+        "text": "Give any two applications of clustering. Also discuss any two metrics that will be used to evaluate the clusters.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Clustering & Ensemble Methods",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m1_q1",
+        "text": "What are the three cognitive skills on which AI focuses? Elaborate.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "AI Foundations & Types"
        },
        {
         "id": "ai1_m1_q6",
@@ -4510,38 +4790,8 @@ const DATA={
         "topic": "Supervised, Unsupervised & RL"
        },
        {
-        "id": "ai1_m1_q8",
-        "text": "Define reinforcement learning and explain its types.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Supervised, Unsupervised & RL"
-       },
-       {
         "id": "ai1_m1_q9",
         "text": "Why is random forest better than decision tree and bagged tree?",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Clustering & Ensemble Methods"
-       },
-       {
-        "id": "ai1_m1_q10",
-        "text": "Explain any three popularly used clustering techniques.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Clustering & Ensemble Methods"
-       },
-       {
-        "id": "ai1_m1_q11",
-        "text": "Give any two applications of clustering. Also discuss any two metrics that will be used to evaluate the clusters.",
         "marks": 7,
         "examTarget": [
          "CIE-1",
@@ -4578,16 +4828,6 @@ const DATA={
          "SEE"
         ],
         "topic": "Computer Vision & Data Quality"
-       },
-       {
-        "id": "ai1_m1_q15",
-        "text": "Write short notes on: (1) Reinforcement learning; (2) Regression analysis; (3) K-nn; (4) K-means; (5) Gradient descent; (6) SVM.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Supervised, Unsupervised & RL"
        }
       ],
       "topics": "History and types of AI, machine learning, deep learning, regression, classification, clustering",
@@ -4603,6 +4843,54 @@ const DATA={
       "title": "Prompt Engineering",
       "questions": [
        {
+        "id": "ai1_m2_q3",
+        "text": "List and explain the different types of prompts used in prompt engineering with suitable examples.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Prompt Types, Workflow & Effectiveness",
+        "imp": true,
+        "freq": 4
+       },
+       {
+        "id": "ai1_m2_q7",
+        "text": "Describe any three advantages of prompt engineering in enhancing AI-generated responses.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Prompt Types, Workflow & Effectiveness",
+        "imp": true,
+        "freq": 4
+       },
+       {
+        "id": "ai1_m2_q9",
+        "text": "Explain the Instruction Prompt Technique and demonstrate it with an example for a real-world scenario.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Prompting Techniques (Zero/Few-Shot & Self-Consistency)",
+        "imp": true,
+        "freq": 4
+       },
+       {
+        "id": "ai1_m2_q10",
+        "text": "Differentiate between Zero-shot, One-shot, and Few-shot prompting with examples.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Prompting Techniques (Zero/Few-Shot & Self-Consistency)",
+        "imp": true,
+        "freq": 4
+       },
+       {
         "id": "ai1_m2_q1",
         "text": "Define Prompt Engineering and explain its need in Large Language Models (LLMs).",
         "marks": 7,
@@ -4610,7 +4898,45 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "Fundamentals & Evolution of Prompt Engineering"
+        "topic": "Fundamentals & Evolution of Prompt Engineering",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m2_q4",
+        "text": "Illustrate how prompt engineering works with the steps involved in crafting effective prompts.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Prompt Types, Workflow & Effectiveness",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m2_q11",
+        "text": "Describe the Self-Consistency Prompt technique and explain its role in maintaining coherence in AI responses.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Prompting Techniques (Zero/Few-Shot & Self-Consistency)",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m2_q13",
+        "text": "Evaluate how prompt engineering supports creative writing and enhances content generation.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Creative & Reflective Prompting",
+        "imp": true,
+        "freq": 2
        },
        {
         "id": "ai1_m2_q2",
@@ -4621,26 +4947,6 @@ const DATA={
          "SEE"
         ],
         "topic": "Fundamentals & Evolution of Prompt Engineering"
-       },
-       {
-        "id": "ai1_m2_q3",
-        "text": "List and explain the different types of prompts used in prompt engineering with suitable examples.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Prompt Types, Workflow & Effectiveness"
-       },
-       {
-        "id": "ai1_m2_q4",
-        "text": "Illustrate how prompt engineering works with the steps involved in crafting effective prompts.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Prompt Types, Workflow & Effectiveness"
        },
        {
         "id": "ai1_m2_q5",
@@ -4663,16 +4969,6 @@ const DATA={
         "topic": "Prompt Types, Workflow & Effectiveness"
        },
        {
-        "id": "ai1_m2_q7",
-        "text": "Describe any three advantages of prompt engineering in enhancing AI-generated responses.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Prompt Types, Workflow & Effectiveness"
-       },
-       {
         "id": "ai1_m2_q8",
         "text": "Analyze the future trends of LLM communication and discuss how prompt engineering will evolve.",
         "marks": 7,
@@ -4683,48 +4979,8 @@ const DATA={
         "topic": "Prompt Types, Workflow & Effectiveness"
        },
        {
-        "id": "ai1_m2_q9",
-        "text": "Explain the Instruction Prompt Technique and demonstrate it with an example for a real-world scenario.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Prompting Techniques (Zero/Few-Shot & Self-Consistency)"
-       },
-       {
-        "id": "ai1_m2_q10",
-        "text": "Differentiate between Zero-shot, One-shot, and Few-shot prompting with examples.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Prompting Techniques (Zero/Few-Shot & Self-Consistency)"
-       },
-       {
-        "id": "ai1_m2_q11",
-        "text": "Describe the Self-Consistency Prompt technique and explain its role in maintaining coherence in AI responses.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Prompting Techniques (Zero/Few-Shot & Self-Consistency)"
-       },
-       {
         "id": "ai1_m2_q12",
         "text": "Develop a prompt that could be used to ignite creative thinking among students for innovation.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Creative & Reflective Prompting"
-       },
-       {
-        "id": "ai1_m2_q13",
-        "text": "Evaluate how prompt engineering supports creative writing and enhances content generation.",
         "marks": 7,
         "examTarget": [
          "CIE-1",
@@ -4773,7 +5029,9 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "Human vs Machine Intelligence"
+        "topic": "Human vs Machine Intelligence",
+        "imp": true,
+        "freq": 4
        },
        {
         "id": "ai1_m3_q3",
@@ -4783,27 +5041,9 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "Human vs Machine Intelligence"
-       },
-       {
-        "id": "ai1_m3_q4",
-        "text": "Illustrate with examples how both Human and Machine Intelligence can complement each other in problem-solving.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Human vs Machine Intelligence"
-       },
-       {
-        "id": "ai1_m3_q5",
-        "text": "Explain an agent and environment in the context of artificial intelligence.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Intelligent Agents & Environments"
+        "topic": "Human vs Machine Intelligence",
+        "imp": true,
+        "freq": 4
        },
        {
         "id": "ai1_m3_q1",
@@ -4815,37 +5055,9 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "Intelligent Agents & Environments"
-       },
-       {
-        "id": "ai1_m3_q6",
-        "text": "Differentiate between: (a) Discrete vs Continuous; (b) Known vs Unknown; (c) Observable vs Partially Observable; (d) Single Agent vs Multiple Agents; (e) Deterministic vs Non-deterministic; (f) Episodic vs Non-episodic.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Intelligent Agents & Environments"
-       },
-       {
-        "id": "ai1_m3_q7",
-        "text": "Interpret the different types of search algorithms along with properties of search.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Uninformed Search Strategies (DFS, BFS, IDDFS)"
-       },
-       {
-        "id": "ai1_m3_q8",
-        "text": "Differentiate between uninformed and informed search strategies.",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Uninformed Search Strategies (DFS, BFS, IDDFS)"
+        "topic": "Intelligent Agents & Environments",
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "ai1_m3_q9",
@@ -4856,7 +5068,9 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "Uninformed Search Strategies (DFS, BFS, IDDFS)"
+        "topic": "Uninformed Search Strategies (DFS, BFS, IDDFS)",
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "ai1_m3_q10",
@@ -4867,7 +5081,81 @@ const DATA={
          "CIE-1",
          "SEE"
         ],
-        "topic": "Uninformed Search Strategies (DFS, BFS, IDDFS)"
+        "topic": "Uninformed Search Strategies (DFS, BFS, IDDFS)",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ai1_m3_q5",
+        "text": "Explain an agent and environment in the context of artificial intelligence.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Intelligent Agents & Environments",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m3_q6",
+        "text": "Differentiate between: (a) Discrete vs Continuous; (b) Known vs Unknown; (c) Observable vs Partially Observable; (d) Single Agent vs Multiple Agents; (e) Deterministic vs Non-deterministic; (f) Episodic vs Non-episodic.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Intelligent Agents & Environments",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m3_q8",
+        "text": "Differentiate between uninformed and informed search strategies.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Uninformed Search Strategies (DFS, BFS, IDDFS)",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m3_q12",
+        "text": "Discuss the following Informed Search Algorithms: (a) Pure Heuristic Search; (b) Best-First Search Algorithm (Greedy Search).",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Informed & Heuristic Search Algorithms",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m3_q4",
+        "text": "Illustrate with examples how both Human and Machine Intelligence can complement each other in problem-solving.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Human vs Machine Intelligence",
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ai1_m3_q7",
+        "text": "Interpret the different types of search algorithms along with properties of search.",
+        "marks": 7,
+        "examTarget": [
+         "CIE-1",
+         "SEE"
+        ],
+        "topic": "Uninformed Search Strategies (DFS, BFS, IDDFS)",
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "ai1_m3_q11",
@@ -4878,16 +5166,6 @@ const DATA={
          "SEE"
         ],
         "topic": "Uninformed Search Strategies (DFS, BFS, IDDFS)"
-       },
-       {
-        "id": "ai1_m3_q12",
-        "text": "Discuss the following Informed Search Algorithms: (a) Pure Heuristic Search; (b) Best-First Search Algorithm (Greedy Search).",
-        "marks": 7,
-        "examTarget": [
-         "CIE-1",
-         "SEE"
-        ],
-        "topic": "Informed & Heuristic Search Algorithms"
        }
       ],
       "topics": "Components of intelligence, agent and environment, uninformed and informed search, best-first (greedy) search",
@@ -4909,7 +5187,9 @@ const DATA={
         "examTarget": [
          "SEE"
         ],
-        "topic": "Ethical AI & AI Bias"
+        "topic": "Ethical AI & AI Bias",
+        "imp": true,
+        "freq": 3
        },
        {
         "id": "ai1_m4_q2",
@@ -4918,7 +5198,119 @@ const DATA={
         "examTarget": [
          "SEE"
         ],
-        "topic": "Ethical AI & AI Bias"
+        "topic": "Ethical AI & AI Bias",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ai1_m4_q5",
+        "text": "Illustrate the factors triggering growth of AIaaS",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "AI as a Service (AIaaS)",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ai1_m4_q7",
+        "text": "Describe the key Benefits and Challenges of AIaaS",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "AI as a Service (AIaaS)",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ai1_m4_q10",
+        "text": "Discuss the Examples of Application and products of IoT",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "Internet of Things (IoT) & Sensors",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m4_q13",
+        "text": "How does AIOT work?",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "AI of Things (AIoT)",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m4_q14",
+        "text": "Discuss the Application and examples of AIoT.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "AI of Things (AIoT)",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m4_q15",
+        "text": "Describe the Benefits and Challenges of AIoT",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "AI of Things (AIoT)",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m4_q8",
+        "text": "Explain briefly recent trends in AI with examples",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "Recent Trends: MARL & Neuromorphic Computing",
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ai1_m4_q9",
+        "text": "Explain the Multi agent Reinforcement Learning (MARL) and Neuromorphic Computing",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "Recent Trends: MARL & Neuromorphic Computing",
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ai1_m4_q11",
+        "text": "Give any four Benefits and Challenges of IoT",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "Internet of Things (IoT) & Sensors",
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ai1_m4_q12",
+        "text": "Explain the different types of sensors with an example",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "Internet of Things (IoT) & Sensors",
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "ai1_m4_q3",
@@ -4939,15 +5331,6 @@ const DATA={
         "topic": "Ethical AI & AI Bias"
        },
        {
-        "id": "ai1_m4_q5",
-        "text": "Illustrate the factors triggering growth of AIaaS",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "AI as a Service (AIaaS)"
-       },
-       {
         "id": "ai1_m4_q6",
         "text": "Explain the major vendors of AIaaS",
         "marks": null,
@@ -4955,87 +5338,6 @@ const DATA={
          "SEE"
         ],
         "topic": "AI as a Service (AIaaS)"
-       },
-       {
-        "id": "ai1_m4_q7",
-        "text": "Describe the key Benefits and Challenges of AIaaS",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "AI as a Service (AIaaS)"
-       },
-       {
-        "id": "ai1_m4_q8",
-        "text": "Explain briefly recent trends in AI with examples",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "Recent Trends: MARL & Neuromorphic Computing"
-       },
-       {
-        "id": "ai1_m4_q9",
-        "text": "Explain the Multi agent Reinforcement Learning (MARL) and Neuromorphic Computing",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "Recent Trends: MARL & Neuromorphic Computing"
-       },
-       {
-        "id": "ai1_m4_q10",
-        "text": "Discuss the Examples of Application and products of IoT",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "Internet of Things (IoT) & Sensors"
-       },
-       {
-        "id": "ai1_m4_q11",
-        "text": "Give any four Benefits and Challenges of IoT",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "Internet of Things (IoT) & Sensors"
-       },
-       {
-        "id": "ai1_m4_q12",
-        "text": "Explain the different types of sensors with an example",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "Internet of Things (IoT) & Sensors"
-       },
-       {
-        "id": "ai1_m4_q13",
-        "text": "How does AIOT work?",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "AI of Things (AIoT)"
-       },
-       {
-        "id": "ai1_m4_q14",
-        "text": "Discuss the Application and examples of AIoT.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "AI of Things (AIoT)"
-       },
-       {
-        "id": "ai1_m4_q15",
-        "text": "Describe the Benefits and Challenges of AIoT",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "AI of Things (AIoT)"
        }
       ],
       "topics": "AI ethics, AI as a Service, recent trends, Internet of Things, AIoT",
@@ -5052,13 +5354,114 @@ const DATA={
       "title": "Robotics and Industrial Applications of AI",
       "questions": [
        {
+        "id": "ai1_m5_q3",
+        "text": "List some tools used in No-Code AI and their usage.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "No-Code & Low-Code AI Tools",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ai1_m5_q6",
+        "text": "Differentiate between traditional and low-code development approaches.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "No-Code & Low-Code AI Tools",
+        "imp": true,
+        "freq": 3
+       },
+       {
+        "id": "ai1_m5_q8",
+        "text": "List some pros and cons of no-code and low-code AI tools.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "No-Code & Low-Code AI Tools",
+        "imp": true,
+        "freq": 3
+       },
+       {
         "id": "ai1_m5_q1",
         "text": "Define Robotics and list the different types of robots.",
         "marks": null,
         "examTarget": [
          "SEE"
         ],
-        "topic": "Robotics & AI-Powered Drones"
+        "topic": "Robotics & AI-Powered Drones",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m5_q4",
+        "text": "Explain the different types of robots with examples.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "Robotics & AI-Powered Drones",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m5_q5",
+        "text": "Explain how drones utilize Artificial Intelligence.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "Robotics & AI-Powered Drones",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m5_q10",
+        "text": "Illustrate how AI is applied in medical diagnosis with suitable examples.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "AI in Healthcare, Finance & Retail",
+        "imp": true,
+        "freq": 2
+       },
+       {
+        "id": "ai1_m5_q11",
+        "text": "Demonstrate how AI can be applied in financial services and decision-making.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "AI in Healthcare, Finance & Retail",
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ai1_m5_q13",
+        "text": "Analyse the role of AI in agriculture and explain how it improves productivity and sustainability.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "AI in Agriculture, Education, Transport & Research",
+        "imp": true,
+        "freq": 1
+       },
+       {
+        "id": "ai1_m5_q14",
+        "text": "Evaluate the impact of AI applications in the education and transportation sectors.",
+        "marks": null,
+        "examTarget": [
+         "SEE"
+        ],
+        "topic": "AI in Agriculture, Education, Transport & Research",
+        "imp": true,
+        "freq": 1
        },
        {
         "id": "ai1_m5_q2",
@@ -5070,53 +5473,8 @@ const DATA={
         "topic": "Robotics & AI-Powered Drones"
        },
        {
-        "id": "ai1_m5_q3",
-        "text": "List some tools used in No-Code AI and their usage.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "No-Code & Low-Code AI Tools"
-       },
-       {
-        "id": "ai1_m5_q4",
-        "text": "Explain the different types of robots with examples.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "Robotics & AI-Powered Drones"
-       },
-       {
-        "id": "ai1_m5_q5",
-        "text": "Explain how drones utilize Artificial Intelligence.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "Robotics & AI-Powered Drones"
-       },
-       {
-        "id": "ai1_m5_q6",
-        "text": "Differentiate between traditional and low-code development approaches.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "No-Code & Low-Code AI Tools"
-       },
-       {
         "id": "ai1_m5_q7",
         "text": "Explain the steps involved in traditional ML model development and No-Code AI model development.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "No-Code & Low-Code AI Tools"
-       },
-       {
-        "id": "ai1_m5_q8",
-        "text": "List some pros and cons of no-code and low-code AI tools.",
         "marks": null,
         "examTarget": [
          "SEE"
@@ -5133,24 +5491,6 @@ const DATA={
         "topic": "No-Code & Low-Code AI Tools"
        },
        {
-        "id": "ai1_m5_q10",
-        "text": "Illustrate how AI is applied in medical diagnosis with suitable examples.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "AI in Healthcare, Finance & Retail"
-       },
-       {
-        "id": "ai1_m5_q11",
-        "text": "Demonstrate how AI can be applied in financial services and decision-making.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "AI in Healthcare, Finance & Retail"
-       },
-       {
         "id": "ai1_m5_q12",
         "text": "Analyse the applications of AI in retail and identify how it enhances customer experience.",
         "marks": null,
@@ -5158,24 +5498,6 @@ const DATA={
          "SEE"
         ],
         "topic": "AI in Healthcare, Finance & Retail"
-       },
-       {
-        "id": "ai1_m5_q13",
-        "text": "Analyse the role of AI in agriculture and explain how it improves productivity and sustainability.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "AI in Agriculture, Education, Transport & Research"
-       },
-       {
-        "id": "ai1_m5_q14",
-        "text": "Evaluate the impact of AI applications in the education and transportation sectors.",
-        "marks": null,
-        "examTarget": [
-         "SEE"
-        ],
-        "topic": "AI in Agriculture, Education, Transport & Research"
        },
        {
         "id": "ai1_m5_q15",
@@ -5867,6 +6189,8 @@ const CIE2_PATTERNS={
   ]
  }
 };
+function impToggleBtn(s){if(!s||!["maths1","cprog1","ai1","ece1"].includes(s.id))return "";return `<span class="imp-tog" role="group" aria-label="Filter important"><button type="button" class="${st.impOnly?"":"on"}" data-a="impf" data-v="0" aria-pressed="${!st.impOnly}">All</button><button type="button" class="${st.impOnly?"on":""}" data-a="impf" data-v="1" aria-pressed="${!!st.impOnly}">IMP Only</button></span>`}
+function impBadge(x){if(!x||!x.imp)return "";return `<span class="imp-tag">IMP</span><span class="cie2-rep ${x.freq>=3?"r3":(x.freq===2?"r2":"")}">${x.freq}×</span>`}
 function cie2Btn(s){
  if(!s||!CIE2_PATTERNS[s.id])return '';
  return `<span class="cie-tog" role="group" aria-label="Exam mode"><button type="button" class="${st.cie2?'':'on'}" data-a="cie1tab" data-v="${s.id}" aria-pressed="${!st.cie2}">CIE-1</button><button type="button" class="${st.cie2?'on':''}" data-a="cie2" data-v="${s.id}" aria-pressed="${!!st.cie2}">CIE-2</button></span>`;
@@ -5920,7 +6244,7 @@ function cie2View(){
     serial++;
     const ck=s.id+'_'+it.key,done=!!CIE2_DONE[ck];
     const repCls=it.rep>=3?'r3':(it.rep===2?'r2':'');
-    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${esc(it.text)}<span class="cie2-rep ${repCls}">${it.rep}×</span></p>${renderAnsBtns(it)}</div></div></article>`;
+    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${esc(it.text)}<span class="imp-tag">IMP</span><span class="cie2-rep ${repCls}">${it.rep}×</span></p>${renderAnsBtns(it)}</div></div></article>`;
    }).join('');
    return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">TOPIC ${ti}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${gDone}/${sorted.length} · ${sorted.length} Q</span></div><h3 style="margin:2px 0 4px;font:700 15px/1.25 var(--fd);color:var(--ink)">${esc(tname)}</h3><div class="list" style="--sc:${col}">${rows}</div></div>`;
   }).join('');
@@ -5961,7 +6285,7 @@ function fixedView(){
   const grps=sec.groups.map(g=>{
    const cards=g.items.map(({x,m})=>{
     qNum++;
-    return `<article class="q ${stCls(x.id)}" data-mod="${m.moduleNo}"><span class="qn">Q${qNum}.</span><p class="qt">${s.id==='maths1'?fmtQ(x.text):esc(x.text)}${x.img?`<img class="qimg" src="${x.img}" alt="Figure for this question" loading="lazy">`:''}</p>${Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>'}<div class="qact noprint"><button class="b" data-a="ans" data-v="${x.id}" aria-expanded="${!!st.open[x.id]}">${st.open[x.id]?'Hide answer':'Show answer'}</button>${fmBtn(x.id)}${studyBtns(x.id)}</div>${fmPanel(x.id)}${st.open[x.id]?ansHtml(x.id,''):''}</article>`;
+    return `<article class="q ${stCls(x.id)}" data-mod="${m.moduleNo}"><span class="qn">Q${qNum}.</span><p class="qt">${s.id==='maths1'?fmtQ(x.text):esc(x.text)}${impBadge(x)}${x.img?`<img class="qimg" src="${x.img}" alt="Figure for this question" loading="lazy">`:''}</p>${Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>'}<div class="qact noprint"><button class="b" data-a="ans" data-v="${x.id}" aria-expanded="${!!st.open[x.id]}">${st.open[x.id]?'Hide answer':'Show answer'}</button>${fmBtn(x.id)}${studyBtns(x.id)}</div>${fmPanel(x.id)}${st.open[x.id]?ansHtml(x.id,''):''}</article>`;
    }).join('');
    return `<div class="fx-grp"><div class="fx-gh"><div class="fx-gt"><h3>${esc(g.title)}</h3>${g.note?`<p>${esc(g.note)}</p>`:''}</div><span class="fx-gbadge${g.tone==='core'?' core':''}">${esc(g.badge)}</span></div><div class="list" style="--sc:${col}">${cards}</div></div>`;
   }).join('');
@@ -6032,7 +6356,7 @@ function viewer(){
  return `<div class="ph"><h2>${esc(DATA[st.cy].title)} Question Bank</h2><p>${s?esc(s.name)+' ('+esc(s.code)+')':'Search results'}</p><p>${esc(modL)}</p><p>Exam: ${esc(s&&st.exam?exL:'All')} | Weightage: ${st.mk?st.mk+' Marks':'All'}</p></div>
  <div class="noprint"><button class="lnk" data-a="home">← All subjects</button>
   <div class="vh" style="--sc:${s?colour(s):'var(--gold)'}"><div class="vt"><div><h1>${s?esc(s.name):'Search results'}</h1></div></div>
-   <div class="filters">${s?rdPill(s):''}${s?cie2Btn(s):''}${s?fixedBtn(s):''}${s?hidBtn(s):''}</div>${s?tpChips(s):''}</div></div>
+   <div class="filters">${s?rdPill(s):''}${s?cie2Btn(s):''}${s?impToggleBtn(s):''}${s?fixedBtn(s):''}${s?hidBtn(s):''}</div>${s?tpChips(s):''}</div></div>
  ${studyBar(s,list)}${qaBar(s)}${skBar(s)}${TD?topicDash(s):''}${TV?`<div class="tpbar noprint"><button type="button" class="b" data-a="tp" data-v="">← All topics</button><b>${esc(st.tp)}</b><span>${list.length} Q</span></div>`:''}<div class="list"${TD?' hidden':''} style="--sc:${s?colour(s):'var(--a1)'}">${rows||(st.test?'':emptyQ(s))}</div>`;
 }
 
@@ -6356,6 +6680,7 @@ document.addEventListener('click',e=>{
  if(a==='cy'){resetView();st.cy=v;LS.set('qb_cy',v)}
  else if(a==='home'){resetView();st.q='';st.hid=false}
  else if(a==='open'){st.tp='';st.hid=false;st.cie2=false;st.fixed=false;st.fxMod='';st.subj=v;st.mod=st.mk=st.as='';st.exam='';if(v==='maths1')st.mod='1'}
+ else if(a==='impf'){st.impOnly=(v==='1')}
  else if(a==='cie1tab'){st.cie2=false;st.fixed=false;st.subj=v;st.exam='CIE-1'}
  else if(a==='cie2open'){st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=true;st.fixed=false;st.fxMod='';st.mod=st.mk=st.as='';st.exam='CIE-2'}
  else if(a==='cie2'){st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=true;st.fixed=false;st.fxMod='';st.mod=st.mk=st.as='';st.exam='CIE-2'}
