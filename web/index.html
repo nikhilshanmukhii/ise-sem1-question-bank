@@ -5836,6 +5836,7 @@ function collect(){
   if(fxIds&&fxIds.has(x.id))return;
   if(st.mod&&+st.mod!==m.moduleNo)return;
   if(m.questions.some(z=>z.hidden)&&!!x.hidden!==!!st.hid)return;
+  if(st.impOnly&&!x.imp)return;
   if(st.subj&&st.exam&&!st.mod&&!emOf(s.id,st.exam,s).includes(m.moduleNo))return;
   if(SKIPT[s.id]&&SKIPT[s.id][m.moduleNo]&&(st.skp?isSkipped(s.id,m.moduleNo,x.topic):!isSkipped(s.id,m.moduleNo,x.topic)))return;
   if(st.mk&&String(x.marks)!==st.mk)return;
@@ -6350,8 +6351,8 @@ function viewer(){
  const exL=EX.find(e=>e[0]===st.exam)[1];
  const modL=s&&st.mod?(()=>{const z=s.modules.find(z=>z.moduleNo===+st.mod)||s.modules[0];return z.isProg?z.title:`Module ${st.mod}: ${z.title}`})():'All Modules';
  const sel=(k,label,opts)=>`<select class="b" data-f="${k}" aria-label="${label}">${[['',label]].concat(opts).map(o=>`<option value="${o[0]}"${String(st[k])===String(o[0])?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
- const TD=!!(s&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&!st.test&&!st.sf&&!st.tp&&TPL(s,st.mod).length),TV=!!(s&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&st.tp);
- const SL=studyList(list),rows=SL.map(({x,m,s:ss},i)=>topicHead(SL,i)+`<article class="q ${stCls(x.id)}${x.slot?' hs':''}" data-mod="${m.moduleNo}"><span class="qn">Q${(st.test?st.ti:0)+i+1}.</span><p class="qt">${(!q&&st.subj==='maths1')?fmtQ(x.text):hl(x.text,q)}${x.img?`<img class="qimg" src="${x.img}" alt="Figure for this question" loading="lazy">`:''}</p>${x.slot?`<span class="mkc">${Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>'}<span class="sl${Number(x.marks)>0?'':' no'}" title="${esc(x.slotTip||'')}">${esc(x.slot)}</span></span>`:(Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>')}
+ const TD=!!(s&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&!st.test&&!st.sf&&!st.tp&&!st.impOnly&&TPL(s,st.mod).length),TV=!!(s&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&st.tp);
+ const SL=studyList(list),rows=SL.map(({x,m,s:ss},i)=>topicHead(SL,i)+`<article class="q ${stCls(x.id)}${x.slot?' hs':''}" data-mod="${m.moduleNo}"><span class="qn">Q${(st.test?st.ti:0)+i+1}.</span><p class="qt">${(!q&&st.subj==='maths1')?fmtQ(x.text):hl(x.text,q)}${impBadge(x)}${x.img?`<img class="qimg" src="${x.img}" alt="Figure for this question" loading="lazy">`:''}</p>${x.slot?`<span class="mkc">${Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>'}<span class="sl${Number(x.marks)>0?'':' no'}" title="${esc(x.slotTip||'')}">${esc(x.slot)}</span></span>`:(Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>')}
   ${st.subj?'':`<div class="meta"><span class="ml">${esc(ss.name)+' ('+esc(DATA[cycOf(ss)].title)+'), '}${m.isProg?hl(m.title,q):'Module '+m.moduleNo+': '+hl(m.title,q)}</span></div>`}<div class="qact noprint">${true?`<button class="b" data-a="ans" data-v="${x.id}" aria-expanded="${!!st.open[x.id]}">${st.open[x.id]?'Hide answer':'Show answer'}</button>`:''}${fmBtn(x.id)}${studyBtns(x.id)}</div>${fmPanel(x.id)}${true&&st.open[x.id]?ansHtml(x.id,q):''}</article>`).join('');
  return `<div class="ph"><h2>${esc(DATA[st.cy].title)} Question Bank</h2><p>${s?esc(s.name)+' ('+esc(s.code)+')':'Search results'}</p><p>${esc(modL)}</p><p>Exam: ${esc(s&&st.exam?exL:'All')} | Weightage: ${st.mk?st.mk+' Marks':'All'}</p></div>
  <div class="noprint"><button class="lnk" data-a="home">← All subjects</button>
