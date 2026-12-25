@@ -1548,6 +1548,7 @@
 
     const curSubj = (typeof st !== 'undefined' && st.subj) ? st.subj : null;
     if (!curSubj) return;
+    if (typeof st !== 'undefined' && st.cie2) return;
     const code = subjCodeForId(curSubj);
     if (!code) return;
 
