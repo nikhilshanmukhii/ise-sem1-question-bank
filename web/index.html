@@ -643,6 +643,23 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .sbs-n{margin-top:14px;padding:10px 12px;border:1px dashed currentColor;border-radius:8px}
 .sbs-o{margin-top:14px}
 @media print{.sbs-h{position:static}}
+</style><style id="cie2-fix-css">
+.tpc article.q.cie2-q,article.q.cie2-q{display:block!important;padding:12px 14px!important;border-radius:12px;width:100%;box-sizing:border-box}
+.cie2-q:hover{padding-left:14px!important;transform:none!important}
+.cie2-list-row{display:flex;align-items:flex-start;gap:10px;width:100%}
+.cie2-qbody{flex:1 1 auto;min-width:0}
+.cie2-qbody .qt{margin:0;white-space:normal;word-break:normal;overflow-wrap:break-word}
+.cie2-chk-wrap{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;margin-top:2px}
+.cie2-chk{width:16px;height:16px;accent-color:var(--foc);cursor:pointer}
+.cie2-no{font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute);min-width:22px;font-variant-numeric:tabular-nums}
+.cie2-rep{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);font:700 11px/1.3 var(--fb);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cie2-rep.r3,.cie2-rep.r4{border-color:var(--foc);color:var(--foc)}
+.cie2-done-item .qt{opacity:.6;text-decoration:line-through;text-decoration-color:var(--mute)}
+.cie2-pending{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;border:1px dashed var(--bd);font:600 11.5px/1.3 var(--fb);color:var(--mute)}
+.cie-tog{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--surf2);border:1px solid var(--bd);vertical-align:middle}
+.cie-tog button{border:0;background:transparent;color:var(--mute);font:650 12.5px/1 var(--fb);padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.cie-tog button.on{background:var(--solid);color:var(--ink);box-shadow:0 1px 2px rgba(11,18,32,.12)}
+.cie2-prog{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;border:1px solid var(--bd);background:var(--solid);font:650 12px/1 var(--fb);color:var(--ink);font-variant-numeric:tabular-nums}
 </style><style id="sb-css">
 :root{
   --sb-bg:#F8FAFC;
@@ -5680,8 +5697,8 @@ const CIE2_PATTERNS={
       {part:'(b)',empty:'Not specified on pattern sheet'}
      ]},
      {label:'Choice 2',items:[
-      {part:'(a)',id:'chem1_cie2_led_oled',text:'Explain the construction and working of LED and OLED.'},
-      {part:'(b)',id:'chem1_cie2_amoled_qled',text:'Explain the properties and applications of AMOLED and QLED.'}
+      {part:'(a)',id:'chem1_cie2_led_oled',labels:['LED & OLED'],text:'Explain the construction and working of LED and OLED.'},
+      {part:'(b)',id:'chem1_cie2_amoled_qled',labels:['AMOLED & QLED'],text:'Explain the properties and applications of AMOLED and QLED.'}
      ]}
     ]
    },
@@ -5859,7 +5876,7 @@ function cie2View(){
  const renderAnsBtns=(it)=>{
   const ids=it.ids||(it.id?[it.id]:[]);
   const valid=ids.filter(id=>typeof window.TYPED!=='undefined'&&window.TYPED[id]);
-  if(!valid.length)return '';
+  if(!valid.length)return `<span class="cie2-pending">Notes pending</span>`;
   const btns=valid.map((id,idx)=>{
    const lbl=it.labels&&it.labels[idx]?it.labels[idx]:(valid.length>1?'Answer '+(idx+1):'');
    const prefix=st.open[id]?'Hide':'Show';
@@ -5901,7 +5918,7 @@ function cie2View(){
     serial++;
     const ck=s.id+'_'+it.key,done=!!CIE2_DONE[ck];
     const repCls=it.rep>=3?'r3':(it.rep===2?'r2':'');
-    return `<article class="q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div style="flex:1;min-width:0"><p class="qt" style="margin:0">${esc(it.text)}<span class="cie2-rep ${repCls}">${it.rep}×</span></p>${renderAnsBtns(it)}</div></div></article>`;
+    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${esc(it.text)}<span class="cie2-rep ${repCls}">${it.rep}×</span></p>${renderAnsBtns(it)}</div></div></article>`;
    }).join('');
    return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">TOPIC ${ti}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${gDone}/${sorted.length} · ${sorted.length} Q</span></div><h3 style="margin:2px 0 4px;font:700 15px/1.25 var(--fd);color:var(--ink)">${esc(tname)}</h3><div class="list" style="--sc:${col}">${rows}</div></div>`;
   }).join('');
@@ -5956,7 +5973,7 @@ function dashboard(){
  ${cie2Timetable()}
  <div class="grid">${L.map((s,i)=>{const c=ex(s),t=c['CIE-1']+c['CIE-2']+c.SEE;return `<section class="sc" style="--sc:${colour(s)};--i:${i+1}">
   <span class="code">${esc(s.code)}</span><h2>${esc(s.name)}</h2>
-  <p class="cnt">${s.credits?s.modules.length+' modules · '+nq(s)+' questions · <b>'+(nq(s)-pc(s).g)+' remaining</b>':'<span class="pend">Syllabus details coming soon</span>'}</p>
+  <p class="cnt">${s.credits?(()=>{const tot=nq(s),hn=s.modules.reduce((a,m)=>a+m.questions.filter(x=>x.hidden).length,0),fxn=fixedCount(s),parts=[];if(hn)parts.push((tot-hn)+' main + '+hn+' hidden');else if(fxn)parts.push((tot-fxn)+' normal + '+fxn+' fixed');return s.modules.length+' modules · '+tot+' questions'+(parts.length?' ('+parts[0]+')':'')+' · <b>'+(tot-pc(s).g)+' remaining</b>'})():'<span class="pend">Syllabus details coming soon</span>'}</p>
   ${progBar(s)}<div class="acts"><button class="b p" data-a="open" data-v="${s.id}">Question Bank</button></div>
  </section>`}).join('')}</div><div class="bkp noprint"><button type="button" class="b" data-bk="save">Save progress</button><button type="button" class="b" data-bk="load">Load progress</button><input type="file" id="bkf" accept=".json,application/json" hidden></div>`;
 }
@@ -6036,7 +6053,7 @@ function topicDash(s){
  const T=new Map();m.questions.forEach(x=>{if(x.hidden||fxIds.has(x.id))return;const t=T.get(x.topic)||{n:0,r:0};t.n++;if(PROG[x.id])t.r++;T.set(x.topic,t)});
  if(!T.size)return '';
  const tot=[...T.values()].reduce((a,t)=>a+t.n,0);
- return `<section class="tpd noprint" style="--sc:${colour(s)}"><h3 class="tpdh">Module ${m.moduleNo}: ${esc(m.title)} <span>${T.size} topics · ${tot} Q</span></h3><div class="tpg">${[...T].map(([t,o],i)=>`<button type="button" class="tpc" data-a="tp" data-v="${esc(t)}"><span class="tpn">Topic ${i+1}</span><span class="tpt">${esc(t)}</span><span class="tpm"><span>${o.n} questions</span><span>Read ${o.r}/${o.n}</span></span><span class="tpb"><i style="width:${(o.r/o.n*100).toFixed(1)}%"></i></span></button>`).join('')}</div></section>`;
+ return `<section class="tpd noprint" style="--sc:${colour(s)}"><h3 class="tpdh">Module ${m.moduleNo}: ${esc(m.title)} <span>${T.size} ${T.size===1?'topic':'topics'} · ${tot} Q</span></h3><div class="tpg">${[...T].map(([t,o],i)=>`<button type="button" class="tpc" data-a="tp" data-v="${esc(t)}"><span class="tpn">Topic ${i+1}</span><span class="tpt">${esc(t)}</span><span class="tpm"><span>${o.n} ${o.n===1?'question':'questions'}</span><span>Read ${o.r}/${o.n}</span></span><span class="tpb"><i style="width:${(o.r/o.n*100).toFixed(1)}%"></i></span></button>`).join('')}</div></section>`;
 }
 function studyList(list){
  if(!st.test)return list;
