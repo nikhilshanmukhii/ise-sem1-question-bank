@@ -6846,10 +6846,10 @@ function cie2View(){
  if(!s||!CIE2_PATTERNS[s.id])return viewer();
  const pat=CIE2_PATTERNS[s.id],col=colour(s);
  const renderAnsBtns=(it)=>{
-  if(it.noSource)return `<span class="cie2-pending">Notes pending</span>`;
+  if(it.noSource)return `<span class="cie2-pending">Notes not uploaded</span>`;
   const ids=it.ids||(it.id?[it.id]:[]);
   const valid=ids.filter(id=>typeof window.TYPED!=='undefined'&&window.TYPED[id]);
-  if(!valid.length)return `<span class="cie2-pending">Notes pending</span>`;
+  if(!valid.length)return `<span class="cie2-pending">Notes not uploaded</span>`;
   const btns=valid.map((id,idx)=>{
    const lbl=it.labels&&it.labels[idx]?it.labels[idx]:(valid.length>1?'Answer '+(idx+1):'');
    const prefix=st.open[id]?'Hide':'Show';
