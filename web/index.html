@@ -972,11 +972,16 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .cie2-hd-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cie2-hd-card{margin:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;box-sizing:border-box}
 .cie2-apane img,.ans figure.dg img{max-width:min(560px,100%)!important;max-height:360px!important;width:auto!important;height:auto!important;object-fit:contain;display:block;margin:12px auto!important;border-radius:8px;cursor:zoom-in;image-rendering:auto;filter:contrast(1.08) brightness(1.04)}
-.cie2-split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,0.9fr);gap:20px;align-items:start}
-.cie2-split-text{min-width:0}
-.cie2-split-imgs{display:flex;flex-direction:column;gap:12px;position:sticky;top:80px;min-width:0}
-.cie2-split-imgs .cie2-hd-card img{max-width:100%!important;max-height:300px!important;width:100%!important;height:auto!important;object-fit:contain;margin:0 auto!important}
-@media(max-width:900px){.cie2-split{grid-template-columns:1fr}.cie2-split-imgs{position:static}}
+.cie2-atabs-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.cie2-atabs-row .cie2-atabs{margin:0}
+.diag-dot-btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);color:var(--ink);font:650 12px/1 var(--fb);cursor:pointer;white-space:nowrap;transition:border-color .14s,background-color .14s,color .14s}
+.diag-dot-btn:hover,.diag-dot-btn[aria-expanded="true"]{border-color:var(--foc);background:color-mix(in srgb,var(--foc) 10%,var(--surf2));color:var(--foc)}
+.diag-dot{width:7px;height:7px;border-radius:50%;background:var(--foc);display:inline-block;flex-shrink:0}
+.diag-tray{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:0 0 12px;padding:10px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc}
+.diag-tray[hidden]{display:none}
+.diag-tray .cie2-hd-card{background:#fff;padding:8px;flex:0 1 auto}
+.diag-tray .cie2-hd-card img{max-height:280px!important;max-width:min(420px,100%)!important;width:auto!important;height:auto!important;object-fit:contain;margin:0 auto!important;cursor:zoom-in;filter:contrast(1.08) brightness(1.04)}
+.cie2-split-text{width:100%;min-width:0}
 .cie2-hd-cap{font:500 11.5px/1.2 var(--fb);color:var(--mute);text-align:center}
 @media(max-width:640px){.cie2-hd-grid.two{grid-template-columns:1fr}.cie2-apane img,.ans figure.dg img{max-width:100%!important;max-height:300px!important}}
 /* Compact CIE-2 answer card header strip & clean formula/numerical typography */
@@ -7278,12 +7283,16 @@ function cie2BuildAnsCard(ids,subjId){
   return cls?`<div class="${cls}">${formatted}</div>`:formatted;
  }).join('');
  const hasRealText=!!textBlocks.replace(/<h4[^>]*>.*?<\/h4>/i,'').replace(/<[^>]+>/g,'').trim();
- const sideCards=imgs.map(im=>'<figure class="cie2-hd-card">'+im+'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption></figure>').join('');
+ const trayId='dt_'+ids.join('_');
+ const diagOpen=!!(st.cie2DiagOpen&&st.cie2DiagOpen[trayId]);
+ const diagCards=imgs.map(im=>'<figure class="cie2-hd-card">'+im+'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption></figure>').join('');
+ const diagBtn=`<button type="button" class="diag-dot-btn noprint" data-diag="${esc(trayId)}" aria-expanded="${diagOpen}"><span class="diag-dot" aria-hidden="true"></span>${imgs.length===1?'Diagram':'Diagrams ('+imgs.length+')'}</button>`;
+ const diagTray=`<div class="diag-tray" id="${esc(trayId)}"${diagOpen?'':' hidden'}>${diagCards}</div>`;
  const textContent=hasRealText
-  ? `<div class="cie2-split"><div class="cie2-split-text">${textBlocks}</div><aside class="cie2-split-imgs" aria-label="Diagrams">${sideCards}</aside></div>`
-  : (textBlocks+'<p class="mute" style="margin:6px 0 0;font-size:12.5px">Scanned handwritten note — switch to <b>Original Notes (HD)</b> tab to view and click-to-zoom the full page.</p>');
- const hdBody=`<div class="cie2-hd-grid${imgs.length===2?' two':''}">${imgs.map(im=>'<figure class="cie2-hd-card">'+im+'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption></figure>').join('')}</div>`;
- return `<div class="ans cie2-polish cie2-tab-ans${isCode?' is-code':''}" data-subj="${esc(subjId||'')}"><div class="ans-meta-strip"><span class="ans-meta-badge">Answer</span>${srcHtml}${exBtn}</div>${exPanel}<div class="cie2-atabs noprint" role="tablist" aria-label="Answer view mode"><button type="button" role="tab" class="${tab==='text'?'on':''}" data-atab="text" data-aid="${tabKey}" aria-selected="${tab==='text'}">Clean Text</button><button type="button" role="tab" class="${tab==='hd'?'on':''}" data-atab="hd" data-aid="${tabKey}" aria-selected="${tab==='hd'}">Original Notes (HD)</button></div><div class="cie2-apane"${tab==='text'?'':' hidden'}>${textContent}</div><div class="cie2-apane"${tab==='hd'?'':' hidden'}>${hdBody}</div></div>`;
+  ? `<div class="cie2-split-text">${textBlocks}</div>`
+  : (textBlocks+'<p class="mute" style="margin:6px 0 0;font-size:12.5px">Scanned handwritten note — switch to <b>Original Notes (HD)</b> tab or click <b>Diagram</b> above to view full resolution.</p>');
+ const hdBody=`<div class="cie2-hd-grid${imgs.length===2?' two':''}">${diagCards}</div>`;
+ return `<div class="ans cie2-polish cie2-tab-ans${isCode?' is-code':''}" data-subj="${esc(subjId||'')}"><div class="ans-meta-strip"><span class="ans-meta-badge">Answer</span>${srcHtml}${exBtn}</div>${exPanel}<div class="cie2-atabs-row noprint"><div class="cie2-atabs" role="tablist" aria-label="Answer view mode"><button type="button" role="tab" class="${tab==='text'?'on':''}" data-atab="text" data-aid="${tabKey}" aria-selected="${tab==='text'}">Clean Text</button><button type="button" role="tab" class="${tab==='hd'?'on':''}" data-atab="hd" data-aid="${tabKey}" aria-selected="${tab==='hd'}">Original Notes (HD)</button></div>${diagBtn}</div>${diagTray}<div class="cie2-apane"${tab==='text'?'':' hidden'}>${textContent}</div><div class="cie2-apane"${tab==='hd'?'':' hidden'}>${hdBody}</div></div>`;
 }
 function cie2TabAnsHtml(id){
  return cie2BuildAnsCard([id],st.subj);
@@ -8151,6 +8160,22 @@ document.addEventListener('click',e=>{
   exBtn.textContent=(next?'Hide excerpt ▾':'Verbatim excerpt ▸');
   const p=document.getElementById(eid);
   if(p)p.hidden=!next;
+  return;
+ }
+ const diagBtn=e.target.closest('button[data-diag]');
+ if(diagBtn){
+  const tid=diagBtn.getAttribute('data-diag');
+  st.cie2DiagOpen=st.cie2DiagOpen||{};
+  const next=!st.cie2DiagOpen[tid];
+  st.cie2DiagOpen[tid]=next;
+  diagBtn.setAttribute('aria-expanded',next?'true':'false');
+  const tray=document.getElementById(tid);
+  if(tray){
+   tray.hidden=!next;
+   if(next){
+    tray.querySelectorAll('img[loading="lazy"]').forEach(im=>{im.loading='eager';if(!im.complete){const s=im.getAttribute('src');im.src=s}});
+   }
+  }
   return;
  }
  const tabBtn=e.target.closest('button[data-atab]');
