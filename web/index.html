@@ -987,7 +987,33 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .ans.cie2-polish .ans-multi-sep{margin:12px 0 10px;padding-top:10px;border-top:1px dashed var(--bd)}
 .ans.cie2-polish:not(.is-code) code{background:none!important;border:0!important;padding:0!important;border-radius:0!important;font:500 13.5px/1.6 var(--fb)!important;color:var(--ink)!important;letter-spacing:0}
 .ans.cie2-polish:not(.is-code) .num-final code{font-weight:650!important}
-@media(max-width:640px){.ans-ex-btn{margin-left:0}}
+.poly-num{display:grid;gap:10px;font:450 13.5px/1.6 var(--fb);color:var(--ink)}
+.poly-num h4{margin:2px 0 0;font:700 14.5px/1.3 var(--fd);color:var(--ink)}
+.poly-core{padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--surf2)}
+.poly-core-t{font:700 11px/1.2 var(--fb);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.poly-formulas{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.poly-fitem{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;font:550 13.5px/1.35 var(--fb);color:var(--ink)}
+.poly-fnote{font:500 11.5px/1.2 var(--fb);color:var(--mute)}
+.poly-given{padding:8px 11px;border-radius:9px;border:1px solid var(--bd);background:var(--surf2);font:500 13px/1.55 var(--fb)}
+.poly-given-grid{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:3px}
+.poly-tbl-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--bd);border-radius:10px;background:var(--surf)}
+.poly-tbl{width:100%;min-width:500px;border-collapse:collapse;font:500 12.5px/1.45 var(--fb);font-variant-numeric:tabular-nums}
+.poly-tbl th,.poly-tbl td{padding:7px 9px;border-bottom:1px solid color-mix(in srgb,var(--bd) 70%,transparent);text-align:left;vertical-align:top}
+.poly-tbl th{background:var(--surf2);font:700 11.5px/1.25 var(--fb);color:var(--mute);white-space:nowrap}
+.poly-tbl tr:last-child td{border-bottom:0}
+.poly-tbl tr.poly-sum td{background:var(--surf2);font-weight:700;color:var(--ink);border-top:1px solid var(--bd)}
+.poly-num .math-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px;font-size:.94em}
+.poly-num .math-frac > span:first-child{border-bottom:1px solid currentColor;padding:0 4px 2px}
+.poly-num .math-frac > span:last-child{padding:2px 4px 0}
+.poly-num sub,.poly-num sup{font-size:.76em;line-height:0;position:relative;vertical-align:baseline}
+.poly-num sup{top:-.45em}
+.poly-num sub{bottom:-.22em}
+.poly-finals{display:grid;gap:7px}
+.poly-final-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 11px;border-radius:9px;background:color-mix(in srgb,var(--a2) 10%,var(--surf2));border:1px solid color-mix(in srgb,var(--a2) 28%,transparent);font:550 13.5px/1.5 var(--fb);font-variant-numeric:tabular-nums}
+.poly-final-row b.pf-lbl{font-weight:700;color:var(--ink)}
+.poly-final-row b.pf-val{font-weight:700;color:var(--ink)}
+.poly-final-row .pf-unit{font:500 12px/1.2 var(--fb);color:var(--mute)}
+@media(max-width:640px){.ans-ex-btn{margin-left:0}.poly-formulas{gap:10px 12px}.poly-final-row{padding:7px 9px;font-size:13px}}
 .tpc .list,.tpc article.q,.cie2-q,.cie2-qbody,.cie2-tab-ans,.cie2-apane,.ans{min-width:0;max-width:100%;box-sizing:border-box}
 .cie2-q pre,.ans pre,.typed .tb pre.cd{max-width:100%;overflow-x:auto;box-sizing:border-box;white-space:pre}
 .cie2-q .ans code{overflow-wrap:anywhere}
