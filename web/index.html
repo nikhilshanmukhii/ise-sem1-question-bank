@@ -1000,9 +1000,9 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .ans.cie2-polish .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15;font-size:.92em}
 .ans.cie2-polish .fr i{font-style:normal;padding:0 4px}
 .ans.cie2-polish .fr i:first-child{border-bottom:1.5px solid currentColor}
-.ans.cie2-polish .mx{display:inline-block;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:6px;padding:2px 6px;margin:2px 4px}
-.ans.cie2-polish .mx table{border-collapse:collapse;margin:0;width:auto}
-.ans.cie2-polish .mx td{border:0;padding:1px 6px;text-align:center;background:none;font:15px/1.35 "Cambria Math","STIX Two Math",serif}
+.ans.cie2-polish .mx,.typed .tb .mx{display:inline-flex;align-items:center;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:6px;padding:2px 6px;margin:2px 4px;width:auto!important;max-width:100%}
+.ans.cie2-polish .mx table,.typed .tb .mx table,table.mx{display:inline-table!important;width:auto!important;vertical-align:middle;border-collapse:collapse;margin:0!important}
+.ans.cie2-polish .mx td,.typed .tb .mx td{border:0;padding:1px 6px;text-align:center;background:none;font:15px/1.35 "Cambria Math","STIX Two Math",serif}
 .ans.cie2-polish .fin{margin:12px 0 2px;padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--a2) 10%,var(--surf2));border:1px solid color-mix(in srgb,var(--a2) 30%,transparent);font:700 14.5px/1.5 var(--fb);color:var(--foc)}
 .ans.cie2-polish table{border-collapse:collapse;margin:8px 0;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
 .ans.cie2-polish th,.ans.cie2-polish td{border:1px solid var(--bd);padding:7px 10px;text-align:center}
@@ -7284,9 +7284,10 @@ function cie2BuildAnsCard(ids,subjId){
  const trayId='dt_'+ids.join('_');
  const diagOpen=!!(st.cie2DiagOpen&&st.cie2DiagOpen[trayId]);
  const diagCards=imgs.map(im=>'<figure class="cie2-hd-card">'+im+'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption></figure>').join('');
- const showDiagDot=(subjId!=='maths1');
- const diagBtn=showDiagDot?`<button type="button" class="diag-dot-btn noprint" data-diag="${esc(trayId)}" aria-expanded="${diagOpen}"><span class="diag-dot" aria-hidden="true"></span>${imgs.length===1?'Diagram':'Diagrams ('+imgs.length+')'}</button>`:'';
- const diagTray=showDiagDot?`<div class="diag-tray" id="${esc(trayId)}"${diagOpen?'':' hidden'}>${diagCards}</div>`:'';
+ const isMathsM25=(subjId==='maths1');
+ const diagLabel=isMathsM25?('Extracted Notes ('+imgs.length+')'):(imgs.length===1?'Diagram':'Diagrams ('+imgs.length+')');
+ const diagBtn=`<button type="button" class="diag-dot-btn noprint" data-diag="${esc(trayId)}" aria-expanded="${diagOpen}"><span class="diag-dot" aria-hidden="true"></span>${diagLabel}</button>`;
+ const diagTray=`<div class="diag-tray" id="${esc(trayId)}"${diagOpen?'':' hidden'}>${diagCards}</div>`;
  const textContent=hasRealText
   ? `<div class="cie2-split-text">${textBlocks}</div>`
   : (textBlocks+'<p class="mute" style="margin:6px 0 0;font-size:12.5px">Scanned handwritten note — switch to <b>Original Notes (HD)</b> tab or click <b>Diagram</b> above to view full resolution.</p>');
@@ -8039,7 +8040,7 @@ function aiHtml(id){
 }
 window.aiHtml=aiHtml;
 const _ah=ansHtml;
-function snipHtml(id){const T=window.TYPED&&TYPED[id];if(T)return `<div class="ans snip typed"><div class="ah"><b>Answer</b><span class="tag">Typed from your notes · works offline</span></div><div class="tb">${T}</div>${(window.SNIPS&&SNIPS[id])?`<details class="orig"><summary>Show original handwritten page</summary><img loading=lazy decoding=async src="${SNIPS[id]}" alt="Original answer from class notes" decoding="async" loading="lazy"></details>`:''}</div>`;return `<div class="ans snip"><div class="ah"><b>Answer</b><span class="tag">From your notes · works offline</span></div><img loading=lazy decoding=async src="${SNIPS[id]}" alt="Answer from class notes" decoding="async"></div>`}
+function snipHtml(id){const T=window.TYPED&&TYPED[id];if(T){if(/^maths1_m[25]_/.test(id)){const imgs=[];const clean=String(T).replace(/<figure[^>]*>\s*(<img\b[^>]*>)\s*<\/figure>|<img\b[^>]*>/gi,(m,g1)=>{imgs.push(g1||m);return ''}).trim();if(imgs.length){const tid='see_dt_'+id,open=!!(st.cie2DiagOpen&&st.cie2DiagOpen[tid]);const cards=imgs.map(im=>'<figure class="cie2-hd-card">'+im+'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption></figure>').join('');const btn=`<div class="cie2-atabs-row noprint"><button type="button" class="diag-dot-btn" data-diag="${esc(tid)}" aria-expanded="${open}"><span class="diag-dot" aria-hidden="true"></span>Extracted Notes (${imgs.length})</button></div>`;const tray=`<div class="diag-tray" id="${esc(tid)}"${open?'':' hidden'}>${cards}</div>`;return `<div class="ans snip typed cie2-polish" data-subj="maths1"><div class="ah"><b>Answer</b><span class="tag">Typed from your notes · works offline</span></div>${btn}${tray}<div class="tb">${clean}</div></div>`;}}return `<div class="ans snip typed"><div class="ah"><b>Answer</b><span class="tag">Typed from your notes · works offline</span></div><div class="tb">${T}</div>${(window.SNIPS&&SNIPS[id])?`<details class="orig"><summary>Show original handwritten page</summary><img loading=lazy decoding=async src="${SNIPS[id]}" alt="Original answer from class notes" decoding="async" loading="lazy"></details>`:''}</div>`;}return `<div class="ans snip"><div class="ah"><b>Answer</b><span class="tag">From your notes · works offline</span></div><img loading=lazy decoding=async src="${SNIPS[id]}" alt="Answer from class notes" decoding="async"></div>`}
 ansHtml=function(id,q){if((window.SNIPS&&SNIPS[id])||(window.TYPED&&TYPED[id]))return snipHtml(id);return _ah(id,q)};
 /* ---- KaTeX ---- */
 let mt=0;

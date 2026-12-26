@@ -1558,7 +1558,7 @@
     const otherItems = sItems.filter(i => !['1', '2', '3', '4', '5'].includes(i._group));
 
     const modSel = app.querySelector('.sctl select[data-f="mod"]');
-    if (modSel) {
+    if (modSel && !(code === 'BCSMAT111' && activeModKey === '5' && modItems.length === 0)) {
       const ok = modItems.length > 0;
       const badge = document.createElement('span');
       badge.className = `sb-mod-ind${ok ? '' : ' miss'}`;
@@ -1580,7 +1580,7 @@
         <div class="sb-inline-head"><span class="sb-inline-title"><span class="sb-sdot ok"></span>Module ${h(activeModKey)} Notes &amp; Files (${modItems.length})</span></div>
         <div class="sb-inline-grid">${modItems.map(i => resourceRowHtml(i, false, false)).join('')}</div>
       </section>`;
-    } else {
+    } else if (!(code === 'BCSMAT111' && activeModKey === '5')) {
       wrap.innerHTML += `<div class="sb-inline-muted"><span class="sb-sdot miss" aria-hidden="true"></span><span>No notes uploaded for Module ${h(activeModKey)} yet</span></div>`;
     }
 
