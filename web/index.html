@@ -968,6 +968,26 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .cie2-atabs button{border:0;background:transparent;color:var(--mute);font:650 12px/1 var(--fb);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .cie2-atabs button.on{background:var(--ink);color:var(--bg)}
 .cie2-apane img{width:100%;height:auto;border-radius:8px;display:block;cursor:zoom-in;image-rendering:auto}
+/* Compact CIE-2 answer card header strip & clean formula/numerical typography */
+.ans.cie2-polish{padding:10px 14px 12px;margin-top:8px;border-radius:12px;border:1px solid var(--bd);border-left:3px solid var(--a2);background:var(--surf)}
+.ans-meta-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0 0 7px;margin:0 0 9px;border-bottom:1px solid var(--bd);font:550 11.5px/1.3 var(--fb);color:var(--mute)}
+.ans-meta-badge{font:700 10.5px/1 var(--fb);letter-spacing:.03em;text-transform:uppercase;color:var(--a2);white-space:nowrap}
+.ans-meta-src{min-width:0;overflow-wrap:anywhere}
+.ans-meta-src code{background:none!important;border:0!important;padding:0!important;font:600 11.5px/1.3 var(--fb)!important;color:var(--ink)!important}
+.ans-ex-btn{margin-left:auto;border:1px solid var(--bd);background:var(--surf2);color:var(--mute);font:650 11px/1 var(--fb);padding:4px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .14s,border-color .14s}
+.ans-ex-btn:hover,.ans-ex-btn[aria-expanded="true"]{color:var(--ink);border-color:var(--ink)}
+.ans-ex-panel{margin:0 0 10px;padding:9px 11px;border-radius:8px;background:var(--surf2);border:1px solid var(--bd);font:450 12px/1.55 var(--fb);color:var(--ink);white-space:pre-wrap;max-height:220px;overflow:auto}
+.ans-ex-panel[hidden]{display:none}
+.ans.cie2-polish h4{margin:4px 0 8px;font:700 14px/1.3 var(--fd);color:var(--ink)}
+.ans.cie2-polish p{margin:0 0 8px;font:450 13.5px/1.6 var(--fb);color:var(--ink)}
+.ans.cie2-polish ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.ans.cie2-polish ul li{padding:5px 8px;border-radius:7px;font:450 13.5px/1.6 var(--fb);color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}
+.ans.cie2-polish ul li:last-child{border-bottom:0}
+.ans.cie2-polish ul li.num-final{background:color-mix(in srgb,var(--a2) 10%,var(--surf2));border:1px solid color-mix(in srgb,var(--a2) 28%,transparent);border-radius:8px;padding:7px 10px;font-weight:600}
+.ans.cie2-polish .ans-multi-sep{margin:12px 0 10px;padding-top:10px;border-top:1px dashed var(--bd)}
+.ans.cie2-polish:not(.is-code) code{background:none!important;border:0!important;padding:0!important;border-radius:0!important;font:500 13.5px/1.6 var(--fb)!important;color:var(--ink)!important;letter-spacing:0}
+.ans.cie2-polish:not(.is-code) .num-final code{font-weight:650!important}
+@media(max-width:640px){.ans-ex-btn{margin-left:0}}
 .tpc .list,.tpc article.q,.cie2-q,.cie2-qbody,.cie2-tab-ans,.cie2-apane,.ans{min-width:0;max-width:100%;box-sizing:border-box}
 .cie2-q pre,.ans pre,.typed .tb pre.cd{max-width:100%;overflow-x:auto;box-sizing:border-box;white-space:pre}
 .cie2-q .ans code{overflow-wrap:anywhere}
@@ -6950,19 +6970,60 @@ function cie2Btn(s){
  return `<span class="cie-tog" role="group" aria-label="Exam mode"><button type="button" class="${st.cie2?'':'on'}" data-a="cie1tab" data-v="${s.id}" aria-pressed="${!st.cie2}">CIE-1</button><button type="button" class="${st.cie2?'on':''}" data-a="cie2" data-v="${s.id}" aria-pressed="${!!st.cie2}">CIE-2</button></span>`;
 }
 
-function cie2TabAnsHtml(id){
- const raw=(typeof window.TYPED!=='undefined'&&window.TYPED[id])||'';
- if(!raw)return '';
- const hasImg=/<img\b/i.test(raw);
- if(!hasImg)return ansHtml(id,'');
+function extractAnsParts(raw){
+ let src='',exLbl='',exTxt='',body=String(raw||'');
+ const sm=body.match(/<p[^>]*>\s*Source:\s*([\s\S]*?)<\/p>/i);
+ if(sm){src=sm[1].replace(/<\/?code[^>]*>/gi,'').replace(/\s+/g,' ').trim();body=body.replace(sm[0],'');}
+ const dm=body.match(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/i);
+ if(dm){exLbl=dm[1].replace(/<[^>]+>/g,'').trim();exTxt=dm[2].replace(/<[^>]+>/g,'').trim();body=body.replace(dm[0],'');}
+ return {src,exLbl,exTxt,body:body.trim()};
+}
+function formatNumSteps(html,isCode){
+ if(isCode)return html;
+ return html.replace(/<li>([\s\S]*?)<\/li>/gi,(m,inner)=>{
+  if(/<b>\s*(?:Number Average|Weight Average|Polydispersity Index|PDI)\s*:?\s*<\/b>/i.test(inner)){
+   return `<li class="num-final">${inner}</li>`;
+  }
+  return m;
+ });
+}
+function cie2BuildAnsCard(ids,subjId){
+ const isCode=(subjId==='cprog1');
+ const exId='ex_'+ids.join('_');
+ const parts=ids.map(id=>({id,p:extractAnsParts((typeof window.TYPED!=='undefined'&&window.TYPED[id])||'')}));
+ const first=parts[0].p;
+ const srcHtml=first.src?`<span class="ans-meta-src">· Source: ${esc(first.src)}</span>`:'';
+ const hasEx=parts.some(x=>x.p.exTxt);
+ const exOpen=!!(st.cie2Ex&&st.cie2Ex[exId]);
+ const exBtn=hasEx?`<button type="button" class="ans-ex-btn noprint" data-exbtn="${esc(exId)}" aria-expanded="${exOpen}">${exOpen?'Hide excerpt':'Verbatim excerpt'} ${exOpen?'▾':'▸'}</button>`:'';
+ const exBody=hasEx?parts.filter(x=>x.p.exTxt).map(x=>esc(x.p.exTxt)).join('\n\n'):'';
+ const exPanel=hasEx?`<div class="ans-ex-panel" id="${esc(exId)}"${exOpen?'':' hidden'}>${exBody}</div>`:'';
+ const hasAnyImg=parts.some(x=>/<img\b/i.test(x.p.body));
+ const bodyBlocks=parts.map((x,i)=>{
+  const cls=i>0?'ans-multi-sep':'';
+  const cleaned=formatNumSteps(x.p.body,isCode);
+  return cls?`<div class="${cls}">${cleaned}</div>`:cleaned;
+ }).join('');
+ if(!hasAnyImg){
+  return `<div class="ans cie2-polish${isCode?' is-code':''}" data-subj="${esc(subjId||'')}"><div class="ans-meta-strip"><span class="ans-meta-badge">Answer</span>${srcHtml}${exBtn}</div>${exPanel}<div class="tb">${bodyBlocks}</div></div>`;
+ }
+ const tabKey=ids[0];
+ const tab=(st.cie2Tab&&st.cie2Tab[tabKey])||'text';
  const imgs=[];
- const textOnly=raw.replace(/<figure[^>]*>\s*(<img\b[^>]*>)\s*<\/figure>|<img\b[^>]*>/gi,(m,g1)=>{imgs.push(g1||m);return ''}).trim();
- const tab=(st.cie2Tab&&st.cie2Tab[id])||'text';
- const textBody=textOnly.replace(/<h4[^>]*>.*?<\/h4>/i,'').trim()
-  ? textOnly
-  : (textOnly+'<p class="mute" style="margin:6px 0 0;font-size:12.5px">Scanned handwritten note — switch to <b>Original Notes (HD)</b> tab to view and click-to-zoom the full page.</p>');
+ const textBlocks=parts.map((x,i)=>{
+  const cls=i>0?'ans-multi-sep':'';
+  const tOnly=x.p.body.replace(/<figure[^>]*>\s*(<img\b[^>]*>)\s*<\/figure>|<img\b[^>]*>/gi,(m,g1)=>{imgs.push(g1||m);return ''}).trim();
+  const formatted=formatNumSteps(tOnly,isCode);
+  return cls?`<div class="${cls}">${formatted}</div>`:formatted;
+ }).join('');
+ const textContent=textBlocks.replace(/<h4[^>]*>.*?<\/h4>/i,'').replace(/<[^>]+>/g,'').trim()
+  ? textBlocks
+  : (textBlocks+'<p class="mute" style="margin:6px 0 0;font-size:12.5px">Scanned handwritten note — switch to <b>Original Notes (HD)</b> tab to view and click-to-zoom the full page.</p>');
  const hdBody=imgs.map(im=>'<div style="margin:6px 0">'+im+'</div>').join('')+'<p class="mute" style="margin:6px 0 0;font-size:12px">Click any image to zoom full resolution.</p>';
- return `<div class="ans cie2-tab-ans"><div class="cie2-atabs noprint" role="tablist" aria-label="Answer view mode"><button type="button" role="tab" class="${tab==='text'?'on':''}" data-atab="text" data-aid="${id}" aria-selected="${tab==='text'}">Clean Text</button><button type="button" role="tab" class="${tab==='hd'?'on':''}" data-atab="hd" data-aid="${id}" aria-selected="${tab==='hd'}">Original Notes (HD)</button></div><div class="cie2-apane"${tab==='text'?'':' hidden'}>${textBody}</div><div class="cie2-apane"${tab==='hd'?'':' hidden'}>${hdBody}</div></div>`;
+ return `<div class="ans cie2-polish cie2-tab-ans${isCode?' is-code':''}" data-subj="${esc(subjId||'')}"><div class="ans-meta-strip"><span class="ans-meta-badge">Answer</span>${srcHtml}${exBtn}</div>${exPanel}<div class="cie2-atabs noprint" role="tablist" aria-label="Answer view mode"><button type="button" role="tab" class="${tab==='text'?'on':''}" data-atab="text" data-aid="${tabKey}" aria-selected="${tab==='text'}">Clean Text</button><button type="button" role="tab" class="${tab==='hd'?'on':''}" data-atab="hd" data-aid="${tabKey}" aria-selected="${tab==='hd'}">Original Notes (HD)</button></div><div class="cie2-apane"${tab==='text'?'':' hidden'}>${textContent}</div><div class="cie2-apane"${tab==='hd'?'':' hidden'}>${hdBody}</div></div>`;
+}
+function cie2TabAnsHtml(id){
+ return cie2BuildAnsCard([id],st.subj);
 }
 function cie2View(){
  const s=subs().find(z=>z.id===st.subj);
@@ -6974,13 +7035,11 @@ function cie2View(){
   const ids=it.ids||(it.id?[it.id]:[]);
   const valid=ids.filter(id=>typeof window.TYPED!=='undefined'&&window.TYPED[id]);
   if(!valid.length)return `<span class="cie2-pending">Notes not uploaded</span>`;
-  const btns=valid.map((id,idx)=>{
-   const lbl=it.labels&&it.labels[idx]?it.labels[idx]:(valid.length>1?'Answer '+(idx+1):'');
-   const prefix=st.open[id]?'Hide':'Show';
-   return `<button class="b" data-a="ans" data-v="${id}" aria-expanded="${!!st.open[id]}">${lbl?`${prefix} ${esc(lbl)}`:`${prefix} answer`}</button>`;
-  }).join('');
-  const openAns=valid.filter(id=>st.open[id]).map(id=>cie2TabAnsHtml(id)).join('');
-  return `<div class="qact noprint">${btns}</div>${openAns}`;
+  const gkey=valid.join(',');
+  const isOpen=valid.some(id=>st.open[id]);
+  const btn=`<button type="button" class="b" data-a="ans" data-v="${gkey}" aria-expanded="${isOpen}">${isOpen?'Hide answer':'Show answer'}</button>`;
+  const openAns=isOpen?cie2BuildAnsCard(valid,s.id):'';
+  return `<div class="qact noprint">${btn}</div>${openAns}`;
  };
  const wrapDaySec=(secKey,title,meta,cntTxt,innerHtml)=>{
   const open=getCie2DayOpen(secKey,meta.open);
@@ -7288,15 +7347,29 @@ document.addEventListener('click',e=>{if(st.mp&&!e.target.closest('.emp,.mbtn'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&st.mp){st.mp='';render()}});
 const MAX_OPEN=1;
 function toggleAns(b,id){
- const on=st.open[id]=!st.open[id],art=b.closest('.q'),old=art&&art.querySelector('.ans');
+ const ids=String(id).split(',').filter(Boolean),key=ids[0];
+ const wasOpen=ids.some(k=>st.open[k]),on=!wasOpen;
+ const art=b.closest('.q'),old=art&&art.querySelector('.ans');
  st.ord=(st.ord||[]).filter(x=>x!==id&&st.open[x]);
- if(on){st.ord.push(id);
-  while(st.ord.length>MAX_OPEN){const o=st.ord.shift();st.open[o]=false;
+ if(on){
+  ids.forEach(k=>{st.open[k]=true});
+  st.ord.push(id);
+  while(st.ord.length>MAX_OPEN){
+   const o=st.ord.shift();
+   String(o).split(',').forEach(k=>{st.open[k]=false});
    const ob=document.querySelector('[data-a="ans"][data-v="'+o+'"]');
-   if(ob){ob.textContent='Show answer';ob.setAttribute('aria-expanded',false);const oa=ob.closest('.q').querySelector('.ans');if(oa)oa.remove()}}}
+   if(ob){ob.textContent='Show answer';ob.setAttribute('aria-expanded',false);const oa=ob.closest('.q').querySelector('.ans');if(oa)oa.remove()}
+  }
+ }else{
+  ids.forEach(k=>{st.open[k]=false});
+ }
  b.textContent=on?'Hide answer':'Show answer';b.setAttribute('aria-expanded',on);
  if(old)old.remove();
- if(on&&art){const h=st.cie2?cie2TabAnsHtml(id):ansHtml(id,st.q.trim());b.parentElement.insertAdjacentHTML('afterend',h);if(!((window.SNIPS&&SNIPS[id])||(window.TYPED&&TYPED[id]))){if(!QA.ran){QA.ran=true;qaRun()}if(!QA.ans[id])genAns(id)}}
+ if(on&&art){
+  const h=st.cie2?cie2BuildAnsCard(ids,st.subj):ansHtml(key,st.q.trim());
+  b.parentElement.insertAdjacentHTML('afterend',h);
+  if(ids.length===1&&!((window.SNIPS&&SNIPS[key])||(window.TYPED&&TYPED[key]))){if(!QA.ran){QA.ran=true;qaRun()}if(!QA.ans[key])genAns(key)}
+ }
 }
 function dlQ(){
  const L=collect(),s=subs().find(z=>z.id===st.subj);
@@ -7772,6 +7845,18 @@ else{dot.style.display="none";addEventListener("touchmove",function(e){var t=e.t
 
 <script>
 document.addEventListener('click',e=>{
+ const exBtn=e.target.closest('button[data-exbtn]');
+ if(exBtn){
+  const eid=exBtn.getAttribute('data-exbtn');
+  st.cie2Ex=st.cie2Ex||{};
+  const next=!st.cie2Ex[eid];
+  st.cie2Ex[eid]=next;
+  exBtn.setAttribute('aria-expanded',next?'true':'false');
+  exBtn.textContent=(next?'Hide excerpt ▾':'Verbatim excerpt ▸');
+  const p=document.getElementById(eid);
+  if(p)p.hidden=!next;
+  return;
+ }
  const tabBtn=e.target.closest('button[data-atab]');
  if(tabBtn){
   const rawTab=tabBtn.getAttribute('data-atab');
