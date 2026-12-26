@@ -495,8 +495,8 @@ label.b{cursor:pointer}
 @media print{.typed .orig{display:none}}
 </style>
 <style>.tpd{margin:18px 0 8px}.tpdh{margin:0 0 12px;font:600 18px/1.3 var(--fd);letter-spacing:-.01em}.tpdh span{margin-left:8px;font:600 12.5px var(--fb);color:var(--mute)}
-.tpg{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:640px){.tpg{grid-template-columns:repeat(2,1fr)}}
-.tpc{text-align:left;display:flex;flex-direction:column;gap:7px;padding:18px 20px;border-radius:18px;border:1px solid var(--bd);background:radial-gradient(130% 90% at 0% 0%,color-mix(in srgb,var(--sc) 16%,transparent),transparent 62%),var(--surf);box-shadow:var(--sh);transition:transform .2s,border-color .2s}
+.tpg{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:640px){.tpg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tpc{min-width:0;max-width:100%;box-sizing:border-box;text-align:left;display:flex;flex-direction:column;gap:7px;padding:18px 20px;border-radius:18px;border:1px solid var(--bd);background:radial-gradient(130% 90% at 0% 0%,color-mix(in srgb,var(--sc) 16%,transparent),transparent 62%),var(--surf);box-shadow:var(--sh);transition:transform .2s,border-color .2s}
 @media(hover:hover){.tpc:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--sc) 60%,transparent)}}
 .tpn{font:700 11px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.tpt{font:600 17px/1.28 var(--fd);letter-spacing:-.01em}
 .tpm{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}.tpb{height:5px;border-radius:3px;background:var(--surf2);overflow:hidden}.tpb i{display:block;height:100%;background:var(--sc)}
@@ -968,6 +968,40 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .cie2-atabs button{border:0;background:transparent;color:var(--mute);font:650 12px/1 var(--fb);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .cie2-atabs button.on{background:var(--ink);color:var(--bg)}
 .cie2-apane img{width:100%;height:auto;border-radius:8px;display:block;cursor:zoom-in;image-rendering:auto}
+.tpc .list,.tpc article.q,.cie2-q,.cie2-qbody,.cie2-tab-ans,.cie2-apane,.ans{min-width:0;max-width:100%;box-sizing:border-box}
+.cie2-q pre,.ans pre,.typed .tb pre.cd{max-width:100%;overflow-x:auto;box-sizing:border-box;white-space:pre}
+.cie2-q .ans code{overflow-wrap:anywhere}
+.cie2-q .ans pre code{overflow-wrap:normal}
+.sched-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:8px 10px;border-radius:12px;border:1px solid var(--bd);background:var(--surf)}
+.sched-bar-l{font:700 11px/1 var(--fb);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-right:2px;white-space:nowrap}
+.sched-pills{display:inline-flex;flex-wrap:wrap;gap:4px}
+.sched-pills button{border:1px solid var(--bd);background:var(--surf2);color:var(--mute);font:650 11.5px/1 var(--fb);padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background-color .14s,color .14s,border-color .14s}
+.sched-pills button:hover{color:var(--ink)}
+.sched-pills button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sched-phase{display:inline-flex;gap:3px;padding:2px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);margin-left:2px}
+.sched-phase button{border:0;background:transparent;color:var(--mute);font:650 11px/1 var(--fb);padding:4px 8px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.sched-phase button.on{background:var(--ink);color:var(--bg)}
+.sched-note{margin-left:auto;font:600 11.5px/1.2 var(--fb);color:var(--mute);white-space:nowrap}
+.cie2-day-sec{margin-top:14px;border:1px solid var(--bd);border-radius:14px;background:var(--surf);overflow:hidden}
+.cie2-day-sec > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;cursor:pointer;user-select:none;background:var(--surf)}
+.cie2-day-sec > summary::-webkit-details-marker{display:none}
+.cie2-day-sec > summary:hover{background:var(--surf2)}
+.cie2-day-sec[open] > summary{border-bottom:1px solid var(--bd)}
+.cie2-day-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.cie2-day-title{font:700 15px/1.25 var(--fd);color:var(--ink)}
+.cie2-day-tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font:700 11px/1.2 var(--fb);border:1px solid var(--bd);background:var(--surf2);color:var(--mute);white-space:nowrap}
+.cie2-day-tag.today{border-color:var(--foc);color:var(--foc);background:color-mix(in srgb,var(--foc) 10%,transparent)}
+.cie2-day-tag.exam{border-color:#d97706;color:#b45309;background:rgba(217,119,6,.12)}
+.cie2-day-tag.done{border-color:#16a34a;color:#15803d;background:rgba(22,163,74,.12)}
+.cie2-day-meta{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;font:650 12px/1 var(--fb);color:var(--mute);font-variant-numeric:tabular-nums}
+.cie2-day-chev{display:inline-block;transition:transform .16s ease}
+.cie2-day-sec[open] .cie2-day-chev{transform:rotate(90deg);color:var(--ink)}
+.cie2-day-body{padding:12px 14px}
+.cie2-fin-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;border:1px solid #16a34a;background:rgba(22,163,74,.12);color:#15803d;font:700 12px/1 var(--fb);white-space:nowrap}
+.sem1-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 14px;padding:12px 14px;border-radius:14px;border:1px solid #16a34a;background:rgba(22,163,74,.08)}
+.sem1-banner b{color:var(--ink);font:700 14px/1.2 var(--fd)}
+.sem1-banner span{color:var(--mute);font:550 12.5px/1.3 var(--fb)}
+@media(max-width:640px){.sched-note{margin-left:0;width:100%}.cie2-day-body{padding:10px}}
 </style></head>
 <body>
 <header class="top">
@@ -5796,7 +5830,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const SKIPT={maths1:{}};
 const isSkipped=(sid,mn,t)=>!!(SKIPT[sid]&&SKIPT[sid][mn]&&SKIPT[sid][mn].includes(t));
-const st={skp:LS.get('qb_skp',true),cy:LS.get('qb_cy','sem1_c_cycle'),subj:null,fixed:false,fxMod:'',q:'',mod:'',exam:'',mk:'',as:'',mp:'',open:{},srt:'',tp:'',hid:false};
+const st={skp:LS.get('qb_skp',true),cy:LS.get('qb_cy','sem1_c_cycle'),subj:null,fixed:false,fxMod:'',q:'',mod:'',exam:'',mk:'',as:'',mp:'',open:{},cie2Tab:{},cie2DayOpen:{},schedMode:LS.get('qb_sched_mode','auto'),schedPhase:LS.get('qb_sched_phase','after'),srt:'',tp:'',hid:false};
 if(!DATA[st.cy])st.cy='sem1_c_cycle';
 const subs=()=>DATA[st.cy].subjects;
 const nq=s=>s.modules.reduce((n,m)=>n+m.questions.length,0);
@@ -5812,7 +5846,7 @@ function readHash(){
  const srt=p.get('srt');if(srt==='len')st.srt='len';
  if(p.get('fx')==='1'&&st.subj){st.fixed=true;st.fxMod=p.get('fm')||''}
  if((p.get('cie2')==='1'||p.get('e')==='CIE-2')&&st.subj){st.cie2=true;st.fixed=false;st.exam='CIE-2'}
- if(st.subj)st.exam='CIE-1';
+ else if(st.subj&&!st.exam)st.exam=(typeof getSchedInfo==='function'&&getSchedInfo().isSem1)?'SEE':'CIE-1';
 }
 function writeHash(){
  const p=new URLSearchParams();p.set('c',st.cy);
@@ -5876,8 +5910,97 @@ if(st.srt==='len'){
  if(!st.test&&st.subj){const now=Date.now(),pin=o=>PROG[o.x.id]==='u'&&RTS[o.x.id]&&now-RTS[o.x.id]>=PIN_MS,top=out.filter(pin).sort((a,b)=>RTS[b.x.id]-RTS[a.x.id]);if(top.length)return top.concat(out.filter(o=>!pin(o)))}
  return out;
 }
+/* ===== Date/Time-Aware CIE-2 Schedule & Sem 1 Auto-Transition ===== */
+function getIstParts(){
+ const now=new Date();
+ const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+ const o={};fmt.formatToParts(now).forEach(p=>{o[p.type]=p.value});
+ return {day:o.year+'-'+o.month+'-'+o.day,hhmm:(+o.hour%24)*100+(+o.minute)};
+}
+function getSchedInfo(){
+ const m=st.schedMode||'auto';
+ let key='dec26',isSem1=false,label='Auto';
+ if(m==='auto'){
+  const {day,hhmm}=getIstParts();
+  if(day<'2026-12-27'){key='dec26';label='Auto · Dec 26'}
+  else if(day==='2026-12-27'){key='dec27';label='Auto · Dec 27'}
+  else if(day==='2026-12-28'){key=hhmm>=1645?'dec28_pm':'dec28_am';label=hhmm>=1645?'Auto · Dec 28 (after 16:45)':'Auto · Dec 28 (before 16:45)'}
+  else if(day==='2026-12-29'){key=hhmm>=1645?'dec29_pm':'dec29_am';label=hhmm>=1645?'Auto · Dec 29 (after 16:45)':'Auto · Dec 29 (before 16:45)'}
+  else if(day==='2026-12-30'&&hhmm<1215){key='dec30_am';label='Auto · Dec 30 (before 12:15)'}
+  else{key='sem1';isSem1=true;label='Auto · Sem 1 (All 5)'}
+ }else if(m==='dec26'){key='dec26';label='Preview · Sat Dec 26'}
+ else if(m==='dec27'){key='dec27';label='Preview · Sun Dec 27'}
+ else if(m==='dec28'){const ph=st.schedPhase==='before'?'am':'pm';key='dec28_'+ph;label='Preview · Mon Dec 28 ('+(ph==='am'?'before 16:45':'after 16:45')+')'}
+ else if(m==='dec29'){const ph=st.schedPhase==='before'?'am':'pm';key='dec29_'+ph;label='Preview · Tue Dec 29 ('+(ph==='am'?'before 16:45':'after 16:45')+')'}
+ else if(m==='dec30'){const ph=st.schedPhase==='before'?'am':'pm';if(ph==='am'){key='dec30_am';label='Preview · Wed Dec 30 (before 12:15)'}else{key='sem1';isSem1=true;label='Preview · Wed Dec 30 (after 12:15)'}}
+ else{key='sem1';isSem1=true;label='Sem 1 (All 5 Modules)'}
+ return {mode:m,key,isSem1,label};
+}
+/* Module index map:
+   maths1: 0=M2, 1=M5
+   chem1:  0=Part 1 (M3), 1=Part 2 (M4/M5)
+   ai1:    0=M3 (Search Algos), 1=M4, 2=M5
+   ece1:   0=M3, 1=M4, 2=M5
+   cprog1: 0=M3, 1=M4, 2=M5 */
+function schedModMeta(sid,idx,si){
+ const k=si.key;
+ if(k==='sem1')return {open:true,tag:'CIE-2 Finished ✓',tone:'done'};
+ if(k==='dec26'){
+  if((sid==='maths1'&&idx===0)||(sid==='chem1'&&idx===0)||(sid==='ai1'&&idx===0)||(sid==='ece1'&&idx===0))return {open:true,tag:'Today — Dec 26',tone:'today'};
+  if((sid==='maths1'&&idx===1)||(sid==='chem1'&&idx===1)||(sid==='ece1'&&idx===1)||(sid==='ai1'&&idx===2))return {open:false,tag:'Sun Dec 27',tone:''};
+  if((sid==='ai1'&&idx===1)||(sid==='ece1'&&idx===2))return {open:false,tag:'Mon Eve',tone:''};
+  return {open:false,tag:'Tue Eve',tone:''};
+ }
+ if(k==='dec27'){
+  if((sid==='maths1'&&idx===0)||(sid==='chem1'&&idx===0)||(sid==='ai1'&&idx===0)||(sid==='ece1'&&idx===0))return {open:false,tag:'Sat Dec 26',tone:''};
+  if((sid==='maths1'&&idx===1)||(sid==='chem1'&&idx===1))return {open:true,tag:'Today — Dec 27 · Mon Exam Lock-In',tone:'today'};
+  if((sid==='ece1'&&idx===1)||(sid==='ai1'&&idx===2))return {open:true,tag:'Today — Dec 27 · Warm-Up',tone:'today'};
+  if((sid==='ai1'&&idx===1)||(sid==='ece1'&&idx===2))return {open:false,tag:'Mon Eve',tone:''};
+  return {open:false,tag:'Tue Eve',tone:''};
+ }
+ if(k==='dec28_am'){
+  if(sid==='maths1'||sid==='chem1')return {open:true,tag:'Exam Today · Quick Revision',tone:'exam'};
+  if((sid==='ai1'&&idx===1)||(sid==='ece1'&&idx===2))return {open:false,tag:'Mon Eve',tone:''};
+  if(sid==='cprog1')return {open:false,tag:'Tue Eve',tone:''};
+  return {open:false,tag:'Tue Recap',tone:''};
+ }
+ if(k==='dec28_pm'){
+  if(sid==='maths1'||sid==='chem1')return {open:false,tag:'Finished ✓',tone:'done'};
+  if(sid==='ai1')return {open:true,tag:idx===1?'Tonight · Main Focus':'Tonight · Recap',tone:'today'};
+  if(sid==='ece1')return {open:true,tag:idx===2?'Tonight · Main Focus':'Tonight · Recap',tone:'today'};
+  return {open:false,tag:'Tue Eve',tone:''};
+ }
+ if(k==='dec29_am'){
+  if(sid==='maths1'||sid==='chem1')return {open:false,tag:'Finished ✓',tone:'done'};
+  if(sid==='ai1'||sid==='ece1')return {open:true,tag:'Exam Today · Quick Revision',tone:'exam'};
+  return {open:false,tag:'Tue Eve',tone:''};
+ }
+ if(k==='dec29_pm'){
+  if(sid==='cprog1')return {open:true,tag:'Tonight · Wed Exam Focus',tone:'today'};
+  return {open:false,tag:'Finished ✓',tone:'done'};
+ }
+ if(k==='dec30_am'){
+  if(sid==='cprog1')return {open:true,tag:'Exam Today · Quick Revision',tone:'exam'};
+  return {open:false,tag:'Finished ✓',tone:'done'};
+ }
+ return {open:true,tag:'',tone:''};
+}
+function getCie2DayOpen(secKey,defaultOpen){
+ const k=getSchedInfo().key+'::'+secKey;
+ if(st.cie2DayOpen&&Object.prototype.hasOwnProperty.call(st.cie2DayOpen,k))return !!st.cie2DayOpen[k];
+ return !!defaultOpen;
+}
+function schedBar(){
+ const si=getSchedInfo();
+ const opts=[['auto','Auto'],['dec26','Dec 26'],['dec27','Dec 27'],['dec28','Dec 28'],['dec29','Dec 29'],['dec30','Dec 30'],['sem1','Sem 1 (All 5)']];
+ const showPhase=(si.mode==='dec28'||si.mode==='dec29'||si.mode==='dec30');
+ const cut=si.mode==='dec30'?'12:15':'16:45';
+ const phaseHtml=showPhase?`<span class="sched-phase" role="group" aria-label="Time of day"><button type="button" data-schedp="before" class="${st.schedPhase==='before'?'on':''}">Before ${cut}</button><button type="button" data-schedp="after" class="${st.schedPhase!=='before'?'on':''}">After ${cut}</button></span>`:'';
+ return `<div class="sched-bar noprint" role="region" aria-label="Study schedule mode"><span class="sched-bar-l">Schedule</span><div class="sched-pills" role="group" aria-label="Preview schedule date">${opts.map(([v,l])=>`<button type="button" data-sched="${v}" class="${si.mode===v?'on':''}" aria-pressed="${si.mode===v}">${l}</button>`).join('')}</div>${phaseHtml}<span class="sched-note">${esc(si.label)}</span></div>`;
+}
 function render(){
- if(!st.exam)st.exam='CIE-1';
+ const si=getSchedInfo();
+ if(!st.exam)st.exam=si.isSem1?'SEE':'CIE-1';
  const ae=document.activeElement,fa=ae&&ae.dataset&&ae.dataset.f,fc=ae&&ae.closest&&ae.closest('#cyc')?ae.dataset.v:null;
  const fm=ae&&ae.dataset&&ae.dataset.em&&ae.dataset.mn?[ae.dataset.em,ae.dataset.mn]:null;
  $('#cyc').innerHTML=Object.keys(DATA).map(k=>`<button data-a="cy" data-v="${k}" aria-pressed="${k===st.cy}" class="${k===st.cy?'on':''}">${esc(DATA[k].title)}</button>`).join('');
@@ -6844,7 +6967,8 @@ function cie2TabAnsHtml(id){
 function cie2View(){
  const s=subs().find(z=>z.id===st.subj);
  if(!s||!CIE2_PATTERNS[s.id])return viewer();
- const pat=CIE2_PATTERNS[s.id],col=colour(s);
+ const pat=CIE2_PATTERNS[s.id],col=colour(s),si=getSchedInfo();
+ const finBanner=si.isSem1?`<span class="cie2-fin-badge">CIE-2 Finished ✓</span>`:'';
  const renderAnsBtns=(it)=>{
   if(it.noSource)return `<span class="cie2-pending">Notes not uploaded</span>`;
   const ids=it.ids||(it.id?[it.id]:[]);
@@ -6858,8 +6982,14 @@ function cie2View(){
   const openAns=valid.filter(id=>st.open[id]).map(id=>cie2TabAnsHtml(id)).join('');
   return `<div class="qact noprint">${btns}</div>${openAns}`;
  };
+ const wrapDaySec=(secKey,title,meta,cntTxt,innerHtml)=>{
+  const open=getCie2DayOpen(secKey,meta.open);
+  const tagHtml=meta.tag?`<span class="cie2-day-tag ${meta.tone||''}">${esc(meta.tag)}</span>`:'';
+  return `<details class="cie2-day-sec" data-sec-key="${esc(secKey)}"${open?' open':''}><summary><span class="cie2-day-h"><span class="cie2-day-title">${esc(title)}</span>${tagHtml}</span><span class="cie2-day-meta"><span>${esc(cntTxt)}</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body">${innerHtml}</div></details>`;
+ };
  if(pat.mode==='paper'){
-  const partsHtml=pat.parts.map(part=>{
+  const allItemIds=pat.parts.flatMap(pt=>pt.choices.flatMap(ch=>ch.items.filter(it=>!it.empty).map(it=>it.id||(it.ids&&it.ids[0])||it.part)));
+  const partsHtml=pat.parts.map((part,pi)=>{
    const chHtml=part.choices.map((ch,ci)=>{
     const orDiv=ci>0?`<div style="text-align:center;margin:10px 0"><span style="display:inline-block;padding:2px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);font:700 11px/1.3 var(--fb);letter-spacing:.08em;color:var(--mute)">OR</span></div>`:'';
     const rows=ch.items.map(it=>{
@@ -6868,14 +6998,16 @@ function cie2View(){
     }).join('');
     return `${orDiv}<section class="fx-grp" style="--sc:${col};margin-top:8px"><div class="fx-gh"><div><span class="fx-gt">${esc(ch.label)}</span></div></div><div class="list" style="--sc:${col}">${rows}</div></section>`;
    }).join('');
-   return `<section class="fx-sec" style="margin-top:16px"><h2 style="margin:0 0 8px;font:700 15.5px/1.2 var(--fd);color:var(--ink)">${esc(part.heading)}</h2>${chHtml}</section>`;
+   const qCnt=part.choices.reduce((a,ch)=>a+ch.items.filter(it=>!it.empty).length,0);
+   const meta=schedModMeta(s.id,pi,si);
+   return wrapDaySec(s.id+'_p'+pi,part.heading,meta,qCnt+' items',chHtml);
   }).join('');
-  return `<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${partsHtml}`;
+  return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${partsHtml}`;
  }
  const allKeys=pat.modules.flatMap(m=>m.items.map(it=>s.id+'_'+it.key));
  const doneCnt=allKeys.filter(k=>CIE2_DONE[k]).length;
  let serial=0;
- const modsHtml=pat.modules.map(mod=>{
+ const modsHtml=pat.modules.map((mod,mi)=>{
   const groups=new Map();
   mod.items.forEach(it=>{
    const tn=it.topic||'Questions';
@@ -6883,6 +7015,7 @@ function cie2View(){
    groups.get(tn).push(it);
   });
   let ti=0;
+  const modDone=mod.items.filter(it=>CIE2_DONE[s.id+'_'+it.key]).length;
   const cardsHtml=[...groups.entries()].map(([tname,items])=>{
    ti++;
    const sorted=items.slice().sort((a,b)=>(b.rep-a.rep)||((b.sirImp?1:0)-(a.sirImp?1:0)));
@@ -6895,9 +7028,11 @@ function cie2View(){
    }).join('');
    return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">TOPIC ${ti}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${gDone}/${sorted.length} · ${sorted.length} Q</span></div><h3 style="margin:2px 0 4px;font:700 15px/1.25 var(--fd);color:var(--ink)">${esc(tname)}</h3><div class="list" style="--sc:${col}">${rows}</div></div>`;
   }).join('');
-  return `<section class="tpd" style="--sc:${col};margin-top:16px"><h3 class="tpdh">${esc(mod.heading)} <span>${groups.size} topics · ${mod.items.length} Q</span></h3><div class="tpg">${cardsHtml}</div></section>`;
+  const meta=schedModMeta(s.id,mi,si);
+  const inner=`<div class="tpg">${cardsHtml}</div>`;
+  return wrapDaySec(s.id+'_m'+mi,mod.heading,meta,`${modDone}/${mod.items.length} done · ${groups.size} topics`,inner);
  }).join('');
- return `<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters"><span class="cie2-prog">${doneCnt} / ${allKeys.length} done</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${modsHtml}`;
+ return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}<span class="cie2-prog">${doneCnt} / ${allKeys.length} done</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${modsHtml}`;
 }
 function fixedView(){
  const s=subs().find(z=>z.id===st.subj);
@@ -6941,13 +7076,14 @@ function fixedView(){
  return `<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(s.name)}</h1><p class="mute">${total?`<b>${total}</b> fixed questions across <b>${secs.length}</b> ${secs.length===1?'module':'modules'} · <b>${cG}</b> mastered, <b>${total-cG}</b> remaining`:'No fixed questions tagged yet.'}</p></div></div><div class="filters">${rdPill(s)}${fixedBtn(s)}<button type="button" class="b" data-a="open" data-v="${s.id}">← Normal Questions</button>${total?`<button type="button" class="b" data-a="fxall" data-v="${allOpen?'0':'1'}">${allOpen?'Hide all answers':'Show all answers'}</button>`:''}</div></div></div>${ctrlBar}${body}`;
 }
 function dashboard(){
- const L=subs(),tq=L.reduce((n,s)=>n+nq(s),0),tm=L.reduce((n,s)=>n+s.modules.length,0),tc=L.reduce((n,s)=>n+(s.credits||0),0);
- return `<section class="hero"><h1>1st Year ISE Question Bank</h1><p class="sub">${esc(DATA[st.cy].title)} · Question Bank</p><p class="sub" style="margin-top:4px"><b>${tq}</b> questions in total · <b>${tq-L.reduce((n,x)=>n+pc(x).g,0)}</b> remaining</p>${cieChip()}</section>
- ${cie2Timetable()}
+ const L=subs(),tq=L.reduce((n,s)=>n+nq(s),0),tm=L.reduce((n,s)=>n+s.modules.length,0),tc=L.reduce((n,s)=>n+(s.credits||0),0),si=getSchedInfo();
+ const semBanner=si.isSem1?`<div class="sem1-banner noprint"><div><b>Sem 1 (SEE) Mode Active</b> · <span>All 5 subjects open with all 5 modules (Modules 1–5).</span></div><span class="cie2-fin-badge">CIE-2 Finished ✓</span></div>`:'';
+ return `${schedBar()}<section class="hero"><h1>1st Year ISE Question Bank</h1><p class="sub">${esc(DATA[st.cy].title)} · ${si.isSem1?'All 5 Modules (SEE)':'Question Bank'}</p><p class="sub" style="margin-top:4px"><b>${tq}</b> questions in total · <b>${tq-L.reduce((n,x)=>n+pc(x).g,0)}</b> remaining</p>${si.isSem1?'':cieChip()}</section>
+ ${si.isSem1?semBanner:cie2Timetable()}
  <div class="grid">${L.map((s,i)=>{const c=ex(s),t=c['CIE-1']+c['CIE-2']+c.SEE;return `<section class="sc" style="--sc:${colour(s)};--i:${i+1}">
   <span class="code">${esc(s.code)}</span><h2>${esc(s.name)}</h2>
   <p class="cnt">${s.credits?(()=>{const tot=nq(s),hn=s.modules.reduce((a,m)=>a+m.questions.filter(x=>x.hidden).length,0),fxn=fixedCount(s),parts=[];if(hn)parts.push((tot-hn)+' main + '+hn+' hidden');else if(fxn)parts.push((tot-fxn)+' normal + '+fxn+' fixed');return s.modules.length+' modules · '+tot+' questions'+(parts.length?' ('+parts[0]+')':'')+' · <b>'+(tot-pc(s).g)+' remaining</b>'})():'<span class="pend">Syllabus details coming soon</span>'}</p>
-  ${progBar(s)}<div class="acts"><button class="b p" data-a="open" data-v="${s.id}">Question Bank</button></div>
+  ${progBar(s)}<div class="acts"><button class="b p" data-a="open" data-v="${s.id}">Question Bank</button>${si.isSem1&&CIE2_PATTERNS[s.id]?`<button class="b" data-a="cie2open" data-v="${s.id}">CIE-2 ✓</button>`:''}</div>
  </section>`}).join('')}</div><div class="bkp noprint"><button type="button" class="b" data-bk="save">Save progress</button><button type="button" class="b" data-bk="load">Load progress</button><input type="file" id="bkf" accept=".json,application/json" hidden></div>`;
 }
 function emptyQ(s){
@@ -6991,16 +7127,17 @@ function cieView(){
  return `<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:var(--gold)"><div class="vt"><div><h1>CIE 1 · Fixed Questions</h1><p class="mute" style="margin:6px 0 0">2 Nov 2026 · ${esc(cieTxt())} · 30 marks per subject</p>${sel}</div></div></div></div>${secs}`;
 }
 function viewer(){
- const s=subs().find(z=>z.id===st.subj);
- if(s&&s.modules.length>=1&&!st.mod)st.mod=String(s.modules[0].moduleNo);
+ const s=subs().find(z=>z.id===st.subj),si=getSchedInfo();
+ if(s&&s.modules.length>=1&&!st.mod&&!(si.isSem1&&st.exam==='SEE'))st.mod=String(s.modules[0].moduleNo);
  const list=collect(),q=st.q.trim();
- const exL=EX.find(e=>e[0]===st.exam)[1];
+ const exL=(EX.find(e=>e[0]===st.exam)||['','All'])[1];
  const modL=s&&st.mod?(()=>{const z=s.modules.find(z=>z.moduleNo===+st.mod)||s.modules[0];return z.isProg?z.title:`Module ${st.mod}: ${z.title}`})():'All Modules';
  const sel=(k,label,opts)=>`<select class="b" data-f="${k}" aria-label="${label}">${[['',label]].concat(opts).map(o=>`<option value="${o[0]}"${String(st[k])===String(o[0])?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
- const TD=!!(s&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&!st.test&&!st.sf&&!st.tp&&!st.impOnly&&TPL(s,st.mod).length),TV=!!(s&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&st.tp);
- const SL=studyList(list),rows=SL.map(({x,m,s:ss},i)=>topicHead(SL,i)+`<article class="q ${stCls(x.id)}${x.slot?' hs':''}" data-mod="${m.moduleNo}"><span class="qn">Q${(st.test?st.ti:0)+i+1}.</span><p class="qt">${(!q&&st.subj==='maths1')?fmtQ(x.text):hl(x.text,q)}${impBadge(x)}${x.img?`<img class="qimg" src="${x.img}" alt="Figure for this question" loading="lazy">`:''}</p>${x.slot?`<span class="mkc">${Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>'}<span class="sl${Number(x.marks)>0?'':' no'}" title="${esc(x.slotTip||'')}">${esc(x.slot)}</span></span>`:(Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>')}
+ const TD=!!(s&&st.mod&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&!st.test&&!st.sf&&!st.tp&&!st.impOnly&&TPL(s,st.mod).length),TV=!!(s&&st.mod&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&st.tp);
+ const modHead=(SL,i)=>{if(!s||st.mod||st.test||q)return '';const m=SL[i].m;if(i&&SL[i-1].m.moduleNo===m.moduleNo)return '';const n=SL.filter(o=>o.m.moduleNo===m.moduleNo).length;return `<h3 class="tpdh" style="margin:18px 0 8px">${m.isProg?esc(m.title):'Module '+m.moduleNo+': '+esc(m.title)} <span>${n} ${n===1?'question':'questions'}</span></h3>`};
+ const SL=studyList(list),rows=SL.map(({x,m,s:ss},i)=>modHead(SL,i)+topicHead(SL,i)+`<article class="q ${stCls(x.id)}${x.slot?' hs':''}" data-mod="${m.moduleNo}"><span class="qn">Q${(st.test?st.ti:0)+i+1}.</span><p class="qt">${(!q&&st.subj==='maths1')?fmtQ(x.text):hl(x.text,q)}${impBadge(x)}${x.img?`<img class="qimg" src="${x.img}" alt="Figure for this question" loading="lazy">`:''}</p>${x.slot?`<span class="mkc">${Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>'}<span class="sl${Number(x.marks)>0?'':' no'}" title="${esc(x.slotTip||'')}">${esc(x.slot)}</span></span>`:(Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>')}
   ${st.subj?'':`<div class="meta"><span class="ml">${esc(ss.name)+' ('+esc(DATA[cycOf(ss)].title)+'), '}${m.isProg?hl(m.title,q):'Module '+m.moduleNo+': '+hl(m.title,q)}</span></div>`}<div class="qact noprint">${true?`<button class="b" data-a="ans" data-v="${x.id}" aria-expanded="${!!st.open[x.id]}">${st.open[x.id]?'Hide answer':'Show answer'}</button>`:''}${fmBtn(x.id)}${studyBtns(x.id)}</div>${fmPanel(x.id)}${true&&st.open[x.id]?ansHtml(x.id,q):''}</article>`).join('');
- return `<div class="ph"><h2>${esc(DATA[st.cy].title)} Question Bank</h2><p>${s?esc(s.name)+' ('+esc(s.code)+')':'Search results'}</p><p>${esc(modL)}</p><p>Exam: ${esc(s&&st.exam?exL:'All')} | Weightage: ${st.mk?st.mk+' Marks':'All'}</p></div>
+ return `${schedBar()}<div class="ph"><h2>${esc(DATA[st.cy].title)} Question Bank</h2><p>${s?esc(s.name)+' ('+esc(s.code)+')':'Search results'}</p><p>${esc(modL)}</p><p>Exam: ${esc(s&&st.exam?exL:'All')} | Weightage: ${st.mk?st.mk+' Marks':'All'}</p></div>
  <div class="noprint"><button class="lnk" data-a="home">← All subjects</button>
   <div class="vh" style="--sc:${s?colour(s):'var(--gold)'}"><div class="vt"><div><h1>${s?esc(s.name):'Search results'}</h1></div></div>
    <div class="filters">${s?rdPill(s):''}${s?cie2Btn(s):''}${s?impToggleBtn(s):''}${s?fixedBtn(s):''}${s?hidBtn(s):''}</div>${s?tpChips(s):''}</div></div>
@@ -7159,7 +7296,7 @@ function toggleAns(b,id){
    if(ob){ob.textContent='Show answer';ob.setAttribute('aria-expanded',false);const oa=ob.closest('.q').querySelector('.ans');if(oa)oa.remove()}}}
  b.textContent=on?'Hide answer':'Show answer';b.setAttribute('aria-expanded',on);
  if(old)old.remove();
- if(on&&art){b.parentElement.insertAdjacentHTML('afterend',ansHtml(id,st.q.trim()));if(!((window.SNIPS&&SNIPS[id])||(window.TYPED&&TYPED[id]))){if(!QA.ran){QA.ran=true;qaRun()}if(!QA.ans[id])genAns(id)}}
+ if(on&&art){const h=st.cie2?cie2TabAnsHtml(id):ansHtml(id,st.q.trim());b.parentElement.insertAdjacentHTML('afterend',h);if(!((window.SNIPS&&SNIPS[id])||(window.TYPED&&TYPED[id]))){if(!QA.ran){QA.ran=true;qaRun()}if(!QA.ans[id])genAns(id)}}
 }
 function dlQ(){
  const L=collect(),s=subs().find(z=>z.id===st.subj);
@@ -7326,7 +7463,7 @@ document.addEventListener('click',e=>{
  const a=b.dataset.a,v=b.dataset.v;
  if(a==='cy'){resetView();st.cy=v;LS.set('qb_cy',v)}
  else if(a==='home'){resetView();st.q='';st.hid=false}
- else if(a==='open'){st.tp='';st.hid=false;st.cie2=false;st.fixed=false;st.fxMod='';st.subj=v;st.mod=st.mk=st.as='';st.exam='';if(v==='maths1')st.mod='1'}
+ else if(a==='open'){const _si=getSchedInfo();st.tp='';st.hid=false;st.cie2=false;st.fixed=false;st.fxMod='';st.subj=v;st.mod=st.mk=st.as='';st.exam=_si.isSem1?'SEE':'';if(v==='maths1'&&!_si.isSem1)st.mod='1'}
  else if(a==='impf'){st.impOnly=(v==='1')}
  else if(a==='cie1tab'){st.cie2=false;st.fixed=false;st.subj=v;st.exam='CIE-1'}
  else if(a==='cie2open'){st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=true;st.fixed=false;st.fxMod='';st.mod=st.mk=st.as='';st.exam='CIE-2'}
@@ -7633,6 +7770,62 @@ else{dot.style.display="none";addEventListener("touchmove",function(e){var t=e.t
 <script>document.addEventListener('change',e=>{if(e.target.id!=='ciesel')return;st.cieSub=e.target.value;render();const y=document.getElementById('ciesel');if(y)y.focus({preventScroll:true})});</script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!b)return;st.cieSub=b.dataset.cs;const y=window.scrollY;render();window.scrollTo(0,y)});</script>
 
+<script>
+document.addEventListener('click',e=>{
+ const tabBtn=e.target.closest('button[data-atab]');
+ if(tabBtn){
+  const rawTab=tabBtn.getAttribute('data-atab');
+  const tab=(rawTab==='hd')?'hd':'text';
+  const aid=tabBtn.getAttribute('data-aid');
+  if(aid){st.cie2Tab=st.cie2Tab||{};st.cie2Tab[aid]=tab}
+  const box=tabBtn.closest('.cie2-tab-ans');
+  if(box){
+   box.querySelectorAll('button[data-atab]').forEach(btn=>{
+    const active=(btn.getAttribute('data-atab')==='hd')===(tab==='hd');
+    btn.classList.toggle('on',active);
+    btn.setAttribute('aria-selected',active?'true':'false');
+   });
+   const panes=box.querySelectorAll('.cie2-apane');
+   if(panes[0])panes[0].hidden=(tab!=='text');
+   if(panes[1]){
+    panes[1].hidden=(tab!=='hd');
+    if(tab==='hd'){
+     panes[1].querySelectorAll('img[loading="lazy"]').forEach(im=>{im.loading='eager';if(!im.complete){const s=im.getAttribute('src');im.src=s}});
+    }
+   }
+  }
+  return;
+ }
+ const sb=e.target.closest('button[data-sched]');
+ if(sb){
+  const v=sb.getAttribute('data-sched');
+  st.schedMode=v;
+  LS.set('qb_sched_mode',v);
+  if(v==='dec28'||v==='dec29')st.schedPhase='after';
+  else if(v==='dec30')st.schedPhase='after';
+  LS.set('qb_sched_phase',st.schedPhase);
+  if(v==='sem1'||(v==='auto'&&getSchedInfo().isSem1)){st.exam='SEE';if(st.subj&&!st.cie2)st.mod=''}
+  render();
+  return;
+ }
+ const pb=e.target.closest('button[data-schedp]');
+ if(pb){
+  st.schedPhase=pb.getAttribute('data-schedp');
+  LS.set('qb_sched_phase',st.schedPhase);
+  if(getSchedInfo().isSem1&&st.subj&&!st.cie2){st.exam='SEE';st.mod=''}
+  render();
+  return;
+ }
+});
+document.addEventListener('toggle',e=>{
+ const det=e.target;
+ if(!det||!det.classList||!det.classList.contains('cie2-day-sec'))return;
+ const sk=det.getAttribute('data-sec-key');
+ if(!sk)return;
+ st.cie2DayOpen=st.cie2DayOpen||{};
+ st.cie2DayOpen[getSchedInfo().key+'::'+sk]=det.open;
+},true);
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="portal-supabase.js"></script>
 <script>
