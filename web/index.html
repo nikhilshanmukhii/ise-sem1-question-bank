@@ -495,8 +495,8 @@ label.b{cursor:pointer}
 @media print{.typed .orig{display:none}}
 </style>
 <style>.tpd{margin:18px 0 8px}.tpdh{margin:0 0 12px;font:600 18px/1.3 var(--fd);letter-spacing:-.01em}.tpdh span{margin-left:8px;font:600 12.5px var(--fb);color:var(--mute)}
-.tpg{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:640px){.tpg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tpc{min-width:0;max-width:100%;box-sizing:border-box;text-align:left;display:flex;flex-direction:column;gap:7px;padding:18px 20px;border-radius:18px;border:1px solid var(--bd);background:radial-gradient(130% 90% at 0% 0%,color-mix(in srgb,var(--sc) 16%,transparent),transparent 62%),var(--surf);box-shadow:var(--sh);transition:transform .2s,border-color .2s}
+.tpg{display:flex;flex-direction:column;gap:16px;width:100%}
+.tpc{width:100%;min-width:0;max-width:100%;box-sizing:border-box;text-align:left;display:flex;flex-direction:column;gap:7px;padding:18px 20px;border-radius:18px;border:1px solid var(--bd);background:radial-gradient(130% 90% at 0% 0%,color-mix(in srgb,var(--sc) 16%,transparent),transparent 62%),var(--surf);box-shadow:var(--sh);transition:transform .2s,border-color .2s}
 @media(hover:hover){.tpc:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--sc) 60%,transparent)}}
 .tpn{font:700 11px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.tpt{font:600 17px/1.28 var(--fd);letter-spacing:-.01em}
 .tpm{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}.tpb{height:5px;border-radius:3px;background:var(--surf2);overflow:hidden}.tpb i{display:block;height:100%;background:var(--sc)}
@@ -969,7 +969,7 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .cie2-atabs button.on{background:var(--ink);color:var(--bg)}
 .cie2-apane img{width:100%;height:auto;border-radius:8px;display:block;cursor:zoom-in;image-rendering:auto}
 /* Compact CIE-2 answer card header strip & clean formula/numerical typography */
-.ans.cie2-polish{padding:10px 14px 12px;margin-top:8px;border-radius:12px;border:1px solid var(--bd);border-left:3px solid var(--a2);background:var(--surf)}
+.ans.cie2-polish{width:100%;padding:16px 20px;margin-top:10px;line-height:1.65;border-radius:12px;border:1px solid var(--bd);border-left:3px solid var(--a2);background:var(--surf);box-sizing:border-box}
 .ans-meta-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0 0 7px;margin:0 0 9px;border-bottom:1px solid var(--bd);font:550 11.5px/1.3 var(--fb);color:var(--mute)}
 .ans-meta-badge{font:700 10.5px/1 var(--fb);letter-spacing:.03em;text-transform:uppercase;color:var(--a2);white-space:nowrap}
 .ans-meta-src{min-width:0;overflow-wrap:anywhere}
@@ -1014,10 +1014,14 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .poly-final-row b.pf-val{font-weight:700;color:var(--ink)}
 .poly-final-row .pf-unit{font:500 12px/1.2 var(--fb);color:var(--mute)}
 @media(max-width:640px){.ans-ex-btn{margin-left:0}.poly-formulas{gap:10px 12px}.poly-final-row{padding:7px 9px;font-size:13px}.ans.cie2-polish:has(.poly-num){grid-column:1/-1!important}}
-.tpc .list,.tpc article.q,.cie2-q,.cie2-qbody,.cie2-tab-ans,.cie2-apane,.ans{min-width:0;max-width:100%;box-sizing:border-box}
-.cie2-q pre,.ans pre,.typed .tb pre.cd{max-width:100%;overflow-x:auto;box-sizing:border-box;white-space:pre}
-.cie2-q .ans code{overflow-wrap:anywhere}
-.cie2-q .ans pre code{overflow-wrap:normal}
+.tpc .list{display:flex;flex-direction:column;gap:10px;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.tpc article.q,.cie2-q,.cie2-qbody,.cie2-tab-ans,.cie2-apane,.ans{min-width:0;max-width:100%;box-sizing:border-box}
+.cie2-q pre,.ans pre,.typed .tb pre.cd{width:100%;max-width:100%;margin:10px 0;padding:14px 16px;border-radius:10px;border:1px solid var(--bd);background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;box-sizing:border-box;white-space:pre}
+.cie2-q .ans code,.ans.cie2-polish code{white-space:nowrap}
+.cie2-q .ans pre code,.ans.cie2-polish pre code{white-space:pre;background:none;border:0;padding:0;font:inherit}
+.ans.cie2-polish.is-code h4,.ans.cie2-polish.is-code h5{margin:14px 0 6px}
+.ans.cie2-polish.is-code h4:first-child,.ans.cie2-polish.is-code h5:first-child{margin-top:2px}
+.tpd,.cie2-day-sec{max-width:980px;margin-left:auto;margin-right:auto}
 .sched-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:8px 10px;border-radius:12px;border:1px solid var(--bd);background:var(--surf)}
 .sched-bar-l{font:700 11px/1 var(--fb);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-right:2px;white-space:nowrap}
 .sched-pills{display:inline-flex;flex-wrap:wrap;gap:4px}
