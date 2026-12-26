@@ -7063,18 +7063,23 @@ function cie2View(){
   }).join('');
   return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${partsHtml}`;
  }
- const allKeys=pat.modules.flatMap(m=>m.items.map(it=>s.id+'_'+it.key));
- const doneCnt=allKeys.filter(k=>CIE2_DONE[k]).length;
+ const isCprogSplit=(s.id==='cprog1');
+ const coreItems=isCprogSplit?pat.modules.flatMap(m=>m.items.filter(it=>it.sirImp)):pat.modules.flatMap(m=>m.items);
+ const extraItems=isCprogSplit?pat.modules.flatMap(m=>m.items.filter(it=>!it.sirImp).map(it=>({it,modHeading:m.heading,modShort:(m.heading.match(/Module\s+\d+/i)||[''])[0]}))):[];
+ const coreKeys=coreItems.map(it=>s.id+'_'+it.key);
+ const doneCnt=coreKeys.filter(k=>CIE2_DONE[k]).length;
+ const progTxt=isCprogSplit?`${doneCnt} / ${coreKeys.length} core done · ${extraItems.length} extra below`:`${doneCnt} / ${coreKeys.length} done`;
  let serial=0;
  const modsHtml=pat.modules.map((mod,mi)=>{
+  const modItems=isCprogSplit?mod.items.filter(it=>it.sirImp):mod.items;
   const groups=new Map();
-  mod.items.forEach(it=>{
+  modItems.forEach(it=>{
    const tn=it.topic||'Questions';
    if(!groups.has(tn))groups.set(tn,[]);
    groups.get(tn).push(it);
   });
   let ti=0;
-  const modDone=mod.items.filter(it=>CIE2_DONE[s.id+'_'+it.key]).length;
+  const modDone=modItems.filter(it=>CIE2_DONE[s.id+'_'+it.key]).length;
   const cardsHtml=[...groups.entries()].map(([tname,items])=>{
    ti++;
    const sorted=items.slice().sort((a,b)=>(b.rep-a.rep)||((b.sirImp?1:0)-(a.sirImp?1:0)));
@@ -7089,9 +7094,30 @@ function cie2View(){
   }).join('');
   const meta=schedModMeta(s.id,mi,si);
   const inner=`<div class="tpg">${cardsHtml}</div>`;
-  return wrapDaySec(s.id+'_m'+mi,mod.heading,meta,`${modDone}/${mod.items.length} done · ${groups.size} topics`,inner);
+  return wrapDaySec(s.id+'_m'+mi,mod.heading,meta,`${modDone}/${modItems.length}${isCprogSplit?' core':''} done · ${groups.size} topics`,inner);
  }).join('');
- return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}<span class="cie2-prog">${doneCnt} / ${allKeys.length} done</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${modsHtml}`;
+ let extraHtml='';
+ if(isCprogSplit&&extraItems.length){
+  const exDone=extraItems.filter(o=>CIE2_DONE[s.id+'_'+o.it.key]).length;
+  const exGroups=new Map();
+  extraItems.forEach(o=>{
+   const g=o.modShort||'Other';
+   if(!exGroups.has(g))exGroups.set(g,[]);
+   exGroups.get(g).push(o);
+  });
+  const exCards=[...exGroups.entries()].map(([mLabel,arr])=>{
+   const rows=arr.map(({it,modShort})=>{
+    serial++;
+    const ck=s.id+'_'+it.key,done=!!CIE2_DONE[ck];
+    const repCls=it.rep>=3?'r3':(it.rep===2?'r2':'');
+    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0"><span class="cie2-day-tag" style="margin-right:6px;padding:1px 7px;font-size:10.5px">${esc(modShort)}</span>${esc(it.text)}<span class="imp-tag">IMP</span>${it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:""}</p>${renderAnsBtns(it)}</div></div></article>`;
+   }).join('');
+   return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">${esc(mLabel)}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${arr.length} Q</span></div><div class="list" style="--sc:${col}">${rows}</div></div>`;
+  }).join('');
+  const exOpen=getCie2DayOpen('cprog1_extra',false);
+  extraHtml=`<details class="cie2-day-sec cie2-extra-sec" data-sec-key="cprog1_extra"${exOpen?' open':''}><summary><span class="cie2-day-h"><span class="cie2-day-title">Extra Questions (${extraItems.length})</span><span class="cie2-day-tag">Optional · non-core</span></span><span class="cie2-day-meta"><span>${exDone}/${extraItems.length} done</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><div class="tpg">${exCards}</div></div></details>`;
+ }
+ return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}<span class="cie2-prog">${progTxt}</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${modsHtml}${extraHtml}`;
 }
 function fixedView(){
  const s=subs().find(z=>z.id===st.subj);
