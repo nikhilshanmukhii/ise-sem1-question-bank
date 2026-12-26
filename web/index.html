@@ -957,7 +957,13 @@ body:not(.nomv) .mkc .sl{min-width:0}
   .sb-lib-trigger,.sb-toast,.sb-sw,.sb-sw::after{transition:none!important}
 }
 </style>
-</head>
+<style id="hd-lb-css">
+.ans img{cursor:zoom-in;image-rendering:auto}
+#hdLightbox{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(11,18,32,.9);cursor:zoom-out;box-sizing:border-box}
+#hdLightbox.open{display:flex}
+#hdLightbox img{max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:8px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);image-rendering:auto}
+#hdLbClose{position:fixed;top:14px;right:16px;width:38px;height:38px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(15,23,42,.8);color:#fff;font:700 22px/1 var(--fb);cursor:pointer;display:grid;place-items:center}
+</style></head>
 <body>
 <header class="top">
  <div class="in">
@@ -6278,7 +6284,8 @@ const CIE2_PATTERNS={
       "key": "c3_3",
       "topic": "Pointers & Operations",
       "rep": 2,
-      "text": "Pointers: define pointer; explain declaration and initialization with a suitable example. [Exact 2×]"
+      "text": "Pointers: define pointer; explain declaration and initialization with a suitable example. [Exact 2×]",
+      "id": "cprog1_m3_ptr_decl"
      },
      {
       "key": "c3_4",
@@ -6308,7 +6315,8 @@ const CIE2_PATTERNS={
       "key": "c3_7",
       "topic": "Pointers & Operations",
       "rep": 1,
-      "text": "Explain pointer arithmetic with a suitable example."
+      "text": "Explain pointer arithmetic with a suitable example.",
+      "id": "cprog1_m3_ptr_arith"
      },
      {
       "key": "c3_8",
@@ -6373,7 +6381,8 @@ const CIE2_PATTERNS={
       "key": "c4_7",
       "topic": "Dynamic Memory & Function Pointers",
       "rep": 1,
-      "text": "Describe pointer to function with syntax and example."
+      "text": "Describe pointer to function with syntax and example.",
+      "id": "cprog1_m4_fn_ptr"
      }
     ]
    },
@@ -7587,5 +7596,29 @@ else{dot.style.display="none";addEventListener("touchmove",function(e){var t=e.t
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="portal-supabase.js"></script>
-</body>
+<script>
+(function(){
+  let lb;
+  function ensure(){
+    if(lb)return lb;
+    lb=document.createElement('div');
+    lb.id='hdLightbox';
+    lb.setAttribute('role','dialog');
+    lb.setAttribute('aria-label','Full resolution image preview');
+    lb.innerHTML='<button type="button" id="hdLbClose" aria-label="Close image preview">&times;</button><img alt="Full resolution preview">';
+    document.body.appendChild(lb);
+    lb.addEventListener('click',()=>lb.classList.remove('open'));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))lb.classList.remove('open')});
+    return lb;
+  }
+  document.addEventListener('click',e=>{
+    const im=e.target.closest('.ans img');
+    if(!im)return;
+    const box=ensure();
+    box.querySelector('img').src=im.currentSrc||im.src;
+    box.querySelector('img').alt=im.alt||'Full resolution preview';
+    box.classList.add('open');
+  });
+})();
+</script></body>
 </html>
