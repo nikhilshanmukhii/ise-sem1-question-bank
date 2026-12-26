@@ -1012,12 +1012,18 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .poly-tbl th{background:var(--surf2);font:700 11.5px/1.25 var(--fb);color:var(--mute);white-space:nowrap}
 .poly-tbl tr:last-child td{border-bottom:0}
 .poly-tbl tr.poly-sum td{background:var(--surf2);font-weight:700;color:var(--ink);border-top:1px solid var(--bd)}
-.poly-num .math-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px;font-size:.94em}
-.poly-num .math-frac > span:first-child{border-bottom:1px solid currentColor;padding:0 4px 2px}
-.poly-num .math-frac > span:last-child{padding:2px 4px 0}
-.poly-num sub,.poly-num sup{font-size:.76em;line-height:0;position:relative;vertical-align:baseline}
-.poly-num sup{top:-.45em}
-.poly-num sub{bottom:-.22em}
+.poly-num .math-frac,.m2-math .math-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px;font-size:.94em}
+.poly-num .math-frac > span:first-child,.m2-math .math-frac > span:first-child{border-bottom:1px solid currentColor;padding:0 4px 2px}
+.poly-num .math-frac > span:last-child,.m2-math .math-frac > span:last-child{padding:2px 4px 0}
+.poly-num sub,.poly-num sup,.m2-math sub,.m2-math sup{font-size:.76em;line-height:0;position:relative;vertical-align:baseline}
+.poly-num sup,.m2-math sup{top:-.45em}
+.poly-num sub,.m2-math sub{bottom:-.22em}
+.m2-math{display:grid;gap:8px;font:450 13.5px/1.65 var(--fb);color:var(--ink);min-width:0}
+.m2-math .m2-step{padding:6px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bd) 70%,transparent);background:var(--surf2)}
+.m2-math .m2-step b.sl{color:var(--ink);font-weight:700}
+.m2-math .m2-final{padding:9px 12px;border-radius:9px;background:color-mix(in srgb,var(--a2) 10%,var(--surf2));border:1px solid color-mix(in srgb,var(--a2) 28%,transparent);font:650 13.5px/1.55 var(--fb);color:var(--ink)}
+.ans.cie2-polish[data-subj="maths1"] .cie2-split{grid-template-columns:minmax(0,1.3fr) minmax(300px,0.95fr)}
+.ans.cie2-polish[data-subj="maths1"] .cie2-split-imgs .cie2-hd-card img{max-height:440px!important}
 .poly-finals{display:grid;gap:7px}
 .poly-final-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 11px;border-radius:9px;background:color-mix(in srgb,var(--a2) 10%,var(--surf2));border:1px solid color-mix(in srgb,var(--a2) 28%,transparent);font:550 13.5px/1.5 var(--fb);font-variant-numeric:tabular-nums}
 .poly-final-row b.pf-lbl{font-weight:700;color:var(--ink)}
