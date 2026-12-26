@@ -7286,8 +7286,9 @@ function cie2BuildAnsCard(ids,subjId){
  const trayId='dt_'+ids.join('_');
  const diagOpen=!!(st.cie2DiagOpen&&st.cie2DiagOpen[trayId]);
  const diagCards=imgs.map(im=>'<figure class="cie2-hd-card">'+im+'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption></figure>').join('');
- const diagBtn=`<button type="button" class="diag-dot-btn noprint" data-diag="${esc(trayId)}" aria-expanded="${diagOpen}"><span class="diag-dot" aria-hidden="true"></span>${imgs.length===1?'Diagram':'Diagrams ('+imgs.length+')'}</button>`;
- const diagTray=`<div class="diag-tray" id="${esc(trayId)}"${diagOpen?'':' hidden'}>${diagCards}</div>`;
+ const showDiagDot=(subjId!=='maths1');
+ const diagBtn=showDiagDot?`<button type="button" class="diag-dot-btn noprint" data-diag="${esc(trayId)}" aria-expanded="${diagOpen}"><span class="diag-dot" aria-hidden="true"></span>${imgs.length===1?'Diagram':'Diagrams ('+imgs.length+')'}</button>`:'';
+ const diagTray=showDiagDot?`<div class="diag-tray" id="${esc(trayId)}"${diagOpen?'':' hidden'}>${diagCards}</div>`:'';
  const textContent=hasRealText
   ? `<div class="cie2-split-text">${textBlocks}</div>`
   : (textBlocks+'<p class="mute" style="margin:6px 0 0;font-size:12.5px">Scanned handwritten note — switch to <b>Original Notes (HD)</b> tab or click <b>Diagram</b> above to view full resolution.</p>');
