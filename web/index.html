@@ -6247,7 +6247,7 @@ const CIE2_PATTERNS={
  "cprog1": {
   "mode": "sheet",
   "title": "Programming in C · CIE-2 Priority Sheet",
-  "subtitle": "Full Modules 3, 4 & 5 · From 5 Papers · Sorted highest priority first",
+  "subtitle": "Full Modules 3, 4 & 5 · 13 Sir IMP + 9 Sheet Qs · Sorted high to low",
   "modules": [
    {
     "heading": "Module 3: Arrays, Strings, Searching & Pointers",
@@ -6271,7 +6271,8 @@ const CIE2_PATTERNS={
       "topic": "Searching & Sorting",
       "rep": 3,
       "id": "cprog1_m3_q7",
-      "text": "Linear / Sequential Search: explain algorithm & write C program to search an element in an array."
+      "text": "Linear / Sequential Search: explain algorithm & write C program to search an element in an array.",
+      "sirImp": true
      },
      {
       "key": "c3_3",
@@ -6284,21 +6285,24 @@ const CIE2_PATTERNS={
       "topic": "Pointers & Operations",
       "rep": 2,
       "id": "cprog1_m3_q4",
-      "text": "Pointer & array relationship: how pointer to an array is generated and array–pointer relation with examples."
+      "text": "Pointer & array relationship: how pointer to an array is generated and array–pointer relation with examples.",
+      "sirImp": true
      },
      {
       "key": "c3_5",
       "topic": "Searching & Sorting",
       "rep": 2,
       "id": "cprog1_m3_q6",
-      "text": "C Program (Binary Search): search an element (or sorted Book ID on digital bookshelf) using Binary Search."
+      "text": "C Program (Binary Search): search an element (or sorted Book ID on digital bookshelf) using Binary Search.",
+      "sirImp": true
      },
      {
       "key": "c3_6",
       "topic": "Searching & Sorting",
       "rep": 2,
       "id": "cprog1_m3_q5",
-      "text": "C Program (Bubble Sort): sort a set of N numbers using Bubble Sort (N = 5). [Exact 2×]"
+      "text": "C Program (Bubble Sort): sort a set of N numbers using Bubble Sort (N = 5). [Exact 2×]",
+      "sirImp": true
      },
      {
       "key": "c3_7",
@@ -6323,35 +6327,40 @@ const CIE2_PATTERNS={
       "topic": "Functions & Recursion",
       "rep": 3,
       "id": "cprog1_m4_q1",
-      "text": "Functions in C: define function; explain general form, declaration, definition, and function call."
+      "text": "Functions in C: define function; explain general form, declaration, definition, and function call.",
+      "sirImp": true
      },
      {
       "key": "c4_2",
       "topic": "Functions & Recursion",
       "rep": 3,
       "id": "cprog1_m4_q3",
-      "text": "Recursion: define recursion & develop a C program to find factorial of a number using recursion. [Exact 3×]"
+      "text": "Recursion: define recursion & develop a C program to find factorial of a number using recursion. [Exact 3×]",
+      "sirImp": true
      },
      {
       "key": "c4_3",
       "topic": "Dynamic Memory & Function Pointers",
       "rep": 3,
       "id": "cprog1_m4_q5",
-      "text": "Dynamic Memory Allocation (DMA): discuss malloc, calloc, realloc, and free with examples. [Exact 3×]"
+      "text": "Dynamic Memory Allocation (DMA): discuss malloc, calloc, realloc, and free with examples. [Exact 3×]",
+      "sirImp": true
      },
      {
       "key": "c4_4",
       "topic": "Parameter Passing & CLI Args",
       "rep": 2,
       "id": "cprog1_m4_q2",
-      "text": "Function arguments: differentiate between call-by-value and call-by-reference with examples. [Exact 2×]"
+      "text": "Function arguments: differentiate between call-by-value and call-by-reference with examples. [Exact 2×]",
+      "sirImp": true
      },
      {
       "key": "c4_5",
       "topic": "Parameter Passing & CLI Args",
       "rep": 2,
       "id": "cprog1_m4_q4",
-      "text": "Command-line arguments: explain argc and argv passed to main() with example. [Exact 2×]"
+      "text": "Command-line arguments: explain argc and argv passed to main() with example. [Exact 2×]",
+      "sirImp": true
      },
      {
       "key": "c4_6",
@@ -6376,21 +6385,24 @@ const CIE2_PATTERNS={
       "topic": "Structures vs Unions",
       "rep": 3,
       "id": "cprog1_m5_q2",
-      "text": "Structures vs. Unions: define/declare/access unions & compare with structures (memory, access, apps)."
+      "text": "Structures vs. Unions: define/declare/access unions & compare with structures (memory, access, apps).",
+      "sirImp": true
      },
      {
       "key": "c5_2",
       "topic": "Enum, Typedef & Bit Fields",
       "rep": 3,
       "id": "cprog1_m5_q3",
-      "text": "Enumeration (enum) & typedef: define with syntax & examples (plus bit fields in IA-2)."
+      "text": "Enumeration (enum) & typedef: define with syntax & examples (plus bit fields in IA-2).",
+      "sirImp": true
      },
      {
       "key": "c5_3",
       "topic": "Structures vs Unions",
       "rep": 2,
       "id": "cprog1_m5_q1",
-      "text": "Structures in C: declaration, initialization, and accessing structure members with examples. [Exact 2×]"
+      "text": "Structures in C: declaration, initialization, and accessing structure members with examples. [Exact 2×]",
+      "sirImp": true
      },
      {
       "key": "c5_4",
@@ -6412,6 +6424,14 @@ const CIE2_PATTERNS={
       "rep": 1,
       "id": "cprog1_m5_q5",
       "text": "Explain structure pointers: declaration, initialization, and usage with the arrow (→) operator."
+     },
+     {
+      "key": "c5_7",
+      "topic": "Structure Programs & Pointers",
+      "rep": 0,
+      "sirImp": true,
+      "id": "cprog1_m5_q4",
+      "text": "Develop a C program to pass a structure variable as a function argument."
      }
     ]
    }
@@ -6817,13 +6837,13 @@ function cie2View(){
   let ti=0;
   const cardsHtml=[...groups.entries()].map(([tname,items])=>{
    ti++;
-   const sorted=items.slice().sort((a,b)=>b.rep-a.rep);
+   const sorted=items.slice().sort((a,b)=>(b.rep-a.rep)||((b.sirImp?1:0)-(a.sirImp?1:0)));
    const gDone=sorted.filter(it=>CIE2_DONE[s.id+'_'+it.key]).length;
    const rows=sorted.map(it=>{
     serial++;
     const ck=s.id+'_'+it.key,done=!!CIE2_DONE[ck];
     const repCls=it.rep>=3?'r3':(it.rep===2?'r2':'');
-    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${esc(it.text)}<span class="imp-tag">IMP</span><span class="cie2-rep ${repCls}">${it.rep}×</span></p>${renderAnsBtns(it)}</div></div></article>`;
+    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${esc(it.text)}${it.sirImp?`<span class="imp-tag">Sir IMP</span>`:`<span class="imp-tag">IMP</span>`}${it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:""}</p>${renderAnsBtns(it)}</div></div></article>`;
    }).join('');
    return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">TOPIC ${ti}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${gDone}/${sorted.length} · ${sorted.length} Q</span></div><h3 style="margin:2px 0 4px;font:700 15px/1.25 var(--fd);color:var(--ink)">${esc(tname)}</h3><div class="list" style="--sc:${col}">${rows}</div></div>`;
   }).join('');
