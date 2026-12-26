@@ -1051,6 +1051,10 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .cie2-q .ans pre code,.ans.cie2-polish pre code{white-space:pre;background:none;border:0;padding:0;font:inherit}
 .ans.cie2-polish.is-code h4,.ans.cie2-polish.is-code h5{margin:14px 0 6px}
 .ans.cie2-polish.is-code h4:first-child,.ans.cie2-polish.is-code h5:first-child{margin-top:2px}
+.cie2-or-div[hidden],.cie2-skip-choice[hidden]{display:none!important}
+.cie2-skip-bar{max-width:1120px;margin:14px auto 4px;display:flex;justify-content:center}
+.cie2-skip-bar .b{font-size:12.5px;color:var(--mute);background:var(--surf);border:1px dashed var(--bd)}
+.cie2-skip-bar .b:hover,.cie2-skip-bar .b[aria-pressed="true"]{color:var(--ink);border-style:solid;border-color:var(--ink)}
 .tpd,.cie2-day-sec{max-width:1120px;margin-left:auto;margin-right:auto}
 .sched-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:8px 10px;border-radius:12px;border:1px solid var(--bd);background:var(--surf)}
 .sched-bar-l{font:700 11px/1 var(--fb);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-right:2px;white-space:nowrap}
@@ -7306,21 +7310,27 @@ function cie2View(){
   return `<details class="cie2-day-sec" data-sec-key="${esc(secKey)}"${open?' open':''}><summary><span class="cie2-day-h"><span class="cie2-day-title">${esc(title)}</span>${tagHtml}</span><span class="cie2-day-meta"><span>${esc(cntTxt)}</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body">${innerHtml}</div></details>`;
  };
  if(pat.mode==='paper'){
-  const allItemIds=pat.parts.flatMap(pt=>pt.choices.flatMap(ch=>ch.items.filter(it=>!it.empty).map(it=>it.id||(it.ids&&it.ids[0])||it.part)));
+  const showSkipped=!!st.chemShowSkipped;
+  const isChemSkip=(pi,ci)=>(s.id==='chem1'&&((pi===0&&ci===0)||(pi===1&&ci===1)));
+  let skippedCnt=0;
   const partsHtml=pat.parts.map((part,pi)=>{
    const chHtml=part.choices.map((ch,ci)=>{
-    const orDiv=ci>0?`<div style="text-align:center;margin:10px 0"><span style="display:inline-block;padding:2px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);font:700 11px/1.3 var(--fb);letter-spacing:.08em;color:var(--mute)">OR</span></div>`:'';
+    const skip=isChemSkip(pi,ci);
+    if(skip)skippedCnt++;
+    const orDiv=ci>0?`<div class="cie2-or-div"${(s.id==='chem1'&&!showSkipped)?' hidden':''} style="text-align:center;margin:10px 0"><span style="display:inline-block;padding:2px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);font:700 11px/1.3 var(--fb);letter-spacing:.08em;color:var(--mute)">OR</span></div>`:'';
     const rows=ch.items.map(it=>{
      if(it.empty)return `<div style="padding:10px 12px;border:1px dashed var(--bd);border-radius:10px;font-size:13px;color:var(--mute);margin-top:6px"><b>${esc(it.part)}</b> ${esc(it.empty)}</div>`;
      return `<article class="q" style="--sc:${col};margin-top:8px"><span class="qn">${esc(it.part)}</span><p class="qt">${esc(it.text)}</p>${renderAnsBtns(it)}</article>`;
     }).join('');
-    return `${orDiv}<section class="fx-grp" style="--sc:${col};margin-top:8px"><div class="fx-gh"><div><span class="fx-gt">${esc(ch.label)}</span></div></div><div class="list" style="--sc:${col}">${rows}</div></section>`;
+    return `${orDiv}<section class="fx-grp${skip?' cie2-skip-choice':''}"${(skip&&!showSkipped)?' hidden':''} style="--sc:${col};margin-top:8px"><div class="fx-gh"><div><span class="fx-gt">${esc(ch.label)}</span></div></div><div class="list" style="--sc:${col}">${rows}</div></section>`;
    }).join('');
-   const qCnt=part.choices.reduce((a,ch)=>a+ch.items.filter(it=>!it.empty).length,0);
+   const visChoices=part.choices.filter((_,ci)=>showSkipped||!isChemSkip(pi,ci));
+   const qCnt=visChoices.reduce((a,ch)=>a+ch.items.filter(it=>!it.empty).length,0);
    const meta=schedModMeta(s.id,pi,si);
    return wrapDaySec(s.id+'_p'+pi,part.heading,meta,qCnt+' items',chHtml);
   }).join('');
-  return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${partsHtml}`;
+  const skipBar=(s.id==='chem1'&&skippedCnt>0)?`<div class="cie2-skip-bar noprint"><button type="button" class="b" data-a="chemskip" aria-pressed="${showSkipped}">${showSkipped?`Hide skipped OR choices (${skippedCnt})`:`Show skipped OR choices (${skippedCnt})`}</button></div>`:'';
+  return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${partsHtml}${skipBar}`;
  }
  const isCprogSplit=(s.id==='cprog1');
  const coreItems=isCprogSplit?pat.modules.flatMap(m=>m.items.filter(it=>it.sirImp)):pat.modules.flatMap(m=>m.items);
@@ -7823,6 +7833,7 @@ document.addEventListener('click',e=>{
  else if(a==='home'){resetView();st.q='';st.hid=false}
  else if(a==='open'){const _si=getSchedInfo();st.tp='';st.hid=false;st.cie2=false;st.fixed=false;st.fxMod='';st.subj=v;st.mod=st.mk=st.as='';st.exam=_si.isSem1?'SEE':'';if(v==='maths1'&&!_si.isSem1)st.mod='1'}
  else if(a==='impf'){st.impOnly=(v==='1')}
+ else if(a==='chemskip'){st.chemShowSkipped=!st.chemShowSkipped}
  else if(a==='cie1tab'){st.cie2=false;st.fixed=false;st.subj=v;st.exam='CIE-1'}
  else if(a==='cie2open'){st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=true;st.fixed=false;st.fxMod='';st.mod=st.mk=st.as='';st.exam='CIE-2'}
  else if(a==='cie2'){st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=true;st.fixed=false;st.fxMod='';st.mod=st.mk=st.as='';st.exam='CIE-2'}
