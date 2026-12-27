@@ -1017,7 +1017,8 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .ans.cie2-polish sup{top:-.45em}
 .ans.cie2-polish sub{bottom:-.22em}
 .vec{position:relative;display:inline-block;padding-top:0.12em}
-.vec::before{content:"→";position:absolute;top:-0.58em;left:50%;transform:translateX(-50%);font-size:0.62em;line-height:1;font-weight:600;pointer-events:none}
+.vec::before{content:"→";position:absolute;top:-0.54em;left:50%;transform:translateX(-50%);font-size:0.62em;line-height:1;font-weight:600;pointer-events:none}
+.vec.vec-lo::before{top:-0.34em;font-size:0.56em}
 .ans.cie2-polish p{margin:0 0 8px;font:450 13.5px/1.6 var(--fb);color:var(--ink)}
 .ans.cie2-polish ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:5px}
 .ans.cie2-polish ul li{padding:5px 8px;border-radius:7px;font:450 13.5px/1.6 var(--fb);color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}
@@ -1553,7 +1554,7 @@ const DATA={
               {
                 "id": "maths1_m2_q8",
                 "topic": "Directional Derivatives",
-                "text": "Determine the directional derivative of φ = x²yz + 4xz² at (1, −2, −1) along a⃗ = 2î − ĵ − 2k̂.",
+                "text": "Determine the directional derivative of φ = x²yz + 4xz² at (1, −2, −1) along <span class=\"vec\">a</span> = 2î − ĵ − 2k̂.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1565,7 +1566,7 @@ const DATA={
               {
                 "id": "maths1_m2_q9",
                 "topic": "Directional Derivatives",
-                "text": "Determine the directional derivative of φ = 4xz³ − 3x²y²z at (2, −1, 2) along a⃗ = 2î − 3ĵ + 6k̂.",
+                "text": "Determine the directional derivative of φ = 4xz³ − 3x²y²z at (2, −1, 2) along <span class=\"vec\">a</span> = 2î − 3ĵ + 6k̂.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1601,7 +1602,7 @@ const DATA={
               {
                 "id": "maths1_m2_q15",
                 "topic": "Divergence, Curl & Vector Identities",
-                "text": "Determine div F⃗ and curl F⃗ where F⃗ = ∇(x³ + y³ + z³ − 3xyz).",
+                "text": "Determine div <span class=\"vec\">F</span> and curl <span class=\"vec\">F</span> where <span class=\"vec\">F</span> = ∇(x³ + y³ + z³ − 3xyz).",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1613,7 +1614,7 @@ const DATA={
               {
                 "id": "maths1_m2_q18",
                 "topic": "Divergence, Curl & Vector Identities",
-                "text": "If F⃗ = (x + y + 1)î + ĵ − (x + y)k̂, determine F⃗ · curl F⃗.",
+                "text": "If <span class=\"vec\">F</span> = (x + y + 1)î + ĵ − (x + y)k̂, determine <span class=\"vec\">F</span> · curl <span class=\"vec\">F</span>.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1625,7 +1626,7 @@ const DATA={
               {
                 "id": "maths1_m2_q25",
                 "topic": "Solenoidal, Irrotational & Scalar Potential",
-                "text": "Determine the constant a such that F⃗ = (axy − z³)î + (a − 2)x²ĵ + (1 − a)xz²k̂ is irrotational and hence compute scalar function φ such that F⃗ = ∇φ.",
+                "text": "Determine the constant a such that <span class=\"vec\">F</span> = (axy − z³)î + (a − 2)x²ĵ + (1 − a)xz²k̂ is irrotational and hence compute scalar function φ such that <span class=\"vec\">F</span> = ∇φ.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1679,7 +1680,7 @@ const DATA={
               {
                 "id": "maths1_m2_q6",
                 "topic": "Unit Normal & Angle Between Surfaces",
-                "text": "Determine the angle between normal to the surface xy = z² at the points (4, 1, 2) and (3, 3, −3).",
+                "text": "Determine the angle between normals to the surface xy = z² at the points (4, 1, 2) and (3, 3, −3).",
                 "marks": 6,
                 "examTarget": [
                   "CIE-2",
@@ -1689,7 +1690,7 @@ const DATA={
               {
                 "id": "maths1_m2_q7",
                 "topic": "Unit Normal & Angle Between Surfaces",
-                "text": "Determine the angle between normal to the surface x²yz = 1 at the points (−1, 1, 1) and (1, −1, −1).",
+                "text": "Determine the angle between normals to the surface x²yz = 1 at the points (−1, 1, 1) and (1, −1, −1).",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1699,7 +1700,7 @@ const DATA={
               {
                 "id": "maths1_m2_q10",
                 "topic": "Directional Derivatives",
-                "text": "Determine the directional derivative of φ = x²yz³ at (1, 1, 1) in the direction a⃗ = î + ĵ + 2k̂.",
+                "text": "Determine the directional derivative of φ = x²yz³ at (1, 1, 1) in the direction <span class=\"vec\">a</span> = î + ĵ + 2k̂.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1709,7 +1710,7 @@ const DATA={
               {
                 "id": "maths1_m2_q11",
                 "topic": "Directional Derivatives",
-                "text": "Determine the directional derivative of φ = xz/(x² + y²) at (1, −1, 1) along a⃗ = î − 2ĵ + k̂.",
+                "text": "Determine the directional derivative of φ = xz/(x² + y²) at (1, −1, 1) along <span class=\"vec\">a</span> = î − 2ĵ + k̂.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1719,7 +1720,7 @@ const DATA={
               {
                 "id": "maths1_m2_q12",
                 "topic": "Directional Derivatives",
-                "text": "Determine the directional derivative of φ = xy³ + yz³ at (2, −1, 1) along a⃗ = î + 2ĵ + k̂.",
+                "text": "Determine the directional derivative of φ = xy³ + yz³ at (2, −1, 1) along <span class=\"vec\">a</span> = î + 2ĵ + k̂.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1729,7 +1730,7 @@ const DATA={
               {
                 "id": "maths1_m2_q13",
                 "topic": "Divergence, Curl & Vector Identities",
-                "text": "Determine Divergence of F⃗ = x³zî + 10y³xĵ + 3z³yk̂.",
+                "text": "Determine Divergence of <span class=\"vec\">F</span> = x³zî + 10y³xĵ + 3z³yk̂.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1739,7 +1740,7 @@ const DATA={
               {
                 "id": "maths1_m2_q14",
                 "topic": "Divergence, Curl & Vector Identities",
-                "text": "Determine curl F⃗ given F⃗ = xyz²î + xy²zĵ + x²yzk̂.",
+                "text": "Determine curl <span class=\"vec\">F</span> given <span class=\"vec\">F</span> = xyz²î + xy²zĵ + x²yzk̂.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1749,7 +1750,7 @@ const DATA={
               {
                 "id": "maths1_m2_q16",
                 "topic": "Divergence, Curl & Vector Identities",
-                "text": "If F⃗ = ∇(xy³z²), determine the div F⃗ and curl F⃗ at (1, −1, 1).",
+                "text": "If <span class=\"vec\">F</span> = ∇(xy³z²), determine the div <span class=\"vec\">F</span> and curl <span class=\"vec\">F</span> at (1, −1, 1).",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1759,7 +1760,7 @@ const DATA={
               {
                 "id": "maths1_m2_q17",
                 "topic": "Divergence, Curl & Vector Identities",
-                "text": "If F⃗ = x²yî + y²zĵ + z²xk̂, determine curl(curl F⃗).",
+                "text": "If <span class=\"vec\">F</span> = x²yî + y²zĵ + z²xk̂, determine curl(curl <span class=\"vec\">F</span>).",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1769,7 +1770,7 @@ const DATA={
               {
                 "id": "maths1_m2_q19",
                 "topic": "Divergence, Curl & Vector Identities",
-                "text": "If F⃗ = (3x²y − z)î + (xz³ + y⁴)ĵ − 2x³z²k̂, determine ∇(∇ · F⃗).",
+                "text": "If <span class=\"vec\">F</span> = (3x²y − z)î + (xz³ + y⁴)ĵ − 2x³z²k̂, determine ∇(∇ · <span class=\"vec\">F</span>).",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1789,7 +1790,7 @@ const DATA={
               {
                 "id": "maths1_m2_q21",
                 "topic": "Solenoidal, Irrotational & Scalar Potential",
-                "text": "Show that F⃗ = (xî + yĵ)/(x² + y²) is both solenoidal and irrotational.",
+                "text": "Show that <span class=\"vec\">F</span> = (xî + yĵ)/(x² + y²) is both solenoidal and irrotational.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1799,7 +1800,7 @@ const DATA={
               {
                 "id": "maths1_m2_q22",
                 "topic": "Solenoidal, Irrotational & Scalar Potential",
-                "text": "Show that the vector field F⃗ = (x² − yz)î + (y² − zx)ĵ + (z² − xy)k̂ is irrotational.",
+                "text": "Show that the vector field <span class=\"vec\">F</span> = (x² − yz)î + (y² − zx)ĵ + (z² − xy)k̂ is irrotational.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1809,7 +1810,7 @@ const DATA={
               {
                 "id": "maths1_m2_q23",
                 "topic": "Solenoidal, Irrotational & Scalar Potential",
-                "text": "Show that the vector field F⃗ = (y + z)î + (z + x)ĵ + (x + y)k̂ is irrotational. Also determine the scalar function φ such that F⃗ = ∇φ.",
+                "text": "Show that the vector field <span class=\"vec\">F</span> = (y + z)î + (z + x)ĵ + (x + y)k̂ is irrotational. Also determine the scalar function φ such that <span class=\"vec\">F</span> = ∇φ.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1819,7 +1820,7 @@ const DATA={
               {
                 "id": "maths1_m2_q24",
                 "topic": "Solenoidal, Irrotational & Scalar Potential",
-                "text": "Determine the constants a, b, c such that F⃗ = (x + y + az)î + (bx + 2y − z)ĵ + (x + cy + 2z)k̂ is irrotational and hence compute φ such that F⃗ = ∇φ.",
+                "text": "Determine the constants a, b, c such that <span class=\"vec\">F</span> = (x + y + az)î + (bx + 2y − z)ĵ + (x + cy + 2z)k̂ is irrotational and hence compute φ such that <span class=\"vec\">F</span> = ∇φ.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1839,7 +1840,7 @@ const DATA={
               {
                 "id": "maths1_m2_q30",
                 "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-                "text": "Express the vector A⃗ = zî − 2xĵ + yk̂ in the cylindrical coordinate system.",
+                "text": "Express the vector <span class=\"vec\">A</span> = zî − 2xĵ + yk̂ in the cylindrical coordinate system.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1849,7 +1850,7 @@ const DATA={
               {
                 "id": "maths1_m2_q31",
                 "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-                "text": "Express the vector A⃗ = 2xî − 3y²ĵ + xzk̂ in the cylindrical coordinate system.",
+                "text": "Express the vector <span class=\"vec\">A</span> = 2xî − 3y²ĵ + xzk̂ in the cylindrical coordinate system.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1859,7 +1860,7 @@ const DATA={
               {
                 "id": "maths1_m2_q32",
                 "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-                "text": "Express the vector F⃗ = yî − zĵ + xk̂ in the spherical polar coordinate system.",
+                "text": "Express the vector <span class=\"vec\">F</span> = yî − zĵ + xk̂ in the spherical polar coordinate system.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -1869,7 +1870,7 @@ const DATA={
               {
                 "id": "maths1_m2_q33",
                 "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-                "text": "Express the vector F⃗ = xî + 2yĵ + yzk̂ in the spherical polar coordinate system.",
+                "text": "Express the vector <span class=\"vec\">F</span> = xî + 2yĵ + yzk̂ in the spherical polar coordinate system.",
                 "marks": 7,
                 "examTarget": [
                   "CIE-2",
@@ -3300,7 +3301,7 @@ const DATA={
               },
               {
                 "id": "chem1_q33",
-                "text": "In a polymer sample, 20% of molecules have molecular mass 15000g/mol, 35% molecules have molecular mass 25000g/mol, remaining have molecular mass 20000g/mol. Calculate the number average and weight average molecular weight of polymer and also PDI.",
+                "text": "In a polymer sample, 20% of molecules have molecular mass 15,000 g/mol, 35% molecules have molecular mass 25,000 g/mol, remaining have molecular mass 20,000 g/mol. Calculate the number average and weight average molecular weight of polymer and also PDI.",
                 "marks": null,
                 "examTarget": [
                   "SEE"
@@ -3333,7 +3334,7 @@ const DATA={
               },
               {
                 "id": "chem1_q36",
-                "text": "Calculate number average molecular mass and weight average molecular weight of a polymer is found to contain the following composition, 100 molecules of molecular mass 1000 g/mol, 250 molecules of molecular mass 10000 g/mol, 300 molecules of molecular mass 100000 g/mol.",
+                "text": "Calculate number average molecular mass and weight average molecular weight of a polymer found to contain the following composition, 100 molecules of molecular mass 1000 g/mol, 250 molecules of molecular mass 10000 g/mol, 300 molecules of molecular mass 100000 g/mol.",
                 "marks": null,
                 "examTarget": [
                   "SEE"
@@ -5832,7 +5833,7 @@ const DATA={
               },
               {
                 "id": "ai1_m5_q9",
-                "text": "Explain the reason behind tremendous growth of no-code AI tools.",
+                "text": "Explain the reason behind the tremendous growth of no-code AI tools.",
                 "marks": null,
                 "examTarget": [
                   "SEE"
@@ -6155,6 +6156,9 @@ function fmtQ(t){
  o=o.replace(/\b(d[a-z])\/(d[a-z])\b/g,(m,a,b)=>fr(a,b));
  o=o.replace(/\(([^()\u0001\u0002]+)\)\/\(([^()\u0001\u0002]+)\)/g,(m,a,b)=>fr(a,b));
  o=o.replace(/(^|[^\w>])([A-Za-z0-9]{1,3}[²³]?)\/([A-Za-z][²³]?)(?![\w<])/g,(m,p,a,b)=>p+fr(a,b));
+ o=o.replace(/&lt;span class=&quot;vec&quot;&gt;([A-Za-z0-9])&lt;\/span&gt;/g,(m,c)=>'<span class="vec'+(c>='a'&&c<='z'?' vec-lo':'')+'">'+c+'</span>');
+ o=o.replace(/([A-Za-z0-9])\u20d7/g,(m,c)=>'<span class="vec'+(c>='a'&&c<='z'?' vec-lo':'')+'">'+c+'</span>');
+ o=o.replace(/i\u0302/g,'î').replace(/j\u0302/g,'ĵ');
  return o.replace(/\u0001(\d+)\u0002/g,(m,i)=>F[+i]);
 }
 
@@ -6534,7 +6538,7 @@ const CIE2_PATTERNS={
          "SEE Q7(c) Count Basis",
          "SEE Q8(c) % Basis"
         ],
-        "text": "Numerical problems on polymer molecular weight (Mₙ, Mw and PDI) — all 4 official PYQs (IA-2 & SEE Jan/Feb-2026)."
+        "text": "Numerical problems on polymer molecular weight (M<sub>n</sub>, M<sub>w</sub> and PDI) — all 4 official PYQs (IA-2 & SEE Jan/Feb-2026)."
        }
       ]
      },
@@ -7369,7 +7373,7 @@ function cie2View(){
     const orDiv=ci>0?`<div class="cie2-or-div"${(s.id==='chem1'&&!showSkipped)?' hidden':''} style="text-align:center;margin:10px 0"><span style="display:inline-block;padding:2px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);font:700 11px/1.3 var(--fb);letter-spacing:.08em;color:var(--mute)">OR</span></div>`:'';
     const rows=ch.items.map(it=>{
      if(it.empty)return `<div style="padding:10px 12px;border:1px dashed var(--bd);border-radius:10px;font-size:13px;color:var(--mute);margin-top:6px"><b>${esc(it.part)}</b> ${esc(it.empty)}</div>`;
-     return `<article class="q" style="--sc:${col};margin-top:8px"><span class="qn">${esc(it.part)}</span><p class="qt">${esc(it.text)}</p>${renderAnsBtns(it)}</article>`;
+     return `<article class="q" style="--sc:${col};margin-top:8px"><span class="qn">${esc(it.part)}</span><p class="qt">${esc(it.text).replace(/&lt;(\/?sub)&gt;/g,'<$1>')}</p>${renderAnsBtns(it)}</article>`;
     }).join('');
     return `${orDiv}<section class="fx-grp${skip?' cie2-skip-choice':''}"${(skip&&!showSkipped)?' hidden':''} style="--sc:${col};margin-top:8px"><div class="fx-gh"><div><span class="fx-gt">${esc(ch.label)}</span></div></div><div class="list" style="--sc:${col}">${rows}</div></section>`;
    }).join('');
@@ -7406,7 +7410,7 @@ function cie2View(){
     serial++;
     const ck=s.id+'_'+it.key,done=!!CIE2_DONE[ck];
     const repCls=it.rep>=3?'r3':(it.rep===2?'r2':'');
-    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${esc(it.text)}${it.sirImp?`<span class="imp-tag">Sir IMP</span>`:`<span class="imp-tag">IMP</span>`}${it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:""}</p>${renderAnsBtns(it)}</div></div></article>`;
+    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${s.id==='maths1'?fmtQ(it.text):esc(it.text)}${it.sirImp?`<span class="imp-tag">Sir IMP</span>`:`<span class="imp-tag">IMP</span>`}${it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:""}</p>${renderAnsBtns(it)}</div></div></article>`;
    }).join('');
    return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">TOPIC ${ti}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${gDone}/${sorted.length} · ${sorted.length} Q</span></div><h3 style="margin:2px 0 4px;font:700 15px/1.25 var(--fd);color:var(--ink)">${esc(tname)}</h3><div class="list" style="--sc:${col}">${rows}</div></div>`;
   }).join('');
@@ -7428,7 +7432,7 @@ function cie2View(){
     serial++;
     const ck=s.id+'_'+it.key,done=!!CIE2_DONE[ck];
     const repCls=it.rep>=3?'r3':(it.rep===2?'r2':'');
-    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0"><span class="cie2-day-tag" style="margin-right:6px;padding:1px 7px;font-size:10.5px">${esc(modShort)}</span>${esc(it.text)}<span class="imp-tag">IMP</span>${it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:""}</p>${renderAnsBtns(it)}</div></div></article>`;
+    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0"><span class="cie2-day-tag" style="margin-right:6px;padding:1px 7px;font-size:10.5px">${esc(modShort)}</span>${s.id==='maths1'?fmtQ(it.text):esc(it.text)}<span class="imp-tag">IMP</span>${it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:""}</p>${renderAnsBtns(it)}</div></div></article>`;
    }).join('');
    return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">${esc(mLabel)}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${arr.length} Q</span></div><div class="list" style="--sc:${col}">${rows}</div></div>`;
   }).join('');
