@@ -8057,7 +8057,7 @@ function fsOverlay(o){
  let el=document.getElementById('fsov');
  if(!o){if(el)el.hidden=true;document.body.style.overflow='';return}
  if(!el){el=document.createElement('div');el.id='fsov';el.className='fsov';el.setAttribute('role','dialog');el.setAttribute('aria-label','Formula sheet');
-  el.innerHTML=`<div class="fsov-b"><div class="fsov-h"><div><b>Applied Mathematics I (BCSMAT111)</b><span>Topic-wise formula sheet</span></div><button type="button" class="b" data-fs="close">Close ✕</button></div><div class="fsov-c">${FSHEET.map(([t,f,h])=>`<section class="fm"><div class="fm-h"><b>${esc(t)}</b></div><div class="fm-s">Formulas</div><ul class="fm-f">${f.map(x=>`<li>${escVec(x)}</li>`).join('')}</ul><div class="fm-s">How to apply</div><ul>${h.map(x=>`<li>${escVec(x)}</li>`).join('')}</ul></section>`).join('')}</div></div>`;
+  el.innerHTML=`<div class="fsov-b"><div class="fsov-h"><div><b>Applied Mathematics I (BCSMAT111)</b><span>Topic-wise formula sheet</span></div><button type="button" class="b" data-fs="close">Close ✕</button></div><div class="fsov-c">${FSHEET.map(([t,f,h])=>`<section class="fm"><div class="fm-h"><b>${esc(t)}</b></div><div class="fm-s">Formulas</div><ul class="fm-f">${(f||[]).map(x=>`<li>${escVec(x)}</li>`).join('')}</ul>${h&&h.length?`<div class="fm-s">How to apply</div><ul>${h.map(x=>`<li>${escVec(x)}</li>`).join('')}</ul>`:''}</section>`).join('')}</div></div>`;
   document.body.appendChild(el)}
  el.hidden=false;document.body.style.overflow='hidden';el.querySelector('.fsov-c').scrollTop=0;
 }
