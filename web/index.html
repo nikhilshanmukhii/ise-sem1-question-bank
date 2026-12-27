@@ -6158,6 +6158,7 @@ Object.values(DATA).forEach(c=>c.subjects.forEach(sb=>{const T=M[sb.id];if(!T)re
 (function(){const len=id=>{const T=window.TYPED&&TYPED[String(id).split('~')[0]];return T?String(T).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().length:Infinity};
  Object.values(DATA).forEach(c=>c.subjects.forEach(s=>s.modules.forEach(m=>{if(m.moduleNo>2)return;
   if(s.id==='cprog1'&&m.moduleNo===1)return;
+  if(s.id==='maths1'&&m.moduleNo===2)return;
   const byTopic=(s.id==='maths1'&&m.moduleNo===1)||s.id==='ece1',to={};if(byTopic)m.questions.forEach(q=>{if(!(q.topic in to))to[q.topic]=Object.keys(to).length});
   m.questions=m.questions.map((q,i)=>[q,i]).sort((a,b)=>{if(byTopic&&to[a[0].topic]!==to[b[0].topic])return to[a[0].topic]-to[b[0].topic];const x=len(a[0].id),y=len(b[0].id);return x===y?a[1]-b[1]:x<y?-1:1}).map(z=>z[0])})))})();
 const EX=[['','All'],['CIE-1','CIE 1'],['CIE-2','CIE 2'],['SEE','SEE']];
