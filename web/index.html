@@ -7259,7 +7259,8 @@ function formatNumSteps(html,isCode){
 const CHEM_DIAG_TITLES={
  'chem_m4_led_diagram.webp':'Light Emitting Diode (LED) — Energy Band & p–n Junction',
  'chem_m4_oled_diagram.webp':'Organic Light Emitting Diode (OLED) — Layered Structure',
- 'chem_m4_qdssc_diagram.webp':'Quantum Dot Sensitized Solar Cell (QDSSC) — Structure'
+ 'chem_m4_qdssc_diagram.webp':'QDSSC — Construction & Working Diagram',
+ 'chem_m4_pani_diagram.webp':'Polyaniline (PANI) — Synthesis & Conduction Mechanism'
 };
 function diagTitleFor(src,alt){
  const s=String(src||'');
@@ -7272,8 +7273,11 @@ function diagTitleFor(src,alt){
 function diagCapFromImgTag(imTag){
  const sm=String(imTag||'').match(/src\s*=\s*["']([^"']+)["']/i);
  const am=String(imTag||'').match(/alt\s*=\s*["']([^"']*)["']/i);
- const title=diagTitleFor(sm?sm[1]:'',am?am[1]:'');
- return `<figcaption class="cie2-hd-cap"><b class="diag-title">${esc(title)}</b><span class="diag-sub">Click to zoom</span></figcaption>`;
+ const lm=String(imTag||'').match(/data-label\s*=\s*["']([^"']+)["']/i);
+ const nm=String(imTag||'').match(/data-note\s*=\s*["']([^"']+)["']/i);
+ const title=lm?lm[1]:diagTitleFor(sm?sm[1]:'',am?am[1]:'');
+ const note=nm?`<span class="diag-sub" style="color:var(--ink);opacity:.82">${esc(nm[1])}</span>`:'';
+ return `<figcaption class="cie2-hd-cap"><b class="diag-title">${esc(title)}</b>${note}<span class="diag-sub">Click to zoom</span></figcaption>`;
 }
 function addChemFigCaptions(html){
  return String(html||'').replace(/<figure\b([^>]*class="[^"]*\bdg\b[^"]*"[^>]*)>([\s\S]*?)<\/figure>/gi,(m,attrs,inner)=>{
@@ -7314,15 +7318,18 @@ function cie2BuildAnsCard(ids,subjId){
  const hasRealText=!!textBlocks.replace(/<h4[^>]*>.*?<\/h4>/i,'').replace(/<[^>]+>/g,'').trim();
  const trayId='dt_'+ids.join('_');
  const diagOpen=!!(st.cie2DiagOpen&&st.cie2DiagOpen[trayId]);
- const diagCards=imgs.map(im=>'<figure class="cie2-hd-card">'+im+(subjId==='chem1'?diagCapFromImgTag(im):'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption>')+'</figure>').join('');
+ const trayImgs=imgs.some(im=>/data-role=["']diagram["']/i.test(im))?imgs.filter(im=>/data-role=["']diagram["']/i.test(im)):imgs;
+ const hdImgsList=imgs.some(im=>/data-role=["']page["']/i.test(im))?imgs.filter(im=>/data-role=["']page["']/i.test(im)):imgs;
+ const diagCards=trayImgs.map(im=>'<figure class="cie2-hd-card">'+im+(subjId==='chem1'?diagCapFromImgTag(im):'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption>')+'</figure>').join('');
+ const hdCards=hdImgsList.map(im=>'<figure class="cie2-hd-card">'+im+(subjId==='chem1'?diagCapFromImgTag(im):'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption>')+'</figure>').join('');
  const isMathsM25=(subjId==='maths1');
- const diagLabel=isMathsM25?('Extracted Notes ('+imgs.length+')'):(imgs.length===1?'Diagram':'Diagrams ('+imgs.length+')');
+ const diagLabel=isMathsM25?('Extracted Notes ('+trayImgs.length+')'):(trayImgs.length===1?'Diagram':'Diagrams ('+trayImgs.length+')');
  const diagBtn=`<button type="button" class="diag-dot-btn noprint" data-diag="${esc(trayId)}" aria-expanded="${diagOpen}"><span class="diag-dot" aria-hidden="true"></span>${diagLabel}</button>`;
  const diagTray=`<div class="diag-tray" id="${esc(trayId)}"${diagOpen?'':' hidden'}>${diagCards}</div>`;
  const textContent=hasRealText
   ? `<div class="cie2-split-text">${textBlocks}</div>`
   : (textBlocks+'<p class="mute" style="margin:6px 0 0;font-size:12.5px">Scanned handwritten note — switch to <b>Original Notes (HD)</b> tab or click <b>Diagram</b> above to view full resolution.</p>');
- const hdBody=`<div class="cie2-hd-grid${imgs.length===2?' two':''}">${diagCards}</div>`;
+ const hdBody=`<div class="cie2-hd-grid${hdImgsList.length===2?' two':''}">${hdCards}</div>`;
  return `<div class="ans cie2-polish cie2-tab-ans${isCode?' is-code':''}" data-subj="${esc(subjId||'')}"><div class="ans-meta-strip"><span class="ans-meta-badge">Answer</span>${srcHtml}${exBtn}</div>${exPanel}<div class="cie2-atabs-row noprint"><div class="cie2-atabs" role="tablist" aria-label="Answer view mode"><button type="button" role="tab" class="${tab==='text'?'on':''}" data-atab="text" data-aid="${tabKey}" aria-selected="${tab==='text'}">Clean Text</button><button type="button" role="tab" class="${tab==='hd'?'on':''}" data-atab="hd" data-aid="${tabKey}" aria-selected="${tab==='hd'}">Original Notes (HD)</button></div>${diagBtn}</div>${diagTray}<div class="cie2-apane"${tab==='text'?'':' hidden'}>${textContent}</div><div class="cie2-apane"${tab==='hd'?'':' hidden'}>${hdBody}</div></div>`;
 }
 function cie2TabAnsHtml(id){
@@ -8287,8 +8294,10 @@ document.addEventListener('toggle',e=>{
     const src=im.currentSrc||im.src;
     box.querySelector('img').src=src;
     box.querySelector('img').alt=im.alt||'Full resolution preview';
+    const lbl=im.getAttribute('data-label');
+    const note=im.getAttribute('data-note');
     const cap=box.querySelector('#hdLbCap');
-    if(cap)cap.textContent=(typeof diagTitleFor==='function')?diagTitleFor(src,im.alt):(im.alt||'');
+    if(cap)cap.textContent=(lbl||((typeof diagTitleFor==='function')?diagTitleFor(src,im.alt):(im.alt||'')))+(note?(' — '+note):'');
     box.classList.add('open');
   });
 })();
