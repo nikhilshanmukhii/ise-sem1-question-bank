@@ -666,6 +666,7 @@ body:not(.nomv) .mkc .sl{min-width:0}
 
 .imp-tag{display:inline-flex;align-items:center;gap:4px;margin-left:7px;padding:2px 7px;border-radius:999px;background:rgba(220,38,38,.10);border:1px solid rgba(220,38,38,.32);color:#B91C1C;font:700 10.5px/1.2 var(--fb);letter-spacing:.03em;vertical-align:middle;white-space:nowrap}
 :root[data-theme=dark] .imp-tag{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.35);color:#FCA5A5}
+.rep2x-tag{display:inline-flex;align-items:center;margin-left:7px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--a2) 10%,var(--surf2));border:1px solid color-mix(in srgb,var(--a2) 32%,transparent);color:var(--foc);font:650 10.5px/1.2 var(--fb);white-space:nowrap;vertical-align:middle}
 .imp-tog{display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;background:var(--surf);border:1px solid var(--bd);box-sizing:border-box;vertical-align:middle}
 .imp-tog button{border:0;background:transparent;color:var(--mute);font:650 13px/1 var(--fb);height:32px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .imp-tog button.on{background:#B91C1C;color:#fff}
@@ -1543,30 +1544,6 @@ const DATA={
             ],
             "questions": [
               {
-                "id": "maths1_m2_q4",
-                "topic": "Unit Normal & Angle Between Surfaces",
-                "text": "Determine the angle between the surfaces x² + y² + z² = 9 and z = x² + y² − 3 at (2, −1, 2).",
-                "marks": 6,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ],
-                "imp": true,
-                "freq": 2
-              },
-              {
-                "id": "maths1_m2_q5",
-                "topic": "Unit Normal & Angle Between Surfaces",
-                "text": "Determine the angle between the surfaces x² + y² − z² = 4 and z = x² + y² − 13 at (2, 1, 2).",
-                "marks": 6,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ],
-                "imp": true,
-                "freq": 2
-              },
-              {
                 "id": "maths1_m2_q8",
                 "topic": "Directional Derivatives",
                 "text": "Determine the directional derivative of φ = x²yz + 4xz² at (1, −2, −1) along <span class=\"vec\">a</span> = 2î − ĵ − 2k̂.",
@@ -1576,7 +1553,8 @@ const DATA={
                   "SEE"
                 ],
                 "imp": true,
-                "freq": 2
+                "freq": 2,
+                "rep2x": true
               },
               {
                 "id": "maths1_m2_q9",
@@ -1588,129 +1566,8 @@ const DATA={
                   "SEE"
                 ],
                 "imp": true,
-                "freq": 2
-              },
-              {
-                "id": "maths1_m2_q26",
-                "topic": "Curvilinear Coordinate Theorems (4)",
-                "text": "Obtain the scale factors of the cylindrical coordinate system.",
-                "marks": 6,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ],
-                "imp": true,
-                "freq": 2
-              },
-              {
-                "id": "maths1_m2_q28",
-                "topic": "Curvilinear Coordinate Theorems (4)",
-                "text": "Show that the cylindrical coordinate system is orthogonal.",
-                "marks": 7,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ],
-                "imp": true,
-                "freq": 2
-              },
-              {
-                "id": "maths1_m2_q15",
-                "topic": "Divergence, Curl & Vector Identities",
-                "text": "Determine div <span class=\"vec\">F</span> and curl <span class=\"vec\">F</span> where <span class=\"vec\">F</span> = ∇(x³ + y³ + z³ − 3xyz).",
-                "marks": 7,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ],
-                "imp": true,
-                "freq": 1
-              },
-              {
-                "id": "maths1_m2_q18",
-                "topic": "Divergence, Curl & Vector Identities",
-                "text": "If <span class=\"vec\">F</span> = (x + y + 1)î + ĵ − (x + y)k̂, determine <span class=\"vec\">F</span> · curl <span class=\"vec\">F</span>.",
-                "marks": 7,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ],
-                "imp": true,
-                "freq": 1
-              },
-              {
-                "id": "maths1_m2_q25",
-                "topic": "Solenoidal, Irrotational & Scalar Potential",
-                "text": "Determine the constant a such that <span class=\"vec\">F</span> = (axy − z³)î + (a − 2)x²ĵ + (1 − a)xz²k̂ is irrotational and hence compute scalar function φ such that <span class=\"vec\">F</span> = ∇φ.",
-                "marks": 7,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ],
-                "imp": true,
-                "freq": 1
-              },
-              {
-                "id": "maths1_m2_q27",
-                "topic": "Curvilinear Coordinate Theorems (4)",
-                "text": "Obtain the scale factors of the spherical coordinate system.",
-                "marks": 6,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ],
-                "imp": true,
-                "freq": 1
-              },
-              {
-                "id": "maths1_m2_q1",
-                "topic": "Unit Normal & Angle Between Surfaces",
-                "text": "Determine the unit vector normal to the surface x²y + 2xz = 4 at (2, −2, 3).",
-                "marks": 6,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m2_q2",
-                "topic": "Unit Normal & Angle Between Surfaces",
-                "text": "Determine the unit vector normal to the surface xy³z² = 4 at (−1, −1, 2).",
-                "marks": 6,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m2_q3",
-                "topic": "Unit Normal & Angle Between Surfaces",
-                "text": "Determine the unit vector normal to the surface x²y − 2xz + 2y²z⁴ = 10 at (2, 1, −1).",
-                "marks": 6,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m2_q6",
-                "topic": "Unit Normal & Angle Between Surfaces",
-                "text": "Determine the angle between normals to the surface xy = z² at the points (4, 1, 2) and (3, 3, −3).",
-                "marks": 6,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m2_q7",
-                "topic": "Unit Normal & Angle Between Surfaces",
-                "text": "Determine the angle between normals to the surface x²yz = 1 at the points (−1, 1, 1) and (1, −1, −1).",
-                "marks": 7,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ]
+                "freq": 2,
+                "rep2x": true
               },
               {
                 "id": "maths1_m2_q10",
@@ -1741,6 +1598,166 @@ const DATA={
                   "CIE-2",
                   "SEE"
                 ]
+              },
+              {
+                "id": "maths1_m2_q4",
+                "topic": "Angle Between Surfaces / Normals",
+                "text": "Determine the angle between the surfaces x² + y² + z² = 9 and z = x² + y² − 3 at (2, −1, 2).",
+                "marks": 6,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 2,
+                "rep2x": true
+              },
+              {
+                "id": "maths1_m2_q5",
+                "topic": "Angle Between Surfaces / Normals",
+                "text": "Determine the angle between the surfaces x² + y² − z² = 4 and z = x² + y² − 13 at (2, 1, 2).",
+                "marks": 6,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 2,
+                "rep2x": true
+              },
+              {
+                "id": "maths1_m2_q6",
+                "topic": "Angle Between Surfaces / Normals",
+                "text": "Determine the angle between normals to the surface xy = z² at the points (4, 1, 2) and (3, 3, −3).",
+                "marks": 6,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m2_q7",
+                "topic": "Angle Between Surfaces / Normals",
+                "text": "Determine the angle between normals to the surface x²yz = 1 at the points (−1, 1, 1) and (1, −1, −1).",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m2_q26",
+                "topic": "Curvilinear Coordinate Theorems (4)",
+                "text": "Obtain the scale factors of the cylindrical coordinate system.",
+                "marks": 6,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 2,
+                "rep2x": true
+              },
+              {
+                "id": "maths1_m2_q28",
+                "topic": "Curvilinear Coordinate Theorems (4)",
+                "text": "Show that the cylindrical coordinate system is orthogonal.",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 2,
+                "rep2x": true
+              },
+              {
+                "id": "maths1_m2_q27",
+                "topic": "Curvilinear Coordinate Theorems (4)",
+                "text": "Obtain the scale factors of the spherical coordinate system.",
+                "marks": 6,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 1
+              },
+              {
+                "id": "maths1_m2_q29",
+                "topic": "Curvilinear Coordinate Theorems (4)",
+                "text": "Show that the spherical coordinate system is orthogonal.",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 1
+              },
+              {
+                "id": "maths1_m2_q30",
+                "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
+                "text": "Express the vector <span class=\"vec\">A</span> = zî − 2xĵ + yk̂ in the cylindrical coordinate system.",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m2_q31",
+                "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
+                "text": "Express the vector <span class=\"vec\">A</span> = 2xî − 3y²ĵ + xzk̂ in the cylindrical coordinate system.",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m2_q32",
+                "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
+                "text": "Express the vector <span class=\"vec\">F</span> = yî − zĵ + xk̂ in the spherical polar coordinate system.",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m2_q33",
+                "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
+                "text": "Express the vector <span class=\"vec\">F</span> = xî + 2yĵ + yzk̂ in the spherical polar coordinate system.",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m2_q15",
+                "topic": "Divergence, Curl & Vector Identities",
+                "text": "Determine div <span class=\"vec\">F</span> and curl <span class=\"vec\">F</span> where <span class=\"vec\">F</span> = ∇(x³ + y³ + z³ − 3xyz).",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 1
+              },
+              {
+                "id": "maths1_m2_q18",
+                "topic": "Divergence, Curl & Vector Identities",
+                "text": "If <span class=\"vec\">F</span> = (x + y + 1)î + ĵ − (x + y)k̂, determine <span class=\"vec\">F</span> · curl <span class=\"vec\">F</span>.",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 1
               },
               {
                 "id": "maths1_m2_q13",
@@ -1803,6 +1820,18 @@ const DATA={
                 ]
               },
               {
+                "id": "maths1_m2_q25",
+                "topic": "Solenoidal, Irrotational & Scalar Potential",
+                "text": "Determine the constant a such that <span class=\"vec\">F</span> = (axy − z³)î + (a − 2)x²ĵ + (1 − a)xz²k̂ is irrotational and hence compute scalar function φ such that <span class=\"vec\">F</span> = ∇φ.",
+                "marks": 7,
+                "examTarget": [
+                  "CIE-2",
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 1
+              },
+              {
                 "id": "maths1_m2_q21",
                 "topic": "Solenoidal, Irrotational & Scalar Potential",
                 "text": "Show that <span class=\"vec\">F</span> = (xî + yĵ)/(x² + y²) is both solenoidal and irrotational.",
@@ -1843,52 +1872,30 @@ const DATA={
                 ]
               },
               {
-                "id": "maths1_m2_q29",
-                "topic": "Curvilinear Coordinate Theorems (4)",
-                "text": "Show that the spherical coordinate system is orthogonal.",
-                "marks": 7,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ],
-                "imp": true,
-                "freq": 1
-              },
-              {
-                "id": "maths1_m2_q30",
-                "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-                "text": "Express the vector <span class=\"vec\">A</span> = zî − 2xĵ + yk̂ in the cylindrical coordinate system.",
-                "marks": 7,
+                "id": "maths1_m2_q1",
+                "topic": "Unit Normal Vectors",
+                "text": "Determine the unit vector normal to the surface x²y + 2xz = 4 at (2, −2, 3).",
+                "marks": 6,
                 "examTarget": [
                   "CIE-2",
                   "SEE"
                 ]
               },
               {
-                "id": "maths1_m2_q31",
-                "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-                "text": "Express the vector <span class=\"vec\">A</span> = 2xî − 3y²ĵ + xzk̂ in the cylindrical coordinate system.",
-                "marks": 7,
+                "id": "maths1_m2_q2",
+                "topic": "Unit Normal Vectors",
+                "text": "Determine the unit vector normal to the surface xy³z² = 4 at (−1, −1, 2).",
+                "marks": 6,
                 "examTarget": [
                   "CIE-2",
                   "SEE"
                 ]
               },
               {
-                "id": "maths1_m2_q32",
-                "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-                "text": "Express the vector <span class=\"vec\">F</span> = yî − zĵ + xk̂ in the spherical polar coordinate system.",
-                "marks": 7,
-                "examTarget": [
-                  "CIE-2",
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m2_q33",
-                "topic": "Curvilinear Coordinates (Cylindrical & Spherical)",
-                "text": "Express the vector <span class=\"vec\">F</span> = xî + 2yĵ + yzk̂ in the spherical polar coordinate system.",
-                "marks": 7,
+                "id": "maths1_m2_q3",
+                "topic": "Unit Normal Vectors",
+                "text": "Determine the unit vector normal to the surface x²y − 2xz + 2y²z⁴ = 10 at (2, 1, −1).",
+                "marks": 6,
                 "examTarget": [
                   "CIE-2",
                   "SEE"
@@ -2564,6 +2571,63 @@ const DATA={
             ],
             "questions": [
               {
+                "id": "maths1_m5_q22",
+                "topic": "Moore–Penrose Pseudoinverse",
+                "text": "Determine A⁺ where A = [[1, 1], [0, 1], [−1, 1]] by using the Moore–Penrose pseudoinverse.",
+                "marks": 6,
+                "examTarget": [
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 2
+              },
+              {
+                "id": "maths1_m5_q21",
+                "topic": "Moore–Penrose Pseudoinverse",
+                "text": "Determine A⁺ where A = [[2, 3], [3, 5], [−2, −4]] by using the Moore–Penrose pseudoinverse.",
+                "marks": 6,
+                "examTarget": [
+                  "SEE"
+                ],
+                "rep2x": true
+              },
+              {
+                "id": "maths1_m5_q23",
+                "topic": "Moore–Penrose Pseudoinverse",
+                "text": "Determine A⁺ where A = [[1, 1], [0, 1], [1, 0], [1, 1]] by using the Moore–Penrose pseudoinverse.",
+                "marks": 6,
+                "examTarget": [
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m5_q24",
+                "topic": "Moore–Penrose Pseudoinverse",
+                "text": "Determine A⁺ where A = [[1, 2], [2, 1], [1, −1]] by using the Moore–Penrose pseudoinverse.",
+                "marks": 6,
+                "examTarget": [
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m5_q25",
+                "topic": "Moore–Penrose Pseudoinverse",
+                "text": "Determine A⁺ where A = [[1, 2], [2, 4]] by using the Moore–Penrose pseudoinverse.",
+                "marks": 8,
+                "examTarget": [
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m5_q26",
+                "topic": "Moore–Penrose Pseudoinverse",
+                "text": "Determine A⁺ where A = [[1, −1], [−1, 1]] by using the Moore–Penrose pseudoinverse.",
+                "marks": 8,
+                "examTarget": [
+                  "SEE"
+                ]
+              },
+              {
                 "id": "maths1_m5_q7",
                 "topic": "Rayleigh’s Power Method",
                 "text": "Compute the largest eigenvalue and corresponding eigenvector of [[25, 1, 2], [1, 3, 0], [2, 0, −4]] using Rayleigh’s power method with initial vector [1, 0, 0]ᵀ.",
@@ -2572,7 +2636,85 @@ const DATA={
                   "SEE"
                 ],
                 "imp": true,
-                "freq": 2
+                "freq": 2,
+                "rep2x": true
+              },
+              {
+                "id": "maths1_m5_q8",
+                "topic": "Rayleigh’s Power Method",
+                "text": "Compute the largest eigenvalue and corresponding eigenvector of [[6, −2, 2], [−2, 3, −1], [2, −1, 3]] using Rayleigh’s power method with initial vector [1, 0, 0]ᵀ.",
+                "marks": 7,
+                "examTarget": [
+                  "SEE"
+                ],
+                "rep2x": true
+              },
+              {
+                "id": "maths1_m5_q9",
+                "topic": "Rayleigh’s Power Method",
+                "text": "Compute the largest eigenvalue and corresponding eigenvector of [[2, −1, 0], [−1, 2, −1], [0, −1, 2]] using Rayleigh’s power method with initial vector [1, 1, 1]ᵀ.",
+                "marks": 7,
+                "examTarget": [
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m5_q10",
+                "topic": "Rayleigh’s Power Method",
+                "text": "Compute the largest eigenvalue and corresponding eigenvector of [[2, 0, 1], [0, 2, 0], [1, 0, 2]] using Rayleigh’s power method with initial vector [1, 0, 0]ᵀ.",
+                "marks": 7,
+                "examTarget": [
+                  "SEE"
+                ],
+                "rep2x": true
+              },
+              {
+                "id": "maths1_m5_q11",
+                "topic": "Rayleigh’s Power Method",
+                "text": "Compute the largest eigenvalue and corresponding eigenvector of [[4, 1, −1], [2, 3, −1], [−2, 1, 5]] using Rayleigh’s power method with initial vector [1, 0.8, −0.8]ᵀ.",
+                "marks": 7,
+                "examTarget": [
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m5_q18",
+                "topic": "Cayley–Hamilton Theorem",
+                "text": "Verify Cayley–Hamilton theorem for the matrix A = [[1, 0, 2], [0, 2, 1], [2, 0, 3]] and determine A⁻¹.",
+                "marks": 8,
+                "examTarget": [
+                  "SEE"
+                ],
+                "imp": true,
+                "freq": 2,
+                "rep2x": true
+              },
+              {
+                "id": "maths1_m5_q17",
+                "topic": "Cayley–Hamilton Theorem",
+                "text": "Verify Cayley–Hamilton theorem for the matrix A = [[3, 1, 1], [−1, 5, −1], [1, −1, 3]] and determine A⁻¹.",
+                "marks": 8,
+                "examTarget": [
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m5_q19",
+                "topic": "Cayley–Hamilton Theorem",
+                "text": "Determine A³ and A⁻¹ by using Cayley–Hamilton theorem where A = [[2, 4], [1, 1]].",
+                "marks": 8,
+                "examTarget": [
+                  "SEE"
+                ]
+              },
+              {
+                "id": "maths1_m5_q20",
+                "topic": "Cayley–Hamilton Theorem",
+                "text": "Determine A⁸ and A⁻¹ by using Cayley–Hamilton theorem where A = [[1, 2], [2, −1]].",
+                "marks": 8,
+                "examTarget": [
+                  "SEE"
+                ]
               },
               {
                 "id": "maths1_m5_q12",
@@ -2583,7 +2725,8 @@ const DATA={
                   "SEE"
                 ],
                 "imp": true,
-                "freq": 2
+                "freq": 2,
+                "rep2x": true
               },
               {
                 "id": "maths1_m5_q14b",
@@ -2609,26 +2752,31 @@ const DATA={
                 "freq": 2
               },
               {
-                "id": "maths1_m5_q18",
-                "topic": "Cayley–Hamilton Theorem",
-                "text": "Verify Cayley–Hamilton theorem for the matrix A = [[1, 0, 2], [0, 2, 1], [2, 0, 3]] and determine A⁻¹.",
+                "id": "maths1_m5_q13",
+                "topic": "Diagonalization of Matrices",
+                "text": "Diagonalize the matrix A = [[1, −2], [−5, 4]].",
                 "marks": 8,
                 "examTarget": [
                   "SEE"
-                ],
-                "imp": true,
-                "freq": 2
+                ]
               },
               {
-                "id": "maths1_m5_q22",
-                "topic": "Moore–Penrose Pseudoinverse",
-                "text": "Determine A⁺ where A = [[1, 1], [0, 1], [−1, 1]] by using the Moore–Penrose pseudoinverse.",
-                "marks": 6,
+                "id": "maths1_m5_q15",
+                "topic": "Diagonalization of Matrices",
+                "text": "Diagonalize the matrix A = [[4, 3], [2, 9]].",
+                "marks": 8,
                 "examTarget": [
                   "SEE"
-                ],
-                "imp": true,
-                "freq": 2
+                ]
+              },
+              {
+                "id": "maths1_m5_q16",
+                "topic": "Diagonalization of Matrices",
+                "text": "Diagonalize the matrix A = [[−1, 3], [−2, 4]] and hence determine A⁴.",
+                "marks": 8,
+                "examTarget": [
+                  "SEE"
+                ]
               },
               {
                 "id": "maths1_m5_q3",
@@ -2682,141 +2830,6 @@ const DATA={
                 "topic": "Eigenvalues & Eigenvectors",
                 "text": "Determine all eigenvalues and corresponding eigenvectors of the matrix [[2, 1, 1], [0, 1, 0], [1, 1, 2]].",
                 "marks": 7,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q8",
-                "topic": "Rayleigh’s Power Method",
-                "text": "Compute the largest eigenvalue and corresponding eigenvector of [[6, −2, 2], [−2, 3, −1], [2, −1, 3]] using Rayleigh’s power method with initial vector [1, 0, 0]ᵀ.",
-                "marks": 7,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q9",
-                "topic": "Rayleigh’s Power Method",
-                "text": "Compute the largest eigenvalue and corresponding eigenvector of [[2, −1, 0], [−1, 2, −1], [0, −1, 2]] using Rayleigh’s power method with initial vector [1, 1, 1]ᵀ.",
-                "marks": 7,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q10",
-                "topic": "Rayleigh’s Power Method",
-                "text": "Compute the largest eigenvalue and corresponding eigenvector of [[2, 0, 1], [0, 2, 0], [1, 0, 2]] using Rayleigh’s power method with initial vector [1, 0, 0]ᵀ.",
-                "marks": 7,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q11",
-                "topic": "Rayleigh’s Power Method",
-                "text": "Compute the largest eigenvalue and corresponding eigenvector of [[4, 1, −1], [2, 3, −1], [−2, 1, 5]] using Rayleigh’s power method with initial vector [1, 0.8, −0.8]ᵀ.",
-                "marks": 7,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q13",
-                "topic": "Diagonalization of Matrices",
-                "text": "Diagonalize the matrix A = [[1, −2], [−5, 4]].",
-                "marks": 8,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q15",
-                "topic": "Diagonalization of Matrices",
-                "text": "Diagonalize the matrix A = [[4, 3], [2, 9]].",
-                "marks": 8,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q16",
-                "topic": "Diagonalization of Matrices",
-                "text": "Diagonalize the matrix A = [[−1, 3], [−2, 4]] and hence determine A⁴.",
-                "marks": 8,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q17",
-                "topic": "Cayley–Hamilton Theorem",
-                "text": "Verify Cayley–Hamilton theorem for the matrix A = [[3, 1, 1], [−1, 5, −1], [1, −1, 3]] and determine A⁻¹.",
-                "marks": 8,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q19",
-                "topic": "Cayley–Hamilton Theorem",
-                "text": "Determine A³ and A⁻¹ by using Cayley–Hamilton theorem where A = [[2, 4], [1, 1]].",
-                "marks": 8,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q20",
-                "topic": "Cayley–Hamilton Theorem",
-                "text": "Determine A⁸ and A⁻¹ by using Cayley–Hamilton theorem where A = [[1, 2], [2, −1]].",
-                "marks": 8,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q21",
-                "topic": "Moore–Penrose Pseudoinverse",
-                "text": "Determine A⁺ where A = [[2, 3], [3, 5], [−2, −4]] by using the Moore–Penrose pseudoinverse.",
-                "marks": 6,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q23",
-                "topic": "Moore–Penrose Pseudoinverse",
-                "text": "Determine A⁺ where A = [[1, 1], [0, 1], [1, 0], [1, 1]] by using the Moore–Penrose pseudoinverse.",
-                "marks": 6,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q24",
-                "topic": "Moore–Penrose Pseudoinverse",
-                "text": "Determine A⁺ where A = [[1, 2], [2, 1], [1, −1]] by using the Moore–Penrose pseudoinverse.",
-                "marks": 6,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q25",
-                "topic": "Moore–Penrose Pseudoinverse",
-                "text": "Determine A⁺ where A = [[1, 2], [2, 4]] by using the Moore–Penrose pseudoinverse.",
-                "marks": 8,
-                "examTarget": [
-                  "SEE"
-                ]
-              },
-              {
-                "id": "maths1_m5_q26",
-                "topic": "Moore–Penrose Pseudoinverse",
-                "text": "Determine A⁺ where A = [[1, −1], [−1, 1]] by using the Moore–Penrose pseudoinverse.",
-                "marks": 8,
                 "examTarget": [
                   "SEE"
                 ]
@@ -7289,7 +7302,7 @@ const CIE2_PATTERNS={
  }
 };
 function impToggleBtn(s){if(!s||!["maths1","cprog1","ai1","ece1"].includes(s.id))return "";return `<span class="imp-tog" role="group" aria-label="Filter important"><button type="button" class="${st.impOnly?"":"on"}" data-a="impf" data-v="0" aria-pressed="${!st.impOnly}">All</button><button type="button" class="${st.impOnly?"on":""}" data-a="impf" data-v="1" aria-pressed="${!!st.impOnly}">IMP Only</button></span>`}
-function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";if(!x||!x.imp)return pyq;return `<span class="imp-tag">IMP</span><span class="cie2-rep ${x.freq>=3?"r3":(x.freq===2?"r2":"")}">${x.freq}×</span>`+pyq}
+function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const r2=(x&&x.rep2x)?`<span class="rep2x-tag">2× Repeated</span>`:"";if(!x||!x.imp)return r2+pyq;return `<span class="imp-tag">IMP</span><span class="cie2-rep ${x.freq>=3?"r3":(x.freq===2?"r2":"")}">${x.freq}×</span>`+r2+pyq}
 function cie2Btn(s){
  if(!s||!CIE2_PATTERNS[s.id])return '';
  return `<span class="cie-tog" role="group" aria-label="Exam mode"><button type="button" class="${st.cie2?'':'on'}" data-a="cie1tab" data-v="${s.id}" aria-pressed="${!st.cie2}">CIE-1</button><button type="button" class="${st.cie2?'on':''}" data-a="cie2" data-v="${s.id}" aria-pressed="${!!st.cie2}">CIE-2</button></span>`;
