@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>1st Year ISE Question Bank &amp; Syllabus Portal</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230B1220%27/%3E%3Ctext x=%2732%27 y=%2741%27 text-anchor=%27middle%27 font-family=%27system-ui,sans-serif%27 font-weight=%27800%27 font-size=%2724%27 fill=%27%23F5C04A%27%3EISE%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#6658D3">
 <style>
 :root{--bg:#F5F6FA;--surf:#fff;--solid:#fff;--surf2:#EDEFF6;--ink:#0B1220;--mute:#5C677E;--bd:rgba(11,18,32,.11);--glass:rgba(255,255,255,.8);--gold:#F5C04A;--goldt:#1A1405;--grid:rgba(11,18,32,.055);--sh:0 1px 2px rgba(11,18,32,.05),0 20px 40px -26px rgba(11,18,32,.3);--foc:#2D4FD6;--fd:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--fb:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color-scheme:light}
 :root[data-theme=dark]{--bg:#070B14;--surf:rgba(255,255,255,.05);--solid:#0F1626;--surf2:rgba(255,255,255,.09);--ink:#EAF0FF;--mute:#8F9BBB;--bd:rgba(255,255,255,.1);--glass:rgba(12,18,31,.74);--grid:rgba(255,255,255,.05);--sh:0 28px 50px -30px #000;--foc:#F5C04A;color-scheme:dark}
@@ -127,7 +131,8 @@ body::before{background:radial-gradient(40vmax 40vmax at 12% -5%,color-mix(in sr
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--grid) 1px,transparent 1.2px);background-size:26px 26px;-webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
 @keyframes aur{to{transform:translate3d(-2%,3%,0) scale(1.08)}}
 .top{top:12px;max-width:1040px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6)}
-.logo{background:var(--acc);color:#fff;border-radius:12px;box-shadow:0 6px 20px -4px var(--a1)}
+.logo{background:var(--acc);color:#fff;border-radius:12px;box-shadow:0 6px 20px -4px var(--a1);position:relative;padding-bottom:2px;font-weight:800;letter-spacing:-.02em}
+.logo::after{content:"";position:absolute;left:7px;right:7px;bottom:5px;height:2px;border-radius:2px;background:#F5C04A}
 .b{border-radius:999px}
 .b.p{background:var(--acc);color:#fff;box-shadow:0 8px 24px -8px var(--a1)}
 .b.p:hover{filter:brightness(1.12);transform:translateY(-1px)}
@@ -1192,7 +1197,7 @@ body:not(.nomv) .mkc .sl{min-width:0}
 <body>
 <header class="top">
  <div class="in">
-  <button id="bk" class="b" data-a="home" hidden aria-label="Back to all subjects">← Back</button><button class="ttl" data-a="home"><span class="logo" aria-hidden="true">ISE</span><span class="tt">ISE Question Bank</span></button>
+  <button id="bk" class="b" data-a="home" hidden aria-label="Back to all subjects">← Back</button><button class="ttl" data-a="home"><span class="logo" aria-hidden="true">QB</span><span class="tt">ISE Question Bank</span></button>
   
  </div>
 </header>
