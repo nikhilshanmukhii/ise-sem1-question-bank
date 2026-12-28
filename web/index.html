@@ -7434,17 +7434,50 @@ const CIE2_PATTERNS={
  },
  "ece1": {
   "title": "Basic ECE · CIE-2 Priority Sheet",
-  "subtitle": "Module 3 (Top 3) · Module 4 (Top 5) · Module 5 (Top 5)",
+  "subtitle": "Module 3 (3 Fixed — Modulation & Propagation) · Module 4 (Top 5) · Module 5 (Top 5)",
   "preserveOrder": true,
   "modules": [
    {
-    "heading": "Module 3: Communication Systems & Modulation (Top 3)",
+    "heading": "Module 3: Modulation & Radio Wave Propagation (3 Fixed)",
     "shortLabel": "M3",
     "items": [
      {
-      "key": "e3_1",
+      "key": "e3_3",
       "core": true,
-      "topic": "Top 3 Questions",
+      "marks": 6,
+      "topic": "Modulation & Radio Wave Propagation",
+      "rep": 2,
+      "ids": [
+       "ece1_m3_q5"
+      ],
+      "text": "Define modulation. Explain Amplitude Modulation (AM), Frequency Modulation (FM), and Phase Modulation (PM)."
+     },
+     {
+      "key": "e3_4",
+      "core": true,
+      "marks": 6,
+      "topic": "Modulation & Radio Wave Propagation",
+      "rep": 2,
+      "ids": [
+       "ece1_m3_q7"
+      ],
+      "text": "Explain digital modulation schemes: ASK, PSK, and FSK with waveforms and equations."
+     },
+     {
+      "key": "e3_5",
+      "core": true,
+      "marks": 6,
+      "topic": "Modulation & Radio Wave Propagation",
+      "rep": 1,
+      "ids": [
+       "ece1_m3_q6"
+      ],
+      "text": "Explain radio wave propagation and its modes (Ground wave, Space/Tropospheric wave, and Sky wave propagation)."
+     },
+     {
+      "key": "e3_1",
+      "core": false,
+      "topic": "Remaining M3 Questions",
       "rep": 3,
       "ids": [
        "ece1_m3_q1",
@@ -7454,8 +7487,8 @@ const CIE2_PATTERNS={
      },
      {
       "key": "e3_2",
-      "core": true,
-      "topic": "Top 3 Questions",
+      "core": false,
+      "topic": "Remaining M3 Questions",
       "rep": 3,
       "ids": [
        "ece1_m3_q2"
@@ -7463,39 +7496,9 @@ const CIE2_PATTERNS={
       "text": "Explain the Types of Communication Systems."
      },
      {
-      "key": "e3_3",
-      "core": true,
-      "topic": "Top 3 Questions",
-      "rep": 2,
-      "ids": [
-       "ece1_m3_q5"
-      ],
-      "text": "Explain Amplitude Modulation (AM) and Frequency Modulation (FM) with necessary diagrams."
-     },
-     {
-      "key": "e3_4",
-      "core": false,
-      "topic": "Other M3 Questions",
-      "rep": 2,
-      "ids": [
-       "ece1_m3_q7"
-      ],
-      "text": "With neat waveforms, explain digital modulation schemes: FSK, PSK, and ASK."
-     },
-     {
-      "key": "e3_5",
-      "core": false,
-      "topic": "Other M3 Questions",
-      "rep": 1,
-      "ids": [
-       "ece1_m3_q6"
-      ],
-      "text": "With a neat diagram, explain the concept of radio wave propagation (and modes)."
-     },
-     {
       "key": "e3_6",
       "core": false,
-      "topic": "Other M3 Questions",
+      "topic": "Remaining M3 Questions",
       "rep": 1,
       "ids": [
        "ece1_m3_q4"
@@ -7563,7 +7566,7 @@ const CIE2_PATTERNS={
      {
       "key": "e4_5",
       "core": false,
-      "topic": "Other M4 Questions",
+      "topic": "Remaining M4 Questions",
       "rep": 1,
       "ids": [
        "ece1_m4_q8"
@@ -7573,7 +7576,7 @@ const CIE2_PATTERNS={
      {
       "key": "e4_6",
       "core": false,
-      "topic": "Other M4 Questions",
+      "topic": "Remaining M4 Questions",
       "rep": 1,
       "ids": [
        "ece1_m4_q1",
@@ -7640,7 +7643,7 @@ const CIE2_PATTERNS={
      {
       "key": "e5_6",
       "core": false,
-      "topic": "Other M5 Questions",
+      "topic": "Remaining M5 Questions",
       "rep": 1,
       "ids": [
        "ece1_m5_q5"
@@ -7873,8 +7876,19 @@ function cie2View(){
   serial++;
   const ck=s.id+'_'+it.key,done=!!CIE2_DONE[ck];
   const repCls=it.rep>=3?'r3':(it.rep===2?'r2':'');
-  const repPill=isCoreSplit&&it.rep>=2?`<span class="rep2x-tag${it.rep>=3?' rep3x-tag':''}">${it.rep}× Repeated</span>`:(it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:'');
-  const impPill=isCoreSplit?(it.rep>=2?'':`<span class="imp-tag">1×</span>`):(it.sirImp?`<span class="imp-tag">Sir IMP</span>`:`<span class="imp-tag">IMP</span>`);
+  if(isCoreSplit){
+   const qid=(it.ids&&it.ids[0])||(it.id||'');
+   const valid=(it.ids||(it.id?[it.id]:[])).filter(id=>typeof window.TYPED!=='undefined'&&window.TYPED[id]);
+   const gkey=valid.join(','),isOpen=valid.length>0&&valid.some(id=>st.open[id]);
+   const ansBtn=valid.length?`<button type="button" class="b" data-a="ans" data-v="${gkey}" aria-expanded="${isOpen}">${isOpen?'Hide answer':'Show answer'}</button>`:`<span class="cie2-pending">Notes not uploaded</span>`;
+   const openAns=isOpen?cie2BuildAnsCard(valid,s.id):'';
+   const repBadge=it.rep>=2?`<span class="rep2x-tag${it.rep>=3?' rep3x-tag':''}">${it.rep}× Repeated</span>`:(it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:'');
+   const mkHtml=Number(it.marks)>0?`<span class="mk">[${it.marks}M]</span>`:'<span></span>';
+   const stb=qid?studyBtns(qid):'';
+   return `<article class="q ${qid?stCls(qid):''}${done?' cie2-done-item':''}" style="--sc:${col}"><span class="qn">Q${serial}.</span><p class="qt">${esc(it.text)}<span class="imp-tag">IMP</span>${repBadge}</p>${mkHtml}<div class="qact noprint">${ansBtn}${stb}</div>${openAns}</article>`;
+  }
+  const repPill=it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:'';
+  const impPill=it.sirImp?`<span class="imp-tag">Sir IMP</span>`:`<span class="imp-tag">IMP</span>`;
   return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${s.id==='maths1'?fmtQ(it.text):esc(it.text)}${impPill}${repPill}</p>${renderAnsBtns(it)}</div></div></article>`;
  };
  const modsHtml=pat.modules.map((mod,mi)=>{
@@ -7893,12 +7907,13 @@ function cie2View(){
    const sorted=pat.preserveOrder?items.slice():items.slice().sort((a,b)=>(b.rep-a.rep)||((b.sirImp?1:0)-(a.sirImp?1:0)));
    const gDone=sorted.filter(it=>CIE2_DONE[s.id+'_'+it.key]).length;
    const rows=sorted.map(renderCie2Row).join('');
-   return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">${isCoreSplit?esc(tname):('TOPIC '+ti)}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${gDone}/${sorted.length} · ${sorted.length} Q</span></div>${isCoreSplit?'':`<h3 style="margin:2px 0 4px;font:700 15px/1.25 var(--fd);color:var(--ink)">${esc(tname)}</h3>`}<div class="list" style="--sc:${col}">${rows}</div></div>`;
+   if(isCoreSplit)return `<div class="list" style="--sc:${col}">${rows}</div>`;
+   return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">TOPIC ${ti}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${gDone}/${sorted.length} · ${sorted.length} Q</span></div><h3 style="margin:2px 0 4px;font:700 15px/1.25 var(--fd);color:var(--ink)">${esc(tname)}</h3><div class="list" style="--sc:${col}">${rows}</div></div>`;
   }).join('');
   let otherToggle='';
   if(modOther.length){
    const oKey=s.id+'_other_'+mi,oOpen=getCie2DayOpen(oKey,false),mLbl=mod.shortLabel||('M'+(mi+3));
-   otherToggle=`<details class="cie2-day-sec cie2-extra-sec" data-sec-key="${esc(oKey)}"${oOpen?' open':''} style="margin-top:10px"><summary><span class="cie2-day-h"><span class="cie2-day-title">Show other ${esc(mLbl)} questions (${modOther.length})</span></span><span class="cie2-day-meta"><span>${modOther.length} extra</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><div class="list" style="--sc:${col}">${modOther.map(renderCie2Row).join('')}</div></div></details>`;
+   otherToggle=`<details class="cie2-day-sec cie2-extra-sec" data-sec-key="${esc(oKey)}"${oOpen?' open':''} style="margin-top:10px"><summary><span class="cie2-day-h"><span class="cie2-day-title">Show remaining ${esc(mLbl)} questions (${modOther.length})</span></span><span class="cie2-day-meta"><span>${modOther.length} extra</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><div class="list" style="--sc:${col}">${modOther.map(renderCie2Row).join('')}</div></div></details>`;
   }
   const meta=schedModMeta(s.id,mi,si);
   const inner=`<div class="tpg">${cardsHtml}</div>${otherToggle}`;
