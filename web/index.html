@@ -506,6 +506,22 @@ label.b{cursor:pointer}
 .tpn{font:700 11px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.tpt{font:600 17px/1.28 var(--fd);letter-spacing:-.01em}
 .tpm{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}.tpb{height:5px;border-radius:3px;background:var(--surf2);overflow:hidden}.tpb i{display:block;height:100%;background:var(--sc)}
 .tpbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:14px 0}.tpbar b{font:600 17px var(--fd)}.tpbar span{color:var(--mute);font-size:13px}
+.tpc{cursor:pointer;position:relative}
+.tpc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tpc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.tp-star{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--bd);border-radius:999px;background:var(--surf);color:var(--mute);font-size:15px;line-height:1;cursor:pointer;transition:color .15s,border-color .15s,background .15s,transform .12s}
+.tp-star:hover{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,var(--bd));background:color-mix(in srgb,var(--gold) 10%,var(--surf));transform:scale(1.06)}
+.tp-star.on{color:var(--gold);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--surf))}
+.tp-star:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tph .tp-star{width:26px;height:26px;font-size:13.5px;vertical-align:middle}
+.tpbar .tp-star{width:28px;height:28px;font-size:14px}
+.tp-star-pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:var(--surf);color:var(--mute);font:650 13px/1 var(--fb);cursor:pointer;white-space:nowrap;transition:color .15s,border-color .15s,background .15s}
+.tp-star-pill:hover{color:var(--ink);border-color:color-mix(in srgb,var(--gold) 50%,var(--bd))}
+.tp-star-pill.on,.tp-star-pill[aria-pressed=true]{color:#1a1405;background:var(--gold);border-color:var(--gold)}
+.tp-star-pill .tp-star-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,currentColor 16%,transparent);font-size:11.5px;font-weight:700}
+.tp-empty{padding:26px 20px;border:1px dashed var(--bd);border-radius:16px;background:var(--surf);text-align:center;color:var(--mute);font-size:14px}
+.tp-empty p{margin:0 0 12px}
+@media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
 <script src="typed-answers.js"></script>
@@ -6274,7 +6290,32 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const SKIPT={maths1:{}};
 const isSkipped=(sid,mn,t)=>!!(SKIPT[sid]&&SKIPT[sid][mn]&&SKIPT[sid][mn].includes(t));
-const st={skp:LS.get('qb_skp',true),cy:LS.get('qb_cy','sem1_c_cycle'),subj:null,fixed:false,fxMod:'',q:'',mod:'',exam:'',mk:'',as:'',mp:'',open:{},cie2Tab:{},cie2DayOpen:{},schedMode:LS.get('qb_sched_mode','auto'),schedPhase:LS.get('qb_sched_phase','after'),srt:'',tp:'',hid:false};
+const st={skp:LS.get('qb_skp',true),cy:LS.get('qb_cy','sem1_c_cycle'),subj:null,fixed:false,fxMod:'',q:'',mod:'',exam:'',mk:'',as:'',mp:'',open:{},cie2Tab:{},cie2DayOpen:{},schedMode:LS.get('qb_sched_mode','auto'),schedPhase:LS.get('qb_sched_phase','after'),srt:'',tp:'',hid:false,starTopics:false};
+const STAR_TOPICS_KEY='ise_starred_topics_v1';
+const STAR_TOPICS=(()=>{try{const r=JSON.parse(localStorage.getItem(STAR_TOPICS_KEY)||'{}');return r&&typeof r==='object'&&!Array.isArray(r)?r:{}}catch(e){return {}}})();
+const saveStarTopics=()=>{try{localStorage.setItem(STAR_TOPICS_KEY,JSON.stringify(STAR_TOPICS))}catch(e){}};
+const topicStarKey=(sid,mod,t)=>`${sid}::${mod}::${t}`;
+const isTopicStarred=(sid,mod,t)=>!!STAR_TOPICS[topicStarKey(sid,mod,t)];
+function topicStarBtn(sid,mod,t){
+ if(!sid||mod===undefined||mod===null||mod===''||!t)return '';
+ const on=isTopicStarred(sid,mod,t),lbl=on?'Unstar topic':'Star topic';
+ return `<button type="button" class="tp-star${on?' on':''}" data-tstar="1" data-sid="${esc(sid)}" data-mod="${esc(mod)}" data-tp="${esc(t)}" aria-pressed="${on}" aria-label="${lbl}" title="${lbl}">${on?'★':'☆'}</button>`;
+}
+function starredTopicCount(s){
+ if(!s)return 0;
+ const prefix=st.mod?`${s.id}::${+st.mod}::`:`${s.id}::`;
+ const valid=new Set();
+ s.modules.forEach(m=>{if(st.mod&&m.moduleNo!==+st.mod)return;m.questions.forEach(x=>{if(x.topic)valid.add(topicStarKey(s.id,m.moduleNo,x.topic))})});
+ let n=0;
+ Object.keys(STAR_TOPICS).forEach(k=>{if(STAR_TOPICS[k]&&k.startsWith(prefix)&&valid.has(k))n++});
+ return n;
+}
+function starTopicsPill(s){
+ if(!s)return '';
+ const n=starredTopicCount(s),on=!!st.starTopics;
+ const txt=n>0?`★ Topics <span class="tp-star-cnt">${n}</span>`:'★ Starred Topics';
+ return `<button type="button" class="tp-star-pill${on?' on':''}" data-a="startopics" aria-pressed="${on}" title="${on?'Show all topics':'Show only starred topics'}">${txt}</button>`;
+}
 if(!DATA[st.cy])st.cy='sem1_c_cycle';
 const subs=()=>DATA[st.cy].subjects;
 const nq=s=>s.modules.reduce((n,m)=>n+m.questions.length,0);
@@ -6330,7 +6371,7 @@ function emPanel(s){
  return `<div class="emp" role="dialog" aria-label="${lb} modules"><div class="emp-h"><strong>${lb} modules</strong><button type="button" class="emp-reset" data-a="emreset" data-v="${s.id}">Reset</button></div><div class="emp-list">${s.modules.map(m=>{const on=cur.includes(m.moduleNo);return `<label class="emt${on?' on':''}"><input type="checkbox" data-em="${e}" data-sid="${s.id}" data-mn="${m.moduleNo}"${on?' checked':''}><span class="emt-ck">${ck}</span><span class="emt-x"><b>${m.isProg?esc(m.title):'Module '+m.moduleNo}</b><small>${m.isProg?'Practice programs':esc(m.title)}</small></span>${m.questions.length?`<em>${m.questions.length} Q</em>`:''}</label>`}).join('')}</div><div class="emp-f"><span>${n} of ${tot} selected</span><button type="button" class="b p" data-a="mods" data-v="${e}">Done</button></div></div>`;
 }
 const TPL=(s,mod)=>{const m=s&&mod?s.modules.find(z=>z.moduleNo===+mod):null;return(m&&m.topicList)||[]};
-const topicHead=(L,i)=>{const x=L[i].x;if(st.test||!x.topic||(i&&L[i-1].x.topic===x.topic))return '';const n=L.filter(o=>o.x.topic===x.topic).length;return `<h3 class="tph">${esc(x.topic)} <span>${n} Q</span>${(st.subj==='maths1'&&isSkipped('maths1',L[i].m.moduleNo,x.topic))?' <span style="opacity:.7">· skipped</span>':''}</h3>`};
+const topicHead=(L,i)=>{const x=L[i].x;if(st.test||!x.topic||(i&&L[i-1].x.topic===x.topic))return '';const n=L.filter(o=>o.x.topic===x.topic).length;return `<h3 class="tph">${esc(x.topic)} ${topicStarBtn(L[i].s.id,L[i].m.moduleNo,x.topic)} <span>${n} Q</span>${(st.subj==='maths1'&&isSkipped('maths1',L[i].m.moduleNo,x.topic))?' <span style="opacity:.7">· skipped</span>':''}</h3>`};
 const tpChips=s=>{return '';const tl=TPL(s,st.mod);if(!tl.length)return '';return `<div class="tps noprint" role="group" aria-label="Topic"><button type="button" class="chip" data-a="tp" data-v="" aria-pressed="${!st.tp}">All topics</button>${tl.map(t=>`<button type="button" class="chip" data-a="tp" data-v="${esc(t)}" aria-pressed="${st.tp===t}">${esc(t)}</button>`).join('')}</div>`};
 function collect(){
  const out=[],q=st.q.trim().toLowerCase();
@@ -6345,6 +6386,7 @@ function collect(){
   if(SKIPT[s.id]&&SKIPT[s.id][m.moduleNo]&&(st.skp?isSkipped(s.id,m.moduleNo,x.topic):!isSkipped(s.id,m.moduleNo,x.topic)))return;
   if(st.mk&&String(x.marks)!==st.mk)return;
   if(st.tp&&x.topic!==st.tp&&TPL(s,st.mod).includes(st.tp))return;
+  if(st.starTopics&&!st.tp&&!q&&!isTopicStarred(s.id,m.moduleNo,x.topic))return;
   if(st.sf&&!passSF(x.id))return;
   const A=QA.ans[x.id];
   if(q&&!(x.text+' '+m.title+' '+s.name+' '+(A?A.t:'')).toLowerCase().includes(q))return;
@@ -7669,6 +7711,7 @@ function emptyQ(s){
  const mm=s&&st.mod?s.modules.find(z=>z.moduleNo===+st.mod):null;
  if(mm&&!mm.questions.length)return `<div class="empty"><p>Module ${mm.moduleNo}: ${esc(mm.title)}</p><p class="mute" style="margin:-6px auto 16px;max-width:36rem">Questions for this module are <b>yet to upload</b>.${mm.topics?' Meanwhile, revise: '+esc(mm.topics)+'.':''}</p><div class="acts" style="justify-content:center"><button class="b p" data-a="notes" data-v="${s.id}">Open Class Notes</button><button class="b" data-a="clear">View all modules</button></div></div>`;
  if(s&&st.mod&&!st.fixed&&!st.sf&&!st.mk&&!st.q.trim()&&mm&&mm.questions.length&&mm.questions.every(z=>fixedIdSet(s).has(z.id)))return `<div class="empty"><p>All questions in Module ${mm.moduleNo} are in the <b>Fixed</b> section.</p><div class="acts" style="justify-content:center"><button class="b p" data-a="fixed" data-v="${s.id}">Open Fixed Questions</button></div></div>`;
+ if(s&&st.starTopics&&!st.tp)return `<div class="empty"><p>No starred topics in ${mm?'<b>Module '+mm.moduleNo+': '+esc(mm.title)+'</b>':'<b>'+esc(s.name)+'</b>'} yet.</p><p class="mute" style="margin:-6px auto 16px;max-width:36rem">Click the <b>☆</b> icon on any topic to star it for quick revision.</p><div class="acts" style="justify-content:center"><button type="button" class="b" data-a="startopics">Show all topics</button></div></div>`;
  if(s&&!nq(s))return `<div class="empty"><p>Questions yet to upload.</p></div>`;
  return `<div class="empty"><p>No questions match.</p><button class="b" data-a="clear">Clear filters</button></div>`;
 }
@@ -7719,8 +7762,8 @@ function viewer(){
  return `${schedBar()}<div class="ph"><h2>${esc(DATA[st.cy].title)} Question Bank</h2><p>${s?esc(s.name)+' ('+esc(s.code)+')':'Search results'}</p><p>${esc(modL)}</p><p>Exam: ${esc(s&&st.exam?exL:'All')} | Weightage: ${st.mk?st.mk+' Marks':'All'}</p></div>
  <div class="noprint"><button class="lnk" data-a="home">← All subjects</button>
   <div class="vh" style="--sc:${s?colour(s):'var(--gold)'}"><div class="vt"><div><h1>${s?esc(s.name):'Search results'}</h1></div></div>
-   <div class="filters">${s?rdPill(s):''}${s?cie2Btn(s):''}${s?impToggleBtn(s):''}${s?fixedBtn(s):''}${s?hidBtn(s):''}</div>${s?tpChips(s):''}</div></div>
- ${studyBar(s,list)}${qaBar(s)}${skBar(s)}${TD?topicDash(s):''}${TV?`<div class="tpbar noprint"><button type="button" class="b" data-a="tp" data-v="">← All topics</button><b>${esc(st.tp)}</b><span>${list.length} Q</span></div>`:''}${TD?'':`<div class="list" style="--sc:${s?colour(s):'var(--a1)'}">${rows||(st.test?'':emptyQ(s))}</div>`}`;
+   <div class="filters">${s?rdPill(s):''}${s?cie2Btn(s):''}${s?impToggleBtn(s):''}${s?starTopicsPill(s):''}${s?fixedBtn(s):''}${s?hidBtn(s):''}</div>${s?tpChips(s):''}</div></div>
+ ${studyBar(s,list)}${qaBar(s)}${skBar(s)}${TD?topicDash(s):''}${TV?`<div class="tpbar noprint"><button type="button" class="b" data-a="tp" data-v="">← All topics</button><b>${esc(st.tp)}</b>${s&&st.mod?topicStarBtn(s.id,+st.mod,st.tp):''}<span>${list.length} Q</span></div>`:''}${TD?'':`<div class="list" style="--sc:${s?colour(s):'var(--a1)'}">${rows||(st.test?'':emptyQ(s))}</div>`}`;
 }
 
 /* ===== Study tools: progress marks, stars, study filter, self-test ===== */
@@ -7741,8 +7784,12 @@ function topicDash(s){
  const fxIds=fixedIdSet(s);
  const T=new Map();m.questions.forEach(x=>{if(x.hidden||fxIds.has(x.id))return;const t=T.get(x.topic)||{n:0,r:0};t.n++;if(PROG[x.id])t.r++;T.set(x.topic,t)});
  if(!T.size)return '';
- const tot=[...T.values()].reduce((a,t)=>a+t.n,0);
- return `<section class="tpd noprint" style="--sc:${colour(s)}"><h3 class="tpdh">Module ${m.moduleNo}: ${esc(m.title)} <span>${T.size} ${T.size===1?'topic':'topics'} · ${tot} Q</span></h3><div class="tpg">${[...T].map(([t,o],i)=>`<button type="button" class="tpc" data-a="tp" data-v="${esc(t)}"><span class="tpn">Topic ${i+1}</span><span class="tpt">${esc(t)}</span><span class="tpm"><span>${o.n} ${o.n===1?'question':'questions'}</span><span>Read ${o.r}/${o.n}</span></span><span class="tpb"><i style="width:${(o.r/o.n*100).toFixed(1)}%"></i></span></button>`).join('')}</div></section>`;
+ const entries=[...T].map(([t,o],i)=>({t,o,i}));
+ const vis=st.starTopics?entries.filter(e=>isTopicStarred(s.id,m.moduleNo,e.t)):entries;
+ const tot=entries.reduce((a,e)=>a+e.o.n,0);
+ const head=`<h3 class="tpdh">Module ${m.moduleNo}: ${esc(m.title)} <span>${st.starTopics?vis.length+' of '+entries.length+' starred':entries.length+' '+(entries.length===1?'topic':'topics')} · ${tot} Q</span></h3>`;
+ if(st.starTopics&&!vis.length)return `<section class="tpd noprint" style="--sc:${colour(s)}">${head}<div class="tp-empty"><p>No starred topics in <b>Module ${m.moduleNo}: ${esc(m.title)}</b> yet. Click the <b>☆</b> icon on any topic to star it.</p><button type="button" class="b" data-a="startopics">Show all topics</button></div></section>`;
+ return `<section class="tpd noprint" style="--sc:${colour(s)}">${head}<div class="tpg">${vis.map(({t,o,i})=>`<div class="tpc" role="button" tabindex="0" data-a="tp" data-v="${esc(t)}"><div class="tpc-top"><span class="tpn">Topic ${i+1}</span>${topicStarBtn(s.id,m.moduleNo,t)}</div><span class="tpt">${esc(t)}</span><span class="tpm"><span>${o.n} ${o.n===1?'question':'questions'}</span><span>Read ${o.r}/${o.n}</span></span><span class="tpb"><i style="width:${(o.r/o.n*100).toFixed(1)}%"></i></span></div>`).join('')}</div></section>`;
 }
 function studyList(list){
  if(!st.test)return list;
@@ -7775,6 +7822,7 @@ function studyBar(s,list){
   go();
  });
  document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tpc')&&!e.target.closest('[data-tstar]')){e.preventDefault();e.target.click();return}
   if(!st.test||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea'))return;
   const d=document.getElementById('doc');if(d&&!d.hidden)return;
   const cur=st.tOrder[st.ti];
@@ -7916,7 +7964,7 @@ function closeDoc(){
  if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus();
 }
 const defEx=()=>'CIE-1';
-function resetView(){st.tp='';st.mp='';st.subj=null;st.cie2=false;st.fixed=false;st.fxMod='';st.mod=st.mk='';st.exam=''}
+function resetView(){st.tp='';st.mp='';st.subj=null;st.cie2=false;st.fixed=false;st.fxMod='';st.mod=st.mk='';st.exam='';st.starTopics=false}
 
 /* ===== Questions with Answers: PDF text extraction + strict question-to-solution matching =====
    Sources: every PDF listed in UPLOADS.solutions and UPLOADS.notes, plus PDFs added with "Add solution PDFs".
@@ -8052,12 +8100,15 @@ function qaBar(s){
 }
 
 document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tstar]');
+ if(tb){e.preventDefault();e.stopPropagation();const k=topicStarKey(tb.dataset.sid,tb.dataset.mod,tb.dataset.tp);if(STAR_TOPICS[k])delete STAR_TOPICS[k];else STAR_TOPICS[k]=1;saveStarTopics();render();return}
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,v=b.dataset.v;
  if(a==='cy'){resetView();st.cy=v;LS.set('qb_cy',v)}
  else if(a==='home'){resetView();st.q='';st.hid=false}
  else if(a==='open'){const _si=getSchedInfo();st.tp='';st.hid=false;st.cie2=false;st.fixed=false;st.fxMod='';st.subj=v;st.mod=st.mk=st.as='';st.exam=_si.isSem1?'SEE':'';if(v==='maths1'&&!_si.isSem1)st.mod='1'}
  else if(a==='impf'){st.impOnly=(v==='1')}
+ else if(a==='startopics'){st.starTopics=!st.starTopics;st.tp=''}
  else if(a==='chemskip'){st.chemShowSkipped=!st.chemShowSkipped}
  else if(a==='cie1tab'){st.cie2=false;st.fixed=false;st.subj=v;st.exam='CIE-1'}
  else if(a==='cie2open'){st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=true;st.fixed=false;st.fxMod='';st.mod=st.mk=st.as='';st.exam='CIE-2'}
