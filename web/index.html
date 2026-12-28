@@ -1069,6 +1069,42 @@ body:not(.nomv) .mkc .sl{min-width:0}
 :root[data-theme=dark] .vsd-chip{background:#1e293b;color:#e2e8f0}
 :root[data-theme=dark] .vsd-chip.is-on{background:#1e3a5f;border-color:#60a5fa;color:#dbeafe}
 :root[data-theme=dark] .vsd-calc{background:#0f172a}
+.vsd-stage{min-width:0;max-width:100%}
+.vsd-stage .vsd-svg{margin-bottom:8px}
+.rc-svg .rc-mat-box{fill:var(--surf,#fff);stroke:#cbd5e1;stroke-width:1.2}
+.rc-svg .rc-l-cell{fill:transparent;transition:fill .12s,stroke .12s}
+.rc-svg .rc-r-cell{fill:transparent;transition:fill .12s,stroke .12s}
+.rc-svg .rc-res-cell{fill:var(--surf,#fff);stroke:#94a3b8;stroke-width:1.2;cursor:pointer;transition:fill .12s,stroke .12s}
+.rc-svg g.rc-cell{cursor:pointer}
+.rc-svg .rc-l-cell.is-row{fill:#dcf1ff;stroke:#3186ff;stroke-width:1.4}
+.rc-svg .rc-r-cell.is-col{fill:#daf9d4;stroke:#008052;stroke-width:1.4}
+.rc-svg .rc-res-cell.is-on{fill:#dcf1ff;stroke:#3186ff;stroke-width:2.2}
+.rc-svg .rc-num{fill:var(--ink,#0f172a);font:400 13px/1 var(--fb,system-ui,sans-serif);text-anchor:middle}
+.rc-svg .rc-num.is-row{fill:#0b3a82}
+.rc-svg .rc-num.is-col{fill:#044e32}
+.rc-svg .rc-num.is-on{fill:#0b3a82}
+.rc-svg .rc-lbl{fill:var(--mute,#64748b);font:400 12px/1 var(--fb,system-ui,sans-serif);text-anchor:middle}
+.rc-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:4px 0 8px}
+.rc-chip{padding:3px 9px;border-radius:999px;border:1px solid var(--bd);background:var(--surf,#fff);color:var(--ink);font:500 11.5px/1.2 var(--fb);cursor:pointer;white-space:nowrap}
+.rc-chip.is-on{background:#dcf1ff;border-color:#3186ff;color:#0b3a82;font-weight:600}
+.rc-pairs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:8px 10px;border-radius:10px;background:var(--surf,#fff);border:1px solid var(--bd);font:450 12.5px/1.4 var(--fb);color:var(--ink)}
+.rc-pairs[hidden]{display:none!important}
+.rc-tile{display:inline-flex;flex-direction:column;align-items:center;padding:4px 9px;border-radius:9px;background:#f8fafc;border:1px solid #cbd5e1;font-size:12px}
+.rc-tile small{font-size:10px;color:var(--mute)}
+.rc-tile span.lb{color:#0b3a82;font-weight:600}
+.rc-tile span.lg{color:#044e32;font-weight:600}
+.rc-sum{padding:4px 10px;border-radius:9px;background:#dcf1ff;border:1px solid #3186ff;color:#0b3a82;font-weight:700;font-size:12.5px}
+:root[data-theme=dark] .rc-svg .rc-mat-box,:root[data-theme=dark] .rc-svg .rc-res-cell{fill:#1e293b;stroke:#475569}
+:root[data-theme=dark] .rc-svg .rc-l-cell.is-row,:root[data-theme=dark] .rc-svg .rc-res-cell.is-on{fill:#1e3a5f;stroke:#60a5fa}
+:root[data-theme=dark] .rc-svg .rc-r-cell.is-col{fill:#123828;stroke:#34d399}
+:root[data-theme=dark] .rc-svg .rc-num{fill:#e2e8f0}
+:root[data-theme=dark] .rc-svg .rc-num.is-row,:root[data-theme=dark] .rc-svg .rc-num.is-on{fill:#dbeafe}
+:root[data-theme=dark] .rc-svg .rc-num.is-col{fill:#d1fae5}
+:root[data-theme=dark] .rc-pairs,:root[data-theme=dark] .rc-tile{background:#0f172a;border-color:#334155;color:#e2e8f0}
+:root[data-theme=dark] .rc-chip{background:#1e293b;color:#e2e8f0}
+:root[data-theme=dark] .rc-chip.is-on,:root[data-theme=dark] .rc-sum{background:#1e3a5f;border-color:#60a5fa;color:#dbeafe}
+:root[data-theme=dark] .rc-tile span.lb{color:#93c5fd}
+:root[data-theme=dark] .rc-tile span.lg{color:#6ee7b7}
 .ans.cie2-polish p{margin:0 0 8px;font:450 13.5px/1.6 var(--fb);color:var(--ink)}
 .ans.cie2-polish ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:5px}
 .ans.cie2-polish ul li{padding:5px 8px;border-radius:7px;font:450 13.5px/1.6 var(--fb);color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}
@@ -8411,6 +8447,21 @@ document.addEventListener('toggle',e=>{
 </script>
 <script>
 (function(){
+  function setRC(wrap, r, c){
+    r=String(r); c=String(c);
+    wrap.dataset.rc=r+','+c;
+    wrap.querySelectorAll('.rc-l-cell, .rc-l-num').forEach(el=>el.classList.toggle('is-row',el.dataset.r===r));
+    wrap.querySelectorAll('.rc-r-cell, .rc-r-num').forEach(el=>el.classList.toggle('is-col',el.dataset.c===c));
+    wrap.querySelectorAll('.rc-res-cell, .rc-res-num').forEach(el=>el.classList.toggle('is-on',el.dataset.r===r&&el.dataset.c===c));
+    wrap.querySelectorAll('.rc-chip').forEach(ch=>{
+      const on=ch.dataset.r===r&&ch.dataset.c===c;
+      ch.classList.toggle('is-on',on);
+      ch.setAttribute('aria-pressed',on?'true':'false');
+    });
+    wrap.querySelectorAll('.rc-pairs').forEach(p=>{
+      p.hidden=!(p.dataset.r===r&&p.dataset.c===c);
+    });
+  }
   function setStep(panel, step){
     const k=String(step);
     panel.dataset.active=k;
@@ -8419,10 +8470,10 @@ document.addEventListener('toggle',e=>{
       c.classList.toggle('is-on',on);
       c.setAttribute('aria-pressed',on?'true':'false');
     });
-    panel.querySelectorAll('.vsd-svg g[data-step]').forEach(g=>{
-      const s=g.dataset.step;
-      g.classList.toggle('is-on',s===k);
-      g.classList.toggle('is-sec',g.dataset.sec===k);
+    panel.querySelectorAll('.vsd-stage[data-step]').forEach(st=>{
+      const on=st.dataset.step===k;
+      st.hidden=!on;
+      if(on)st.querySelectorAll('.rc-wrap').forEach(w=>{if(!w.dataset.rc)setRC(w,0,0)});
     });
     panel.querySelectorAll('.vsd-calc .vsd-step').forEach(d=>{
       d.hidden=d.dataset.step!==k;
@@ -8436,14 +8487,20 @@ document.addEventListener('toggle',e=>{
       const open=btn.getAttribute('aria-expanded')==='true';
       btn.setAttribute('aria-expanded',open?'false':'true');
       panel.hidden=open;
-      if(!open&&!panel.dataset.active)setStep(panel,0);
+      if(!open)setStep(panel,panel.dataset.active||0);
       return;
     }
-    const target=e.target.closest('.vsd-chip[data-step], .vsd-svg g[data-step]');
-    if(!target)return;
-    const panel=target.closest('.vsd-panel');
-    if(!panel)return;
-    setStep(panel,target.dataset.step);
+    const rcTarget=e.target.closest('.rc-cell[data-r], .rc-chip[data-r]');
+    if(rcTarget){
+      const wrap=rcTarget.closest('.rc-wrap');
+      if(wrap)setRC(wrap,rcTarget.dataset.r,rcTarget.dataset.c);
+      return;
+    }
+    const stepTarget=e.target.closest('.vsd-chip[data-step]');
+    if(stepTarget){
+      const panel=stepTarget.closest('.vsd-panel');
+      if(panel)setStep(panel,stepTarget.dataset.step);
+    }
   });
 })();
 </script></body>
