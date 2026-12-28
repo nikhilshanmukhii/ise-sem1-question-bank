@@ -524,7 +524,7 @@ label.b{cursor:pointer}
 @media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
-<script src="typed-answers.js"></script>
+<script src="typed-answers.js?v=20261228_ecm5"></script>
 
 <script>window.SNIPS={};</script>
 <style id="ise-topics">
@@ -7876,7 +7876,9 @@ function cie2View(){
  }
  const isCprogSplit=(s.id==='cprog1');
  const isCoreSplit=!!pat.preserveOrder;
- const coreItems=isCprogSplit?pat.modules.flatMap(m=>m.items.filter(it=>it.sirImp)):(isCoreSplit?pat.modules.flatMap(m=>m.items.filter(it=>it.core!==false)):pat.modules.flatMap(m=>m.items));
+ const isEceM5Focus=(s.id==='ece1');
+ const eceShowPrev=!!st.eceShowPrevMods;
+ const coreItems=isCprogSplit?pat.modules.flatMap(m=>m.items.filter(it=>it.sirImp)):(isEceM5Focus?pat.modules.filter(m=>m.shortLabel==='M5').flatMap(m=>m.items.filter(it=>it.core!==false)):(isCoreSplit?pat.modules.flatMap(m=>m.items.filter(it=>it.core!==false)):pat.modules.flatMap(m=>m.items)));
  const extraItems=isCprogSplit?pat.modules.flatMap(m=>m.items.filter(it=>!it.sirImp).map(it=>({it,modHeading:m.heading,modShort:(m.heading.match(/Module\s+\d+/i)||[''])[0]}))):[];
  const coreKeys=coreItems.map(it=>s.id+'_'+it.key);
  const doneCnt=coreKeys.filter(k=>CIE2_DONE[k]).length;
@@ -7927,8 +7929,11 @@ function cie2View(){
   }
   const meta=schedModMeta(s.id,mi,si);
   const inner=`<div class="tpg">${cardsHtml}</div>${otherToggle}`;
-  return wrapDaySec(s.id+'_m'+mi,mod.heading,meta,`${modDone}/${modItems.length}${(isCprogSplit||isCoreSplit)?' core':''} done${isCoreSplit?'':' · '+groups.size+' topics'}`,inner);
+  if(isEceM5Focus&&mod.shortLabel!=='M5'&&!eceShowPrev)return '';
+  const openMeta=(isEceM5Focus&&mod.shortLabel==='M5')?Object.assign({},meta,{open:true,tag:'Module 5 Focus'}):meta;
+  return wrapDaySec(s.id+'_m'+mi,mod.heading,openMeta,`${modDone}/${modItems.length}${(isCprogSplit||isCoreSplit)?' core':''} done${isCoreSplit?'':' · '+groups.size+' topics'}`,inner);
  }).join('');
+ const ecePrevToggle=isEceM5Focus?`<div class="cie2-skip-bar noprint" style="margin-top:12px"><button type="button" class="b" data-a="eceshowprev" aria-pressed="${eceShowPrev}">${eceShowPrev?'Hide Modules 3 & 4':'Show Modules 3 & 4 (hidden temporarily)'}</button><a class="b" href="assets/ece-answers/m5/EC_Module_5_Handwritten_Notes_35pages.pdf" target="_blank" rel="noopener">Open M5 Notes PDF (35 pages)</a></div>`:'';
  let extraHtml='';
  if(isCprogSplit&&extraItems.length){
   const exDone=extraItems.filter(o=>CIE2_DONE[s.id+'_'+o.it.key]).length;
@@ -7950,7 +7955,7 @@ function cie2View(){
   const exOpen=getCie2DayOpen('cprog1_extra',false);
   extraHtml=`<details class="cie2-day-sec cie2-extra-sec" data-sec-key="cprog1_extra"${exOpen?' open':''}><summary><span class="cie2-day-h"><span class="cie2-day-title">Extra Questions (${extraItems.length})</span><span class="cie2-day-tag">Optional · non-core</span></span><span class="cie2-day-meta"><span>${exDone}/${extraItems.length} done</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><div class="tpg">${exCards}</div></div></details>`;
  }
- return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}<span class="cie2-prog">${progTxt}</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${s.id==='maths1'?maths1Cie2PaperHtml():''}${modsHtml}${extraHtml}`;
+ return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}<span class="cie2-prog">${progTxt}</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${s.id==='maths1'?maths1Cie2PaperHtml():''}${modsHtml}${extraHtml}${ecePrevToggle}`;
 }
 function fixedView(){
  const s=subs().find(z=>z.id===st.subj);
@@ -8143,7 +8148,8 @@ const UPLOADS={
   "chem1:2": "/_blob/d4d96d2cc025345aac620bceb75e3946",
   
   "ece1:1": "/_blob/ec346283589360f5bf19127333cd0616",
-  "ece1:2": "/_blob/ec346283589360f5bf19127333cd0616"
+  "ece1:2": "/_blob/ec346283589360f5bf19127333cd0616",
+  "ece1:5": "assets/ece-answers/m5/EC_Module_5_Handwritten_Notes_35pages.pdf"
  },
  qb: {
   "ece1:1": "/_blob/9458913619b8369a6b96b9a4c407c8aa",
@@ -8403,10 +8409,11 @@ document.addEventListener('click',e=>{
  const a=b.dataset.a,v=b.dataset.v;
  if(a==='cy'){resetView();st.cy=v;LS.set('qb_cy',v)}
  else if(a==='home'){resetView();st.q='';st.hid=false}
- else if(a==='open'){const _si=getSchedInfo();st.tp='';st.hid=false;st.cie2=false;st.fixed=false;st.fxMod='';st.subj=v;st.mod=st.mk=st.as='';st.exam=_si.isSem1?'SEE':'';if(v==='maths1'&&!_si.isSem1)st.mod='1'}
+ else if(a==='open'){const _si=getSchedInfo();st.tp='';st.hid=false;st.cie2=false;st.fixed=false;st.fxMod='';st.subj=v;st.mod=st.mk=st.as='';st.exam=_si.isSem1?'SEE':'';if(v==='maths1'&&!_si.isSem1)st.mod='1';if(v==='ece1')st.mod='5'}
  else if(a==='impf'){st.impOnly=(v==='1')}
  else if(a==='startopics'){st.starTopics=!st.starTopics;st.tp=''}
  else if(a==='chemskip'){st.chemShowSkipped=!st.chemShowSkipped}
+ else if(a==='eceshowprev'){st.eceShowPrevMods=!st.eceShowPrevMods}
  else if(a==='cie1tab'){st.cie2=false;st.fixed=false;st.subj=v;st.exam='CIE-1'}
  else if(a==='cie2open'){st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=true;st.fixed=false;st.fxMod='';st.mod=st.mk=st.as='';st.exam='CIE-2'}
  else if(a==='cie2'){st.tp='';st.hid=false;st.q='';st.subj=v;st.cie2=true;st.fixed=false;st.fxMod='';st.mod=st.mk=st.as='';st.exam='CIE-2'}
