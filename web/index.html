@@ -524,7 +524,7 @@ label.b{cursor:pointer}
 @media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
-<script src="typed-answers.js?v=20261228_ecm4crops"></script>
+<script src="typed-answers.js?v=20261228_ecm5crops"></script>
 
 <script>window.SNIPS={};</script>
 <style id="ise-topics">
@@ -1030,6 +1030,9 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .crop-ans-wrap{display:flex;flex-direction:column;gap:10px;width:100%;margin:4px 0}
 .crop-ans-fig{margin:0;padding:0;width:100%;background:#fff;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
 .crop-ans-img{width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;display:block;margin:0!important;object-fit:contain;cursor:zoom-in}
+.ans[data-m5crop="1"] .cie2-apane img{width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;margin:0!important;border-radius:8px;cursor:zoom-in}
+.ans[data-m5crop="1"] .cie2-hd-grid{grid-template-columns:1fr!important}
+.ans[data-m5crop="1"] .cie2-hd-card{padding:4px;background:#fff}
 .ans-meta-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0 0 7px;margin:0 0 9px;border-bottom:1px solid var(--bd);font:550 11.5px/1.3 var(--fb);color:var(--mute)}
 .ans-meta-badge{font:700 10.5px/1 var(--fb);letter-spacing:.03em;text-transform:uppercase;color:var(--a2);white-space:nowrap}
 .ans-meta-src{min-width:0;overflow-wrap:anywhere}
@@ -7761,7 +7764,8 @@ function cie2BuildAnsCard(ids,subjId){
   return `<div class="ans cie2-polish${isCode?' is-code':''}" data-subj="${esc(subjId||'')}"><div class="ans-meta-strip"><span class="ans-meta-badge">Answer</span>${srcHtml}${exBtn}</div>${exPanel}${mmRow}<div class="tb">${bodyBlocks}</div></div>`;
  }
  const tabKey=ids[0];
- const tab=(st.cie2Tab&&st.cie2Tab[tabKey])||'text';
+ const isEceM5Crop=/^ece1_m5_q(1|2|3|5|6)$/.test(tabKey);
+ const tab=(st.cie2Tab&&st.cie2Tab[tabKey])||(isEceM5Crop?'hd':'text');
  const imgs=[];
  const textBlocks=parts.map((x,i)=>{
   const cls=i>0?'ans-multi-sep':'';
@@ -7784,7 +7788,7 @@ function cie2BuildAnsCard(ids,subjId){
   ? `<div class="cie2-split-text">${textBlocks}</div>`
   : (textBlocks+'<p class="mute" style="margin:6px 0 0;font-size:12.5px">Scanned handwritten note — switch to <b>Original Notes (HD)</b> tab or click <b>Diagram</b> above to view full resolution.</p>');
  const hdBody=`<div class="cie2-hd-grid${hdImgsList.length===2?' two':''}">${hdCards}</div>`;
- return `<div class="ans cie2-polish cie2-tab-ans${isCode?' is-code':''}" data-subj="${esc(subjId||'')}"><div class="ans-meta-strip"><span class="ans-meta-badge">Answer</span>${srcHtml}${exBtn}</div>${exPanel}<div class="cie2-atabs-row noprint"><div class="cie2-atabs" role="tablist" aria-label="Answer view mode"><button type="button" role="tab" class="${tab==='text'?'on':''}" data-atab="text" data-aid="${tabKey}" aria-selected="${tab==='text'}">Clean Text</button><button type="button" role="tab" class="${tab==='hd'?'on':''}" data-atab="hd" data-aid="${tabKey}" aria-selected="${tab==='hd'}">Original Notes (HD)</button></div>${mmTog}${diagBtn}</div>${diagTray}<div class="cie2-apane"${tab==='text'?'':' hidden'}>${textContent}</div><div class="cie2-apane"${tab==='hd'?'':' hidden'}>${hdBody}</div></div>`;
+ return `<div class="ans cie2-polish cie2-tab-ans${isCode?' is-code':''}" data-subj="${esc(subjId||'')}"${isEceM5Crop?' data-m5crop="1"':''}><div class="ans-meta-strip"><span class="ans-meta-badge">Answer</span>${srcHtml}${exBtn}</div>${exPanel}<div class="cie2-atabs-row noprint"><div class="cie2-atabs" role="tablist" aria-label="Answer view mode"><button type="button" role="tab" class="${tab==='hd'?'on':''}" data-atab="hd" data-aid="${tabKey}" aria-selected="${tab==='hd'}">Original Notes (HD)</button><button type="button" role="tab" class="${tab==='text'?'on':''}" data-atab="text" data-aid="${tabKey}" aria-selected="${tab==='text'}">Clean Text</button></div>${mmTog}${isEceM5Crop?'':diagBtn}</div>${isEceM5Crop?'':diagTray}<div class="cie2-apane"${tab==='text'?'':' hidden'}>${textContent}</div><div class="cie2-apane"${tab==='hd'?'':' hidden'}>${hdBody}</div></div>`;
 }
 function cie2TabAnsHtml(id){
  return cie2BuildAnsCard([id],st.subj);
@@ -8616,7 +8620,7 @@ function aiHtml(id){
 }
 window.aiHtml=aiHtml;
 const _ah=ansHtml;
-function snipHtml(id){const T=window.TYPED&&TYPED[id];if(T){if(/^maths1_m[25]_/.test(id)){const imgs=[];const clean=String(T).replace(/<figure[^>]*>\s*(<img\b[^>]*>)\s*<\/figure>|<img\b[^>]*>/gi,(m,g1)=>{imgs.push(g1||m);return ''}).trim();const mmTog=mathsModeTogHtml(id);const bodyHtml=mathsCleanBody(id,clean);if(imgs.length){const tid='see_dt_'+id,open=!!(st.cie2DiagOpen&&st.cie2DiagOpen[tid]);const cards=imgs.map(im=>'<figure class="cie2-hd-card">'+im+'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption></figure>').join('');const btn=`<div class="cie2-atabs-row noprint">${mmTog}<button type="button" class="diag-dot-btn" data-diag="${esc(tid)}" aria-expanded="${open}"><span class="diag-dot" aria-hidden="true"></span>Extracted Notes (${imgs.length})</button></div>`;const tray=`<div class="diag-tray" id="${esc(tid)}"${open?'':' hidden'}>${cards}</div>`;return `<div class="ans snip typed cie2-polish" data-subj="maths1"><div class="ah"><b>Answer</b><span class="tag">Typed from your notes · works offline</span></div>${btn}${tray}<div class="tb">${bodyHtml}</div></div>`;}const mmRow=mmTog?`<div class="cie2-atabs-row noprint">${mmTog}</div>`:'';return `<div class="ans snip typed cie2-polish" data-subj="maths1"><div class="ah"><b>Answer</b><span class="tag">Typed from your notes · works offline</span></div>${mmRow}<div class="tb">${bodyHtml}</div></div>`;}const outT=/^chem1_/.test(id)?addChemFigCaptions(T):T;return `<div class="ans snip typed"><div class="ah"><b>Answer</b><span class="tag">Typed from your notes · works offline</span></div><div class="tb">${outT}</div>${(window.SNIPS&&SNIPS[id])?`<details class="orig"><summary>Show original handwritten page</summary><img loading=lazy decoding=async src="${SNIPS[id]}" alt="Original answer from class notes" decoding="async" loading="lazy"></details>`:''}</div>`;}return `<div class="ans snip"><div class="ah"><b>Answer</b><span class="tag">From your notes · works offline</span></div><img loading=lazy decoding=async src="${SNIPS[id]}" alt="Answer from class notes" decoding="async"></div>`}
+function snipHtml(id){const T=window.TYPED&&TYPED[id];if(T){if(/^ece1_m5_q(1|2|3|5|6)$/.test(id))return cie2BuildAnsCard([id],'ece1');if(/^maths1_m[25]_/.test(id)){const imgs=[];const clean=String(T).replace(/<figure[^>]*>\s*(<img\b[^>]*>)\s*<\/figure>|<img\b[^>]*>/gi,(m,g1)=>{imgs.push(g1||m);return ''}).trim();const mmTog=mathsModeTogHtml(id);const bodyHtml=mathsCleanBody(id,clean);if(imgs.length){const tid='see_dt_'+id,open=!!(st.cie2DiagOpen&&st.cie2DiagOpen[tid]);const cards=imgs.map(im=>'<figure class="cie2-hd-card">'+im+'<figcaption class="cie2-hd-cap">Click diagram to zoom</figcaption></figure>').join('');const btn=`<div class="cie2-atabs-row noprint">${mmTog}<button type="button" class="diag-dot-btn" data-diag="${esc(tid)}" aria-expanded="${open}"><span class="diag-dot" aria-hidden="true"></span>Extracted Notes (${imgs.length})</button></div>`;const tray=`<div class="diag-tray" id="${esc(tid)}"${open?'':' hidden'}>${cards}</div>`;return `<div class="ans snip typed cie2-polish" data-subj="maths1"><div class="ah"><b>Answer</b><span class="tag">Typed from your notes · works offline</span></div>${btn}${tray}<div class="tb">${bodyHtml}</div></div>`;}const mmRow=mmTog?`<div class="cie2-atabs-row noprint">${mmTog}</div>`:'';return `<div class="ans snip typed cie2-polish" data-subj="maths1"><div class="ah"><b>Answer</b><span class="tag">Typed from your notes · works offline</span></div>${mmRow}<div class="tb">${bodyHtml}</div></div>`;}const outT=/^chem1_/.test(id)?addChemFigCaptions(T):T;return `<div class="ans snip typed"><div class="ah"><b>Answer</b><span class="tag">Typed from your notes · works offline</span></div><div class="tb">${outT}</div>${(window.SNIPS&&SNIPS[id])?`<details class="orig"><summary>Show original handwritten page</summary><img loading=lazy decoding=async src="${SNIPS[id]}" alt="Original answer from class notes" decoding="async" loading="lazy"></details>`:''}</div>`;}return `<div class="ans snip"><div class="ah"><b>Answer</b><span class="tag">From your notes · works offline</span></div><img loading=lazy decoding=async src="${SNIPS[id]}" alt="Answer from class notes" decoding="async"></div>`}
 ansHtml=function(id,q){if((window.SNIPS&&SNIPS[id])||(window.TYPED&&TYPED[id]))return snipHtml(id);return _ah(id,q)};
 /* ---- KaTeX ---- */
 let mt=0;
