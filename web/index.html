@@ -1109,6 +1109,24 @@ body:not(.nomv) .mkc .sl{min-width:0}
 :root[data-theme=dark] .rc-chip{background:#1e293b;color:#e2e8f0}
 :root[data-theme=dark] .rc-chip.is-on,:root[data-theme=dark] .rc-sum{background:#1e3a5f;border-color:#60a5fa;color:#dbeafe}
 :root[data-theme=dark] .rc-tile span.lb{color:#93c5fd}
+.list[hidden]{display:none!important}
+.sd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.sd-head h5{margin:0!important;padding:0!important;border:0!important;flex:1;min-width:140px}
+.sd-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);color:var(--ink);font:600 11.5px/1.2 var(--fb);cursor:pointer;white-space:nowrap;flex:none;transition:border-color .15s,background .15s}
+.sd-pill:hover{border-color:#3186ff;background:color-mix(in srgb,#3186ff 10%,var(--surf2))}
+.sd-pill[aria-expanded="true"]{border-color:#3186ff;background:color-mix(in srgb,#3186ff 14%,var(--surf2));color:#0b3a82}
+:root[data-theme=dark] .sd-pill[aria-expanded="true"]{color:#dbeafe;background:#1e3a5f;border-color:#60a5fa}
+.sd-dot{width:7px;height:7px;border-radius:999px;background:#3186ff;display:inline-block;flex-shrink:0}
+.sd-grid{display:block;min-width:0;max-width:100%}
+.sd-math{min-width:0;max-width:100%}
+.sd-diag{min-width:0;max-width:100%;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--surf2);box-sizing:border-box;margin:6px 0 10px}
+.sd-diag[hidden]{display:none!important}
+.sd-diag .vsd-svg{margin:0 auto 6px;max-width:100%}
+.sd-cue{margin:4px 0 0;font:450 12px/1.45 var(--fb);color:var(--mute);text-align:center}
+@media (min-width:860px){
+  .sd-grid[data-open="1"]{display:grid;grid-template-columns:minmax(220px,0.85fr) minmax(340px,1.35fr);gap:16px;align-items:start}
+  .sd-grid[data-open="1"] .sd-diag{margin:0}
+}
 :root[data-theme=dark] .rc-tile span.lg{color:#6ee7b7}
 .ans.cie2-polish p{margin:0 0 8px;font:450 13.5px/1.6 var(--fb);color:var(--ink)}
 .ans.cie2-polish ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:5px}
@@ -7689,7 +7707,7 @@ function viewer(){
  <div class="noprint"><button class="lnk" data-a="home">← All subjects</button>
   <div class="vh" style="--sc:${s?colour(s):'var(--gold)'}"><div class="vt"><div><h1>${s?esc(s.name):'Search results'}</h1></div></div>
    <div class="filters">${s?rdPill(s):''}${s?cie2Btn(s):''}${s?impToggleBtn(s):''}${s?fixedBtn(s):''}${s?hidBtn(s):''}</div>${s?tpChips(s):''}</div></div>
- ${studyBar(s,list)}${qaBar(s)}${skBar(s)}${TD?topicDash(s):''}${TV?`<div class="tpbar noprint"><button type="button" class="b" data-a="tp" data-v="">← All topics</button><b>${esc(st.tp)}</b><span>${list.length} Q</span></div>`:''}<div class="list"${TD?' hidden':''} style="--sc:${s?colour(s):'var(--a1)'}">${rows||(st.test?'':emptyQ(s))}</div>`;
+ ${studyBar(s,list)}${qaBar(s)}${skBar(s)}${TD?topicDash(s):''}${TV?`<div class="tpbar noprint"><button type="button" class="b" data-a="tp" data-v="">← All topics</button><b>${esc(st.tp)}</b><span>${list.length} Q</span></div>`:''}${TD?'':`<div class="list" style="--sc:${s?colour(s):'var(--a1)'}">${rows||(st.test?'':emptyQ(s))}</div>`}`;
 }
 
 /* ===== Study tools: progress marks, stars, study filter, self-test ===== */
@@ -8485,6 +8503,21 @@ document.addEventListener('toggle',e=>{
     });
   }
   document.addEventListener('click',e=>{
+    const pill=e.target.closest('.sd-pill');
+    if(pill){
+      const head=pill.closest('.sd-head');
+      const grid=head?head.nextElementSibling:null;
+      if(!grid||!grid.classList.contains('sd-grid'))return;
+      const diag=grid.querySelector('.sd-diag');
+      const open=pill.getAttribute('aria-expanded')==='true';
+      pill.setAttribute('aria-expanded',open?'false':'true');
+      grid.dataset.open=open?'0':'1';
+      if(diag){
+        diag.hidden=open;
+        if(!open)diag.querySelectorAll('.rc-wrap').forEach(w=>{if(!w.dataset.rc)setRC(w,0,0)});
+      }
+      return;
+    }
     const btn=e.target.closest('.vsd-btn');
     if(btn){
       const panel=btn.nextElementSibling;
