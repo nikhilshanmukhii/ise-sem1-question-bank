@@ -688,6 +688,8 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .imp-tag{display:inline-flex;align-items:center;gap:4px;margin-left:7px;padding:2px 7px;border-radius:999px;background:rgba(220,38,38,.10);border:1px solid rgba(220,38,38,.32);color:#B91C1C;font:700 10.5px/1.2 var(--fb);letter-spacing:.03em;vertical-align:middle;white-space:nowrap}
 :root[data-theme=dark] .imp-tag{background:rgba(248,113,113,.16);border-color:rgba(248,113,113,.35);color:#FCA5A5}
 .rep2x-tag{display:inline-flex;align-items:center;margin-left:7px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--a2) 10%,var(--surf2));border:1px solid color-mix(in srgb,var(--a2) 32%,transparent);color:var(--foc);font:650 10.5px/1.2 var(--fb);white-space:nowrap;vertical-align:middle}
+.rep2x-tag.rep3x-tag{background:color-mix(in srgb,#d97706 14%,var(--surf2));border-color:color-mix(in srgb,#d97706 42%,transparent);color:#b45309}
+:root[data-theme=dark] .rep2x-tag.rep3x-tag{color:#fcd34d;background:rgba(217,119,6,.18);border-color:rgba(251,191,36,.38)}
 .imp-tog{display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;background:var(--surf);border:1px solid var(--bd);box-sizing:border-box;vertical-align:middle}
 .imp-tog button{border:0;background:transparent;color:var(--mute);font:650 13px/1 var(--fb);height:32px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .imp-tog button.on{background:#B91C1C;color:#fff}
@@ -1712,6 +1714,13 @@ const DATA={
                 "examTarget": [
                   "CIE-2",
                   "SEE"
+                ],
+                "imp": true,
+                "freq": 2,
+                "rep2x": true,
+                "repCount": 2,
+                "pyq": [
+                  "CIE-2 (28-12-2026)"
                 ]
               },
               {
@@ -1757,8 +1766,12 @@ const DATA={
                   "SEE"
                 ],
                 "imp": true,
-                "freq": 2,
-                "rep2x": true
+                "freq": 3,
+                "rep2x": true,
+                "repCount": 3,
+                "pyq": [
+                  "CIE-2 (28-12-2026)"
+                ]
               },
               {
                 "id": "maths1_m2_q6",
@@ -1843,8 +1856,12 @@ const DATA={
                   "SEE"
                 ],
                 "imp": true,
-                "freq": 2,
-                "rep2x": true
+                "freq": 3,
+                "rep2x": true,
+                "repCount": 3,
+                "pyq": [
+                  "CIE-2 (28-12-2026)"
+                ]
               },
               {
                 "id": "maths1_m2_q27",
@@ -1890,6 +1907,13 @@ const DATA={
                 "examTarget": [
                   "CIE-2",
                   "SEE"
+                ],
+                "imp": true,
+                "freq": 2,
+                "rep2x": true,
+                "repCount": 2,
+                "pyq": [
+                  "CIE-2 (28-12-2026)"
                 ]
               },
               {
@@ -2733,7 +2757,15 @@ const DATA={
                 "text": "Compute the largest eigenvalue and corresponding eigenvector of [[2, −1, 0], [−1, 2, −1], [0, −1, 2]] using Rayleigh’s power method with initial vector [1, 1, 1]ᵀ.",
                 "marks": 7,
                 "examTarget": [
+                  "CIE-2",
                   "SEE"
+                ],
+                "imp": true,
+                "freq": 2,
+                "rep2x": true,
+                "repCount": 2,
+                "pyq": [
+                  "CIE-2 (28-12-2026)"
                 ]
               },
               {
@@ -2761,11 +2793,16 @@ const DATA={
                 "text": "Diagonalize the matrix A = [[1, −1], [−1, 1]] and hence determine A⁴.",
                 "marks": 8,
                 "examTarget": [
+                  "CIE-2",
                   "SEE"
                 ],
                 "imp": true,
-                "freq": 2,
-                "rep2x": true
+                "freq": 3,
+                "rep2x": true,
+                "repCount": 3,
+                "pyq": [
+                  "CIE-2 (28-12-2026)"
+                ]
               },
               {
                 "id": "maths1_m5_q14b",
@@ -2823,10 +2860,16 @@ const DATA={
                 "text": "Determine A⁺ where A = [[1, 1], [0, 1], [−1, 1]] by using the Moore–Penrose pseudoinverse.",
                 "marks": 6,
                 "examTarget": [
+                  "CIE-2",
                   "SEE"
                 ],
                 "imp": true,
-                "freq": 2
+                "freq": 3,
+                "rep2x": true,
+                "repCount": 3,
+                "pyq": [
+                  "CIE-2 (28-12-2026)"
+                ]
               },
               {
                 "id": "maths1_m5_q21",
@@ -2880,11 +2923,16 @@ const DATA={
                 "text": "Verify Cayley–Hamilton theorem for the matrix A = [[1, 0, 2], [0, 2, 1], [2, 0, 3]] and determine A⁻¹.",
                 "marks": 8,
                 "examTarget": [
+                  "CIE-2",
                   "SEE"
                 ],
                 "imp": true,
-                "freq": 2,
-                "rep2x": true
+                "freq": 3,
+                "rep2x": true,
+                "repCount": 3,
+                "pyq": [
+                  "CIE-2 (28-12-2026)"
+                ]
               },
               {
                 "id": "maths1_m5_q17",
@@ -7464,7 +7512,7 @@ const CIE2_PATTERNS={
  }
 };
 function impToggleBtn(s){if(!s||!["maths1","cprog1","ai1","ece1"].includes(s.id))return "";return `<span class="imp-tog" role="group" aria-label="Filter important"><button type="button" class="${st.impOnly?"":"on"}" data-a="impf" data-v="0" aria-pressed="${!st.impOnly}">All</button><button type="button" class="${st.impOnly?"on":""}" data-a="impf" data-v="1" aria-pressed="${!!st.impOnly}">IMP Only</button></span>`}
-function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const r2=(x&&x.rep2x)?`<span class="rep2x-tag">2× Repeated</span>`:"";if(!x||!x.imp)return r2+pyq;return `<span class="imp-tag">IMP</span><span class="cie2-rep ${x.freq>=3?"r3":(x.freq===2?"r2":"")}">${x.freq}×</span>`+r2+pyq}
+function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const rc=(x&&x.repCount>=2)?x.repCount:(x&&x.rep2x?2:0);const r2=rc?`<span class="rep2x-tag${rc>=3?" rep3x-tag":""}">${rc}× Repeated</span>`:"";if(!x||!x.imp)return r2+pyq;return `<span class="imp-tag">IMP</span><span class="cie2-rep ${x.freq>=3?"r3":(x.freq===2?"r2":"")}">${x.freq}×</span>`+r2+pyq}
 function cie2Btn(s){
  if(!s||!CIE2_PATTERNS[s.id])return '';
  return `<span class="cie-tog" role="group" aria-label="Exam mode"><button type="button" class="${st.cie2?'':'on'}" data-a="cie1tab" data-v="${s.id}" aria-pressed="${!st.cie2}">CIE-1</button><button type="button" class="${st.cie2?'on':''}" data-a="cie2" data-v="${s.id}" aria-pressed="${!!st.cie2}">CIE-2</button></span>`;
@@ -7583,6 +7631,51 @@ function cie2BuildAnsCard(ids,subjId){
 function cie2TabAnsHtml(id){
  return cie2BuildAnsCard([id],st.subj);
 }
+const MATHS1_CIE2_PAPER_2026={
+ inst:'Bapuji Institute of Engineering and Technology, Davangere–577004 (Autonomous, affiliated to VTU)',
+ dept:'Department of Mathematics',
+ course:'Applied Mathematics-I for CSE Stream',
+ code:'BCSMAT111',
+ sem:'I / CS',
+ test:'I. A. Test No. II',
+ date:'28-12-2026',
+ time:'11.00 – 12.15 pm',
+ maxMarks:30,
+ note:'Answer any one full question from each part.',
+ instructors:'Dr. NSB, Dr. KNA, Dr. VK, PGS, RMT, PGH, KGN, Dr. ABV, Dr. MBR, ARS, APC, MGR',
+ signed:'21/12/26 (Course Coordinator, Coordinator: DAAC, Program Coordinator)',
+ parts:[
+  {name:'PART A — Module 2 (Vector Calculus)',choices:[
+   [
+    {q:'Q1a',marks:7,rbt:'L3',co:'CO2',id:'maths1_m2_q5',rep:'3× Repeated',text:'Determine the angle between the surfaces x² + y² − z² = 4 and x² + y² − z − 13 = 0 at (2, 1, 2).'},
+    {q:'Q1b',marks:8,rbt:'L2',co:'—',id:'maths1_m2_q21',rep:'2× Repeated',text:'Show that <span class="vec">F</span> = (xî + yĵ)/(x² + y²) is both Solenoidal and irrotational.'}
+   ],
+   [
+    {q:'Q2a',marks:7,rbt:'L3',co:'CO2',id:'maths1_m2_q10',rep:'2× Repeated',text:'Determine the Directional Derivative of φ = x²yz³ at (1, 1, 1) in the direction <span class="vec">a</span> = î + ĵ + 2k̂.'},
+    {q:'Q2b',marks:8,rbt:'L2',co:'CO2',id:'maths1_m2_q28',rep:'3× Repeated',text:'Show that cylindrical system is orthogonal.'}
+   ]
+  ]},
+  {name:'PART B — Module 5 (Linear Algebra)',choices:[
+   [
+    {q:'Q3a',marks:7,rbt:'L3',co:'CO2',id:'maths1_m5_q22',rep:'3× Repeated',text:'Determine A⁺ where A = [[1, 1], [0, 1], [−1, 1]] by using Moore–Penrose pseudoinverse.'},
+    {q:'Q3b',marks:8,rbt:'L3',co:'CO2',id:'maths1_m5_q9',rep:'2× Repeated',text:'Compute the largest Eigen value and the corresponding Eigen vector of [[2, −1, 0], [−1, 2, −1], [0, −1, 2]] using Rayleigh’s power method. Take [1, 1, 1]ᵀ as the initial Eigen vector. Carryout 5 iterations.'}
+   ],
+   [
+    {q:'Q4a',marks:7,rbt:'L3',co:'CO2',id:'maths1_m5_q12',rep:'3× Repeated',text:'Diagonalize the matrix A = [[1, −1], [−1, 1]].'},
+    {q:'Q4b',marks:8,rbt:'L3',co:'CO2',id:'maths1_m5_q18',rep:'3× Repeated',text:'Verify Cayley–Hamilton theorem for the matrix A = [[1, 0, 2], [0, 2, 1], [2, 0, 3]] and determine A⁻¹.'}
+   ]
+  ]}
+ ]
+};
+window.MATHS1_CIE2_PAPER_2026=MATHS1_CIE2_PAPER_2026;
+function maths1Cie2PaperHtml(){
+ const P=MATHS1_CIE2_PAPER_2026;
+ const parts=P.parts.map(pt=>{
+  const chs=pt.choices.map((arr,ci)=>(ci>0?'<div style="text-align:center;margin:8px 0"><span style="display:inline-block;padding:2px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);font:700 11px/1.3 var(--fb);letter-spacing:.08em;color:var(--mute)">OR</span></div>':'')+arr.map(it=>`<div style="padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--surf);margin-top:6px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px"><b>${esc(it.q)}</b><span class="mk">[${it.marks}M · ${esc(it.rbt)} · ${esc(it.co)}]</span><span class="rep2x-tag${it.rep.startsWith('3')?' rep3x-tag':''}">${esc(it.rep)}</span><span class="pyq-tag">${esc(it.id)}</span></div><div style="font-size:13.5px;line-height:1.5">${it.text}</div></div>`).join('')).join('');
+  return `<div style="margin-top:10px"><div style="font:700 12.5px/1.3 var(--fb);color:var(--ink);letter-spacing:.02em">${esc(pt.name)}</div>${chs}</div>`;
+ }).join('');
+ return `<details class="cie2-day-sec" data-sec-key="maths1_cie2_official_paper_2026" style="margin-bottom:12px"><summary><span class="cie2-day-h"><span class="cie2-day-title">Official Question Paper — ${esc(P.test)} (${esc(P.date)})</span><span class="cie2-day-tag">30 Marks · ${esc(P.code)}</span></span><span class="cie2-day-meta"><span>8 / 8 matched</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><p class="mute" style="margin:0 0 6px;font-size:12.5px"><b>${esc(P.inst)}</b> · ${esc(P.dept)} · ${esc(P.course)} (${esc(P.code)}, Sem ${esc(P.sem)}) · ${esc(P.date)} | ${esc(P.time)} · Max. Marks: ${P.maxMarks}</p><p class="mute" style="margin:0 0 8px;font-size:12px"><i>${esc(P.note)}</i> · Instructors: ${esc(P.instructors)} · Signed: ${esc(P.signed)}</p>${parts}</div></details>`;
+}
 function cie2View(){
  const s=subs().find(z=>z.id===st.subj);
  if(!s||!CIE2_PATTERNS[s.id])return viewer();
@@ -7681,7 +7774,7 @@ function cie2View(){
   const exOpen=getCie2DayOpen('cprog1_extra',false);
   extraHtml=`<details class="cie2-day-sec cie2-extra-sec" data-sec-key="cprog1_extra"${exOpen?' open':''}><summary><span class="cie2-day-h"><span class="cie2-day-title">Extra Questions (${extraItems.length})</span><span class="cie2-day-tag">Optional · non-core</span></span><span class="cie2-day-meta"><span>${exDone}/${extraItems.length} done</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><div class="tpg">${exCards}</div></div></details>`;
  }
- return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}<span class="cie2-prog">${progTxt}</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${modsHtml}${extraHtml}`;
+ return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}<span class="cie2-prog">${progTxt}</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${s.id==='maths1'?maths1Cie2PaperHtml():''}${modsHtml}${extraHtml}`;
 }
 function fixedView(){
  const s=subs().find(z=>z.id===st.subj);
