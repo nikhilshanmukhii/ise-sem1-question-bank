@@ -7161,200 +7161,271 @@ const CIE2_PATTERNS={
   ]
  },
  "ai1": {
-  "mode": "sheet",
   "title": "Introduction to AI · CIE-2 Priority Sheet",
-  "subtitle": "Module 3 (Search Algorithms), Module 4 & Module 5 · Sorted highest priority first",
+  "subtitle": "Module 3 (7 Search Algorithms) · Module 4 (Top 5) · Module 5 (Top 5)",
+  "preserveOrder": true,
   "modules": [
    {
-    "heading": "Module 3: Search Algorithms",
+    "heading": "Module 3: Search Algorithms (7 Core)",
+    "shortLabel": "M3",
     "items": [
      {
-      "key": "a3_3",
-      "topic": "Search Algorithms (DFS, BFS & Heuristic)",
+      "key": "a3_dfs",
+      "core": true,
+      "topic": "7 Search Algorithms",
       "rep": 3,
       "ids": [
-       "ai1_m3_q9",
-       "ai1_m3_q10"
+       "ai1_m3_q9"
       ],
-      "labels": [
-       "DFS Trace",
-       "BFS Trace"
-      ],
-      "text": "Explain DFS & BFS working principles and trace step-by-step on graph (Source = 8, Goal = 12 / Goal = 3)."
+      "text": "DFS (Depth-First Search) — working principle, algorithm, and step-by-step graph trace."
      },
      {
-      "key": "a3_5",
-      "topic": "Search Algorithms (DFS, BFS & Heuristic)",
+      "key": "a3_dls",
+      "core": true,
+      "topic": "7 Search Algorithms",
       "rep": 2,
       "ids": [
-       "ai1_m3_q8",
-       "ai1_m3_q12"
+       "ai1_m3_q7"
       ],
-      "labels": [
-       "Uninformed vs Informed",
-       "Greedy Best-First"
-      ],
-      "text": "Explain informed (heuristic) search & Greedy Best-First Search algorithm with an example problem."
+      "text": "DLS (Depth-Limited Search) — concept, depth limit l, completeness, and overview."
      },
      {
-      "key": "a3_7",
-      "topic": "Search Algorithms (DFS, BFS & Heuristic)",
+      "key": "a3_bfs",
+      "core": true,
+      "topic": "7 Search Algorithms",
+      "rep": 3,
+      "ids": [
+       "ai1_m3_q10"
+      ],
+      "text": "BFS (Breadth-First Search) — working principle, queue-based traversal, and graph trace."
+     },
+     {
+      "key": "a3_ucs",
+      "core": true,
+      "topic": "7 Search Algorithms",
+      "rep": 2,
+      "ids": [
+       "ai1_m3_q7"
+      ],
+      "text": "UCS (Uniform Cost Search) — path-cost expansion, optimality, and overview."
+     },
+     {
+      "key": "a3_iddfs",
+      "core": true,
+      "topic": "7 Search Algorithms",
+      "rep": 2,
+      "ids": [
+       "ai1_m3_q11"
+      ],
+      "text": "IDDFS (Iterative Deepening DFS) — combining DFS space with BFS completeness."
+     },
+     {
+      "key": "a3_bidir",
+      "core": true,
+      "topic": "7 Search Algorithms",
+      "rep": 2,
+      "ids": [
+       "ai1_m3_q11"
+      ],
+      "text": "Bidirectional Search — forward & backward search meeting in the middle."
+     },
+     {
+      "key": "a3_gbfs",
+      "core": true,
+      "topic": "7 Search Algorithms",
+      "rep": 2,
+      "ids": [
+       "ai1_m3_q12"
+      ],
+      "text": "Greedy Best-First Search (Pure Heuristic) — heuristic function h(n) and example."
+     },
+     {
+      "key": "a3_other1",
+      "core": false,
+      "topic": "Other M3 Questions",
+      "rep": 2,
+      "ids": [
+       "ai1_m3_q8"
+      ],
+      "text": "Differentiate between uninformed and informed search strategies."
+     },
+     {
+      "key": "a3_other2",
+      "core": false,
+      "topic": "Other M3 Questions",
       "rep": 1,
-      "id": "ai1_m3_q7",
+      "ids": [
+       "ai1_m3_q7"
+      ],
       "text": "Describe the idea of search in AI and explain the properties of searching algorithms."
      }
     ]
    },
    {
-    "heading": "Module 4: Current Trends in AI, IoT & AIoT",
+    "heading": "Module 4: Current Trends in AI, IoT & AIoT (Top 5)",
+    "shortLabel": "M4",
     "items": [
      {
       "key": "a4_1",
-      "topic": "Responsible & Ethical AI",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 3,
       "ids": [
        "ai1_m4_q2",
        "ai1_m4_q1"
       ],
-      "labels": [
-       "Features",
-       "Ethical Concerns"
-      ],
       "text": "Describe the key features and ethical concerns of Responsible and Ethical AI for trustworthy AI systems."
      },
      {
       "key": "a4_2",
-      "topic": "AIaaS & Recent Trends",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 3,
       "ids": [
        "ai1_m4_q7",
        "ai1_m4_q5"
       ],
-      "labels": [
-       "Benefits & Challenges",
-       "Growth Factors"
-      ],
       "text": "Explain AIaaS (AI as a Service): benefits, challenges, growth factors, and vendors."
      },
      {
       "key": "a4_3",
-      "topic": "IoT, Sensors & AIoT",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
-      "id": "ai1_m4_q10",
+      "ids": [
+       "ai1_m4_q10"
+      ],
       "text": "Describe IoT: applications and products across smart homes, healthcare, agriculture, and smart cities."
      },
      {
       "key": "a4_4",
-      "topic": "IoT, Sensors & AIoT",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
       "ids": [
        "ai1_m4_q13",
        "ai1_m4_q14",
        "ai1_m4_q15"
       ],
-      "labels": [
-       "How It Works",
-       "Applications",
-       "Benefits & Challenges"
-      ],
       "text": "Explain AIoT (AI with IoT): operation, benefits, challenges, and real-world applications."
      },
      {
-      "key": "a4_5",
-      "topic": "AIaaS & Recent Trends",
-      "rep": 1,
-      "id": "ai1_m4_q8",
-      "text": "Explain briefly recent trends in AI with examples."
-     },
-     {
       "key": "a4_6",
-      "topic": "IoT, Sensors & AIoT",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 1,
-      "id": "ai1_m4_q12",
+      "ids": [
+       "ai1_m4_q12"
+      ],
       "text": "Discuss the different types of sensors with an example."
      },
      {
-      "key": "a4_7",
-      "topic": "AIaaS & Recent Trends",
+      "key": "a4_5",
+      "core": false,
+      "topic": "Other M4 Questions",
       "rep": 1,
-      "id": "ai1_m4_q9",
+      "ids": [
+       "ai1_m4_q8"
+      ],
+      "text": "Explain briefly recent trends in AI with examples."
+     },
+     {
+      "key": "a4_7",
+      "core": false,
+      "topic": "Other M4 Questions",
+      "rep": 1,
+      "ids": [
+       "ai1_m4_q9"
+      ],
       "text": "Explain neuromorphic computing and its challenges (and MARL)."
      },
      {
       "key": "a4_8",
-      "topic": "IoT, Sensors & AIoT",
+      "core": false,
+      "topic": "Other M4 Questions",
       "rep": 1,
-      "id": "ai1_m4_q11",
+      "ids": [
+       "ai1_m4_q11"
+      ],
       "text": "Brief the various benefits and challenges occurring in IoT implementation."
      }
     ]
    },
    {
-    "heading": "Module 5: Robotics, Drones & Industrial AI",
+    "heading": "Module 5: Robotics, Drones & Industrial AI (Top 5)",
+    "shortLabel": "M5",
     "items": [
      {
       "key": "a5_1",
-      "topic": "No-Code & Low-Code AI",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 3,
       "ids": [
        "ai1_m5_q6",
        "ai1_m5_q3",
        "ai1_m5_q8"
       ],
-      "labels": [
-       "Trad vs Low-Code",
-       "Tools",
-       "Pros & Cons"
-      ],
       "text": "Distinguish No-Code AI vs Low-Code AI (tools & usage, traditional vs low-code, advantages & limitations)."
      },
      {
       "key": "a5_2",
-      "topic": "Robotics & Drones",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
       "ids": [
        "ai1_m5_q1",
        "ai1_m5_q4"
       ],
-      "labels": [
-       "Define & Types",
-       "Examples"
-      ],
       "text": "Describe Robotics along with types of Robots (with examples) and main components of Robots."
      },
      {
       "key": "a5_3",
-      "topic": "Robotics & Drones",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
-      "id": "ai1_m5_q5",
+      "ids": [
+       "ai1_m5_q5"
+      ],
       "text": "Discuss how drones utilize AI and their applications in healthcare, agriculture, and emergency response."
      },
      {
       "key": "a5_4",
-      "topic": "Industrial AI Applications",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
-      "id": "ai1_m5_q10",
+      "ids": [
+       "ai1_m5_q10"
+      ],
       "text": "Explain the role of AI in healthcare and medical diagnosis (diagnosis, treatment, and patient care)."
      },
      {
       "key": "a5_5",
-      "topic": "Industrial AI Applications",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 1,
-      "id": "ai1_m5_q13",
+      "ids": [
+       "ai1_m5_q13"
+      ],
       "text": "Analyse the role of AI in agriculture and explain how it improves productivity and sustainability."
      },
      {
       "key": "a5_6",
-      "topic": "Industrial AI Applications",
+      "core": false,
+      "topic": "Other M5 Questions",
       "rep": 1,
-      "id": "ai1_m5_q11",
+      "ids": [
+       "ai1_m5_q11"
+      ],
       "text": "Explain the use of AI in finance (algorithmic trading and financial risk management)."
      },
      {
       "key": "a5_7",
-      "topic": "Industrial AI Applications",
+      "core": false,
+      "topic": "Other M5 Questions",
       "rep": 1,
-      "id": "ai1_m5_q14",
+      "ids": [
+       "ai1_m5_q14"
+      ],
       "text": "Explain AI in transportation (traffic management, autonomous vehicles, ride-sharing) and challenges."
      }
     ]
@@ -7362,148 +7433,218 @@ const CIE2_PATTERNS={
   ]
  },
  "ece1": {
-  "mode": "sheet",
   "title": "Basic ECE · CIE-2 Priority Sheet",
-  "subtitle": "Module 3 (Modulation & Propagation), Module 4 & Module 5 · Sorted highest priority first",
+  "subtitle": "Module 3 (Top 3) · Module 4 (Top 5) · Module 5 (Top 5)",
+  "preserveOrder": true,
   "modules": [
    {
-    "heading": "Module 3: Modulation & Radio Wave Propagation",
+    "heading": "Module 3: Communication Systems & Modulation (Top 3)",
+    "shortLabel": "M3",
     "items": [
      {
+      "key": "e3_1",
+      "core": true,
+      "topic": "Top 3 Questions",
+      "rep": 3,
+      "ids": [
+       "ece1_m3_q1",
+       "ece1_m3_q3"
+      ],
+      "text": "Explain the Basic / Modern Communication System with a neat block diagram."
+     },
+     {
+      "key": "e3_2",
+      "core": true,
+      "topic": "Top 3 Questions",
+      "rep": 3,
+      "ids": [
+       "ece1_m3_q2"
+      ],
+      "text": "Explain the Types of Communication Systems."
+     },
+     {
       "key": "e3_3",
-      "topic": "Analog & Digital Modulation",
+      "core": true,
+      "topic": "Top 3 Questions",
       "rep": 2,
-      "id": "ece1_m3_q5",
+      "ids": [
+       "ece1_m3_q5"
+      ],
       "text": "Explain Amplitude Modulation (AM) and Frequency Modulation (FM) with necessary diagrams."
      },
      {
       "key": "e3_4",
-      "topic": "Analog & Digital Modulation",
+      "core": false,
+      "topic": "Other M3 Questions",
       "rep": 2,
-      "id": "ece1_m3_q7",
-      "text": "With neat waveforms, explain FSK (paired with PSK in IA-2, and ASK in SEE)."
+      "ids": [
+       "ece1_m3_q7"
+      ],
+      "text": "With neat waveforms, explain digital modulation schemes: FSK, PSK, and ASK."
      },
      {
       "key": "e3_5",
-      "topic": "Communication Systems",
+      "core": false,
+      "topic": "Other M3 Questions",
       "rep": 1,
-      "id": "ece1_m3_q6",
-      "text": "With a neat diagram, explain the concept of radio wave propagation."
+      "ids": [
+       "ece1_m3_q6"
+      ],
+      "text": "With a neat diagram, explain the concept of radio wave propagation (and modes)."
+     },
+     {
+      "key": "e3_6",
+      "core": false,
+      "topic": "Other M3 Questions",
+      "rep": 1,
+      "ids": [
+       "ece1_m3_q4"
+      ],
+      "text": "Explain the functions of the transmitter and receiver (and multiplexing basics)."
      }
     ]
    },
    {
-    "heading": "Module 4: Embedded Systems & Sensors",
+    "heading": "Module 4: Embedded Systems & Sensors (Top 5)",
+    "shortLabel": "M4",
     "items": [
      {
       "key": "e4_1",
-      "topic": "7-Segment LED Display",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
       "ids": [
        "ece1_m4_q12",
        "ece1_m4_q11"
       ],
-      "labels": [
-       "Configurations",
-       "Interfacing"
-      ],
       "text": "State the configurations of a 7-segment LED display and explain its interfacing with a Microcontroller."
      },
      {
       "key": "e4_2",
-      "topic": "Embedded Systems Fundamentals",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
-      "id": "ece1_m4_q3",
+      "ids": [
+       "ece1_m4_q3"
+      ],
       "text": "List the major application areas of embedded systems."
      },
      {
       "key": "e4_3",
-      "topic": "Embedded Systems Fundamentals",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
-      "id": "ece1_m4_q7",
+      "ids": [
+       "ece1_m4_q7"
+      ],
       "text": "Explain the purpose of an Embedded System."
      },
      {
       "key": "e4_4",
-      "topic": "Sensors, Processors & Memory",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
-      "id": "ece1_m4_q10",
+      "ids": [
+       "ece1_m4_q10"
+      ],
       "text": "List the differences between sensors and actuators."
      },
      {
-      "key": "e4_5",
-      "topic": "Sensors, Processors & Memory",
-      "rep": 1,
-      "id": "ece1_m4_q8",
-      "text": "Explain the different types of Read Only Memory (ROM)."
-     },
-     {
-      "key": "e4_6",
-      "topic": "Embedded Systems Fundamentals",
-      "rep": 1,
-      "ids": [
-       "ece1_m4_q1",
-       "ece1_m4_q2"
-      ],
-      "labels": [
-       "Definition",
-       "Classification"
-      ],
-      "text": "Define an Embedded System and explain the classifications of embedded systems."
-     },
-     {
       "key": "e4_7",
-      "topic": "Sensors, Processors & Memory",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 1,
       "ids": [
        "ece1_m4_q5",
        "ece1_m4_q6"
       ],
-      "labels": [
-       "MPU vs MCU",
-       "RISC vs CISC"
-      ],
       "text": "List the differences between (i) Microprocessor vs Microcontroller and (ii) RISC vs CISC."
+     },
+     {
+      "key": "e4_5",
+      "core": false,
+      "topic": "Other M4 Questions",
+      "rep": 1,
+      "ids": [
+       "ece1_m4_q8"
+      ],
+      "text": "Explain the different types of Read Only Memory (ROM)."
+     },
+     {
+      "key": "e4_6",
+      "core": false,
+      "topic": "Other M4 Questions",
+      "rep": 1,
+      "ids": [
+       "ece1_m4_q1",
+       "ece1_m4_q2"
+      ],
+      "text": "Define an Embedded System and explain the classifications of embedded systems."
      }
     ]
    },
    {
-    "heading": "Module 5: Boolean Algebra & Combinational Logic",
+    "heading": "Module 5: Boolean Algebra & Combinational Logic (Top 5)",
+    "shortLabel": "M5",
     "items": [
      {
       "key": "e5_1",
-      "topic": "Boolean Algebra & Theorems",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
+      "ids": [
+       "ece1_m5_q1"
+      ],
       "text": "Express the Boolean function F(A, B, C) = A + BC in a sum of minterms."
      },
      {
       "key": "e5_2",
-      "topic": "Combinational Circuits & Gates",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
+      "ids": [
+       "ece1_m5_q4"
+      ],
       "text": "With truth table and circuit diagram, explain the operation of a Full Adder and write expressions for Sum and Carry."
      },
      {
       "key": "e5_3",
-      "topic": "Boolean Algebra & Theorems",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
+      "ids": [
+       "ece1_m5_q2"
+      ],
       "text": "State and prove DeMorgan’s theorem with its truth table for two variables."
      },
      {
       "key": "e5_4",
-      "topic": "Boolean Algebra & Theorems",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 2,
-      "text": "Minimize given Boolean function (realize using basic gates) and find complements of F₁, F₂ using DeMorgan’s theorem."
+      "ids": [
+       "ece1_m5_q3"
+      ],
+      "text": "Minimize given Boolean function (realize using basic gates) and find complements using DeMorgan’s theorem."
      },
      {
       "key": "e5_5",
-      "topic": "Number Systems & Conversions",
+      "core": true,
+      "topic": "Top 5 Questions",
       "rep": 1,
+      "ids": [
+       "ece1_m5_q6"
+      ],
       "text": "Solve: (i) (125.75)₁₀ = (?)₂, (ii) (175.21)₈ = (?)₁₆, (iii) (10011 − 1001)₂ using 2’s complement."
      },
      {
       "key": "e5_6",
-      "topic": "Combinational Circuits & Gates",
+      "core": false,
+      "topic": "Other M5 Questions",
       "rep": 1,
+      "ids": [
+       "ece1_m5_q5"
+      ],
       "text": "With truth tables and logic symbols, explain OR, NAND, and Exclusive-NOR (XNOR) logic gates."
      }
     ]
@@ -7721,14 +7862,24 @@ function cie2View(){
   return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${partsHtml}${skipBar}`;
  }
  const isCprogSplit=(s.id==='cprog1');
- const coreItems=isCprogSplit?pat.modules.flatMap(m=>m.items.filter(it=>it.sirImp)):pat.modules.flatMap(m=>m.items);
+ const isCoreSplit=!!pat.preserveOrder;
+ const coreItems=isCprogSplit?pat.modules.flatMap(m=>m.items.filter(it=>it.sirImp)):(isCoreSplit?pat.modules.flatMap(m=>m.items.filter(it=>it.core!==false)):pat.modules.flatMap(m=>m.items));
  const extraItems=isCprogSplit?pat.modules.flatMap(m=>m.items.filter(it=>!it.sirImp).map(it=>({it,modHeading:m.heading,modShort:(m.heading.match(/Module\s+\d+/i)||[''])[0]}))):[];
  const coreKeys=coreItems.map(it=>s.id+'_'+it.key);
  const doneCnt=coreKeys.filter(k=>CIE2_DONE[k]).length;
- const progTxt=isCprogSplit?`${doneCnt} / ${coreKeys.length} core done · ${extraItems.length} extra below`:`${doneCnt} / ${coreKeys.length} done`;
+ const progTxt=isCprogSplit?`${doneCnt} / ${coreKeys.length} core done · ${extraItems.length} extra below`:(isCoreSplit?`${doneCnt} / ${coreKeys.length} core done`:`${doneCnt} / ${coreKeys.length} done`);
  let serial=0;
+ const renderCie2Row=(it)=>{
+  serial++;
+  const ck=s.id+'_'+it.key,done=!!CIE2_DONE[ck];
+  const repCls=it.rep>=3?'r3':(it.rep===2?'r2':'');
+  const repPill=isCoreSplit&&it.rep>=2?`<span class="rep2x-tag${it.rep>=3?' rep3x-tag':''}">${it.rep}× Repeated</span>`:(it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:'');
+  const impPill=isCoreSplit?(it.rep>=2?'':`<span class="imp-tag">1×</span>`):(it.sirImp?`<span class="imp-tag">Sir IMP</span>`:`<span class="imp-tag">IMP</span>`);
+  return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${s.id==='maths1'?fmtQ(it.text):esc(it.text)}${impPill}${repPill}</p>${renderAnsBtns(it)}</div></div></article>`;
+ };
  const modsHtml=pat.modules.map((mod,mi)=>{
-  const modItems=isCprogSplit?mod.items.filter(it=>it.sirImp):mod.items;
+  const modItems=isCprogSplit?mod.items.filter(it=>it.sirImp):(isCoreSplit?mod.items.filter(it=>it.core!==false):mod.items);
+  const modOther=isCoreSplit?mod.items.filter(it=>it.core===false):[];
   const groups=new Map();
   modItems.forEach(it=>{
    const tn=it.topic||'Questions';
@@ -7739,19 +7890,19 @@ function cie2View(){
   const modDone=modItems.filter(it=>CIE2_DONE[s.id+'_'+it.key]).length;
   const cardsHtml=[...groups.entries()].map(([tname,items])=>{
    ti++;
-   const sorted=items.slice().sort((a,b)=>(b.rep-a.rep)||((b.sirImp?1:0)-(a.sirImp?1:0)));
+   const sorted=pat.preserveOrder?items.slice():items.slice().sort((a,b)=>(b.rep-a.rep)||((b.sirImp?1:0)-(a.sirImp?1:0)));
    const gDone=sorted.filter(it=>CIE2_DONE[s.id+'_'+it.key]).length;
-   const rows=sorted.map(it=>{
-    serial++;
-    const ck=s.id+'_'+it.key,done=!!CIE2_DONE[ck];
-    const repCls=it.rep>=3?'r3':(it.rep===2?'r2':'');
-    return `<article class="q cie2-q${done?' cie2-done-item':''}" style="--sc:${col};margin-top:8px"><div class="cie2-list-row"><label class="cie2-chk-wrap"><input type="checkbox" class="cie2-chk" data-c2chk="${ck}"${done?' checked':''} aria-label="Mark completed"><span class="cie2-no">#${serial}</span></label><div class="cie2-qbody"><p class="qt" style="margin:0">${s.id==='maths1'?fmtQ(it.text):esc(it.text)}${it.sirImp?`<span class="imp-tag">Sir IMP</span>`:`<span class="imp-tag">IMP</span>`}${it.rep>0?`<span class="cie2-rep ${repCls}">${it.rep}×</span>`:""}</p>${renderAnsBtns(it)}</div></div></article>`;
-   }).join('');
-   return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">TOPIC ${ti}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${gDone}/${sorted.length} · ${sorted.length} Q</span></div><h3 style="margin:2px 0 4px;font:700 15px/1.25 var(--fd);color:var(--ink)">${esc(tname)}</h3><div class="list" style="--sc:${col}">${rows}</div></div>`;
+   const rows=sorted.map(renderCie2Row).join('');
+   return `<div class="tpc" style="--sc:${col};cursor:default"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="tpl">${isCoreSplit?esc(tname):('TOPIC '+ti)}</span><span class="cie2-prog" style="padding:2px 8px;font-size:11px">${gDone}/${sorted.length} · ${sorted.length} Q</span></div>${isCoreSplit?'':`<h3 style="margin:2px 0 4px;font:700 15px/1.25 var(--fd);color:var(--ink)">${esc(tname)}</h3>`}<div class="list" style="--sc:${col}">${rows}</div></div>`;
   }).join('');
+  let otherToggle='';
+  if(modOther.length){
+   const oKey=s.id+'_other_'+mi,oOpen=getCie2DayOpen(oKey,false),mLbl=mod.shortLabel||('M'+(mi+3));
+   otherToggle=`<details class="cie2-day-sec cie2-extra-sec" data-sec-key="${esc(oKey)}"${oOpen?' open':''} style="margin-top:10px"><summary><span class="cie2-day-h"><span class="cie2-day-title">Show other ${esc(mLbl)} questions (${modOther.length})</span></span><span class="cie2-day-meta"><span>${modOther.length} extra</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><div class="list" style="--sc:${col}">${modOther.map(renderCie2Row).join('')}</div></div></details>`;
+  }
   const meta=schedModMeta(s.id,mi,si);
-  const inner=`<div class="tpg">${cardsHtml}</div>`;
-  return wrapDaySec(s.id+'_m'+mi,mod.heading,meta,`${modDone}/${modItems.length}${isCprogSplit?' core':''} done · ${groups.size} topics`,inner);
+  const inner=`<div class="tpg">${cardsHtml}</div>${otherToggle}`;
+  return wrapDaySec(s.id+'_m'+mi,mod.heading,meta,`${modDone}/${modItems.length}${(isCprogSplit||isCoreSplit)?' core':''} done${isCoreSplit?'':' · '+groups.size+' topics'}`,inner);
  }).join('');
  let extraHtml='';
  if(isCprogSplit&&extraItems.length){
