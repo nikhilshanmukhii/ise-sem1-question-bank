@@ -1035,6 +1035,40 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .ans.cie2-polish details.read-first summary{cursor:pointer;font-weight:700;font-size:12.5px;color:var(--foc)}
 .ans.cie2-polish details.read-first ul{margin:6px 0 0;gap:3px}
 .ans.cie2-polish details.read-first ul li{padding:3px 4px;border-bottom:0;font-size:12.5px}
+.vsd-btn{display:inline-flex;align-items:center;gap:7px;margin:4px 0 8px;padding:5px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);color:var(--ink);font:600 12px/1.2 var(--fb);cursor:pointer;transition:border-color .15s,background .15s}
+.vsd-btn:hover{border-color:#3186ff;background:#dcf1ff22}
+.vsd-btn[aria-expanded="true"]{border-color:#3186ff;background:color-mix(in srgb,#3186ff 12%,var(--surf2))}
+.vsd-dot{width:8px;height:8px;border-radius:999px;background:#3186ff;display:inline-block;flex-shrink:0}
+.vsd-panel{margin:4px 0 12px;padding:12px;border-radius:14px;border:1px solid var(--bd);background:var(--surf2);min-width:0;max-width:100%;box-sizing:border-box}
+.vsd-svg{width:100%;height:auto;display:block;max-width:560px;margin:0 auto 10px}
+.vsd-svg g[data-step]{cursor:pointer}
+.vsd-svg .node-bg{fill:var(--surf,#fff);stroke:#94a3b8;stroke-width:1.4;transition:fill .15s,stroke .15s,stroke-width .15s}
+.vsd-svg .node-txt{fill:var(--ink,#0f172a);font:400 14px/1.2 var(--fb,system-ui,sans-serif)}
+.vsd-svg .node-sub{fill:var(--mute,#64748b);font:400 12px/1.2 var(--fb,system-ui,sans-serif)}
+.vsd-svg .edge{stroke:#64748b;stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+.vsd-svg g[data-step].is-on .node-bg{fill:#dcf1ff;stroke:#3186ff;stroke-width:2.2}
+.vsd-svg g[data-step].is-sec .node-bg{fill:#daf9d4;stroke:#008052;stroke-width:2}
+.vsd-svg g[data-step].is-on .node-txt{fill:#0b3a82}
+.vsd-svg g[data-step].is-sec .node-txt{fill:#044e32}
+.vsd-svg .hl-blue{stroke:#3186ff;fill:#dcf1ff;stroke-width:2.2}
+.vsd-svg .hl-green{stroke:#008052;fill:#daf9d4;stroke-width:2.2}
+.vsd-svg .hl-open{fill:none}
+.vsd-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;justify-content:center}
+.vsd-chip{padding:5px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--surf,#fff);color:var(--ink);font:500 12px/1.2 var(--fb);cursor:pointer;white-space:nowrap}
+.vsd-chip.is-on{background:#dcf1ff;border-color:#3186ff;color:#0b3a82;font-weight:600}
+.vsd-chip.is-sec{background:#daf9d4;border-color:#008052;color:#044e32}
+.vsd-calc{padding:9px 12px;border-radius:10px;background:var(--surf,#fff);border:1px solid var(--bd);font:450 13px/1.55 var(--fb);color:var(--ink);overflow-x:auto}
+.vsd-calc .vsd-step b{color:#0b3a82}
+:root[data-theme=dark] .vsd-calc .vsd-step b{color:#93c5fd}
+:root[data-theme=dark] .vsd-svg .node-bg{fill:#1e293b;stroke:#475569}
+:root[data-theme=dark] .vsd-svg .node-txt{fill:#e2e8f0}
+:root[data-theme=dark] .vsd-svg g[data-step].is-on .node-bg{fill:#1e3a5f;stroke:#60a5fa}
+:root[data-theme=dark] .vsd-svg g[data-step].is-sec .node-bg{fill:#123828;stroke:#34d399}
+:root[data-theme=dark] .vsd-svg g[data-step].is-on .node-txt{fill:#dbeafe}
+:root[data-theme=dark] .vsd-svg g[data-step].is-sec .node-txt{fill:#d1fae5}
+:root[data-theme=dark] .vsd-chip{background:#1e293b;color:#e2e8f0}
+:root[data-theme=dark] .vsd-chip.is-on{background:#1e3a5f;border-color:#60a5fa;color:#dbeafe}
+:root[data-theme=dark] .vsd-calc{background:#0f172a}
 .ans.cie2-polish p{margin:0 0 8px;font:450 13.5px/1.6 var(--fb);color:var(--ink)}
 .ans.cie2-polish ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:5px}
 .ans.cie2-polish ul li{padding:5px 8px;border-radius:7px;font:450 13.5px/1.6 var(--fb);color:var(--ink);border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}
@@ -8372,6 +8406,44 @@ document.addEventListener('toggle',e=>{
     const cap=box.querySelector('#hdLbCap');
     if(cap)cap.textContent=(lbl||((typeof diagTitleFor==='function')?diagTitleFor(src,im.alt):(im.alt||'')))+(note?(' — '+note):'');
     box.classList.add('open');
+  });
+})();
+</script>
+<script>
+(function(){
+  function setStep(panel, step){
+    const k=String(step);
+    panel.dataset.active=k;
+    panel.querySelectorAll('.vsd-chip[data-step]').forEach(c=>{
+      const on=c.dataset.step===k;
+      c.classList.toggle('is-on',on);
+      c.setAttribute('aria-pressed',on?'true':'false');
+    });
+    panel.querySelectorAll('.vsd-svg g[data-step]').forEach(g=>{
+      const s=g.dataset.step;
+      g.classList.toggle('is-on',s===k);
+      g.classList.toggle('is-sec',g.dataset.sec===k);
+    });
+    panel.querySelectorAll('.vsd-calc .vsd-step').forEach(d=>{
+      d.hidden=d.dataset.step!==k;
+    });
+  }
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('.vsd-btn');
+    if(btn){
+      const panel=btn.nextElementSibling;
+      if(!panel||!panel.classList.contains('vsd-panel'))return;
+      const open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',open?'false':'true');
+      panel.hidden=open;
+      if(!open&&!panel.dataset.active)setStep(panel,0);
+      return;
+    }
+    const target=e.target.closest('.vsd-chip[data-step], .vsd-svg g[data-step]');
+    if(!target)return;
+    const panel=target.closest('.vsd-panel');
+    if(!panel)return;
+    setStep(panel,target.dataset.step);
   });
 })();
 </script></body>
