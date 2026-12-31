@@ -524,7 +524,7 @@ label.b{cursor:pointer}
 @media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
-<script src="typed-answers.js?v=20261231_maths_cie2"></script>
+<script src="typed-answers.js?v=20261231_all5_cie2"></script>
 
 <script>window.SNIPS={};</script>
 <style id="ise-topics">
@@ -7696,7 +7696,7 @@ const CIE2_PATTERNS={
  }
 };
 function impToggleBtn(s){if(!s||!["maths1","cprog1","ai1","ece1"].includes(s.id))return "";return `<span class="imp-tog" role="group" aria-label="Filter important"><button type="button" class="${st.impOnly?"":"on"}" data-a="impf" data-v="0" aria-pressed="${!st.impOnly}">All</button><button type="button" class="${st.impOnly?"on":""}" data-a="impf" data-v="1" aria-pressed="${!!st.impOnly}">IMP Only</button></span>`}
-function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const rc=(x&&x.repCount>=2)?x.repCount:(x&&x.rep2x?2:0);const r2=rc?`<span class="rep2x-tag${rc>=3?" rep3x-tag":""}">${rc}× Repeated</span>`:"";if(!x||!x.imp)return r2+pyq;return `<span class="imp-tag">IMP</span><span class="cie2-rep ${x.freq>=3?"r3":(x.freq===2?"r2":"")}">${x.freq}×</span>`+r2+pyq}
+function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const rc=(x&&x.repCount>=2)?x.repCount:(x&&x.rep2x?2:0);const r2=rc?`<span class="rep2x-tag${rc>=3?" rep3x-tag":""}">${rc}× Repeated</span>`:"";const sc=(x&&x.seeCore)?`<span class="see-core-tag">SEE Core</span>`:"";if(!x||!x.imp)return r2+pyq+sc;return `<span class="imp-tag">IMP</span><span class="cie2-rep ${x.freq>=3?"r3":(x.freq===2?"r2":"")}">${x.freq}×</span>`+r2+pyq+sc}
 function cie2Btn(s){
  if(!s||!CIE2_PATTERNS[s.id])return '';
  return `<span class="cie-tog" role="group" aria-label="Exam mode"><button type="button" class="${st.cie2?'':'on'}" data-a="cie1tab" data-v="${s.id}" aria-pressed="${!st.cie2}">CIE-1</button><button type="button" class="${st.cie2?'on':''}" data-a="cie2" data-v="${s.id}" aria-pressed="${!!st.cie2}">CIE-2</button></span>`;
@@ -7862,6 +7862,149 @@ function maths1Cie2PaperHtml(){
  }).join('');
  return `<details class="cie2-day-sec" data-sec-key="maths1_cie2_official_paper_2026" style="margin-bottom:12px"><summary><span class="cie2-day-h"><span class="cie2-day-title">Official Question Paper — ${esc(P.test)} (${esc(P.date)})</span><span class="cie2-day-tag">30 Marks · ${esc(P.code)}</span></span><span class="cie2-day-meta"><span>8 / 8 matched</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><p class="mute" style="margin:0 0 6px;font-size:12.5px"><b>${esc(P.inst)}</b> · ${esc(P.dept)} · ${esc(P.course)} (${esc(P.code)}, Sem ${esc(P.sem)}) · ${esc(P.date)} | ${esc(P.time)} · Max. Marks: ${P.maxMarks}</p><p class="mute" style="margin:0 0 8px;font-size:12px"><i>${esc(P.note)}</i> · Instructors: ${esc(P.instructors)} · Signed: ${esc(P.signed)}</p>${parts}</div></details>`;
 }
+
+const OFFICIAL_CIE2_PAPERS = {
+ chem1: {
+  title: 'Applied Chemistry (BCSCHE112)',
+  code: 'BCSCHE112', test: 'I. A. Test No. II', date: '28-12-2026', time: '3:30–4:45 PM', maxMarks: 30,
+  cieTag: 'CIE-2 (28-12-2026)',
+  items: [
+   { q: 'Q1a', mod: 'M3', marks: 8, rbt: 'L2', co: 'CO2', rep: 3, seeCore: true, text: 'TiO₂-RAM synthesis by Sol-Gel method.', rx: /tio.?2|sol.?gel/i },
+   { q: 'Q1b', mod: 'M3', marks: 7, rbt: 'L2', co: 'CO2', rep: 3, seeCore: true, text: 'Organic vs. Inorganic memory devices.', rx: /organic.*inorganic.*memory|inorganic.*organic/i },
+   { q: 'Q2a', mod: 'M3', marks: 8, rbt: 'L2', co: 'CO2', rep: 3, seeCore: true, text: 'LEDs (and OLEDs): construction, working & applications.', rx: /\bled\b.*oled|oled.*\bled\b/i },
+   { q: 'Q2b', mod: 'M3', marks: 7, rbt: 'L2', co: 'CO2', rep: 3, seeCore: true, text: 'QLEDs (and AMOLED): properties & applications.', rx: /qled|amoled/i },
+   { q: 'Q3a', mod: 'M4', marks: 8, rbt: 'L2', co: 'CO3', rep: 2, seeCore: true, text: 'QDSSCs (and DSSCs): construction, working & applications.', rx: /qdssc|dssc|quantum dot/i },
+   { q: 'Q3b', mod: 'M4', marks: 7, rbt: 'L3', co: 'CO4', rep: 4, seeCore: true, text: 'Polymer Mn, Mw & PDI Numerical (20% 25k, 35% 15k, 45% 30k g/mol).', rx: /\bmn\b.*\bmw\b|pdi|molecular weight/i },
+   { q: 'Q4a', mod: 'M5', marks: 8, rbt: 'L2', co: 'CO3', rep: 2, seeCore: true, text: 'E-Waste: define, sources & composition.', rx: /e-?waste.*(define|source|composition)/i },
+   { q: 'Q4b', mod: 'M4', marks: 7, rbt: 'L3', co: 'CO4', rep: 4, seeCore: true, text: 'Polymer Mn, Mw & PDI Numerical (200×10⁴, 350×10⁶, 500×10⁸ g/mol).' }
+  ],
+  extraSeeCore: [
+   { mod: 1, rx: /concentration cell/i, rep: 2 }
+  ]
+ },
+ cprog1: {
+  title: 'Programming in C (BCSPSC115)',
+  code: 'BCSPSC115', test: 'I. A. Test No. II', date: '30-12-2026', time: '11:00–12:15 PM', maxMarks: 30, quizMarks: 10,
+  cieTag: 'CIE-2 (30-12-2026)', quizTag: 'CIE-2 Quiz (30-12-2026)',
+  items: [
+   { q: 'Q1a', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO3', rep: 3, seeCore: true, text: 'Functions general form (syntax) & example.', rx: /general form.*function|function.*syntax/i },
+   { q: 'Q1b', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO3', rep: 3, seeCore: true, text: 'Types of function arguments (call-by-value / call-by-reference).', rx: /call.by.value|function argument/i },
+   { q: 'Q2a', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO3', rep: 3, seeCore: true, text: 'Recursion: factorial using recursive function.', rx: /recurs.*factorial|factorial.*recurs/i },
+   { q: 'Q2b', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO3', rep: 3, seeCore: true, text: 'DMA: malloc(), calloc(), realloc(), free().', rx: /malloc|dynamic memory/i },
+   { q: 'Q3a', mod: 'M5', marks: 6, rbt: 'L2', co: 'CO4', rep: 2, seeCore: true, text: 'Structure declaration, initialization & member access.', rx: /structure.*(declar|init|access)/i },
+   { q: 'Q3b', mod: 'M5', marks: 6, rbt: 'L2', co: 'CO4', rep: 3, seeCore: true, text: 'Structure vs. Union comparison.', rx: /structure.*union|union.*structure/i },
+   { q: 'Q4a', mod: 'M5', marks: 6, rbt: 'L2', co: 'CO4', rep: 2, seeCore: true, text: 'Array of structures.', rx: /array of struct/i },
+   { q: 'Q4b', mod: 'M5', marks: 6, rbt: 'L2', co: 'CO4', rep: 3, seeCore: true, text: 'Enumeration (enum) & typedef.', rx: /\benum\b|typedef/i },
+   { q: 'Q5a', mod: 'M3', marks: 6, rbt: 'L3', co: 'CO5', rep: 2, seeCore: true, text: 'Binary Search (Library Bookshelf ID).', rx: /binary search/i },
+   { q: 'Q6b', mod: 'M3', marks: 6, rbt: 'L3', co: 'CO5', rep: 2, seeCore: true, text: 'Swap two balances using pointers (ATM system).', rx: /swap.*pointer/i }
+  ],
+  quiz: [
+   '1. Bubble Sort', '2. return_type function_name(parameter_list)', '3. Multiple indirection', '4. 10', '5. realloc()',
+   '6. struct', '7. .', '8. ->', '9. All members share the same memory location.', '10. 0'
+  ],
+  extraSeeCore: [
+   { mod: 1, rx: /basic data type/i, rep: 3 },
+   { mod: 2, rx: /\bloop|while.*do-while/i, rep: 3 }
+  ]
+ },
+ ai1: {
+  title: 'Introduction to AI (BFYETC113)',
+  code: 'BFYETC113', test: 'I. A. Test No. II', date: '29-12-2026', time: '11:00–12:15 PM', maxMarks: 30, quizMarks: 10,
+  cieTag: 'CIE-2 (29-12-2026)', quizTag: 'CIE-2 Quiz (29-12-2026)',
+  items: [
+   { q: 'Q1a', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO4', rep: 3, seeCore: true, text: 'Responsible AI key characteristics.', rx: /responsible.*ai/i },
+   { q: 'Q1b', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO4', rep: 2, seeCore: false, text: 'Recent trends in AI (explain any two).', rx: /recent trends/i },
+   { q: 'Q2a', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO4', rep: 3, seeCore: true, text: 'AIaaS advantages & challenges.', rx: /aiaas/i },
+   { q: 'Q2b', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO4', rep: 2, seeCore: false, text: 'AIoT benefits & challenges (smart cities / healthcare).', rx: /aiot/i },
+   { q: 'Q3a', mod: 'M5', marks: 6, rbt: 'L2', co: 'CO5', rep: 3, seeCore: true, text: 'Robotics & types of robots.', rx: /robotics.*types|types of robot/i },
+   { q: 'Q3b', mod: 'M5', marks: 6, rbt: 'L2', co: 'CO5', rep: 3, seeCore: true, text: 'Drones in agriculture (crop yield & resources).', rx: /drones/i },
+   { q: 'Q4a', mod: 'M5', marks: 6, rbt: 'L2', co: 'CO5', rep: 3, seeCore: true, text: 'No-Code AI & importance for non-technical users.', rx: /no-?code/i },
+   { q: 'Q4b', mod: 'M5', marks: 6, rbt: 'L2', co: 'CO5', rep: 2, seeCore: false, text: 'AI in healthcare (early disease detection).', rx: /healthcare/i },
+   { q: 'Q5',  mod: 'M3', marks: 6, rbt: 'L2', co: 'CO3', rep: 2, seeCore: false, text: 'Search problem components & properties.', rx: /properties of search/i },
+   { q: 'Q6',  mod: 'M3', marks: 6, rbt: 'L2', co: 'CO3', rep: 3, seeCore: true, text: 'DFS trace (Source = 8 → Goal = 12).', rx: /depth first search|\bdfs\b/i, svg: "<svg viewBox=\"0 0 430 225\" width=\"430\" height=\"225\" role=\"img\" aria-label=\"Fig. 1 DFS Tree: 8 to 5,4; 5 to 9,7; 7 to 1,12; 12 to 2; 4 to 11; 11 to 3\" style=\"max-width:420px;width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:8px;margin:8px 0 2px;display:block\">\n  <text x=\"12\" y=\"18\" font-family=\"Segoe UI,system-ui,sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#1e293b\">Fig. 1 — DFS Tree (Source = 8 → Goal = 12)</text>\n  <g stroke=\"#475569\" stroke-width=\"1.8\">\n    <line x1=\"210\" y1=\"44\" x2=\"120\" y2=\"88\"/><line x1=\"210\" y1=\"44\" x2=\"310\" y2=\"88\"/>\n    <line x1=\"120\" y1=\"88\" x2=\"62\" y2=\"136\"/><line x1=\"120\" y1=\"88\" x2=\"178\" y2=\"136\"/>\n    <line x1=\"178\" y1=\"136\" x2=\"132\" y2=\"182\"/><line x1=\"178\" y1=\"136\" x2=\"226\" y2=\"182\"/>\n    <line x1=\"226\" y1=\"182\" x2=\"292\" y2=\"182\"/>\n    <line x1=\"310\" y1=\"88\" x2=\"310\" y2=\"136\"/>\n    <line x1=\"310\" y1=\"136\" x2=\"380\" y2=\"182\"/>\n  </g>\n  <g font-family=\"Segoe UI,system-ui,sans-serif\" font-size=\"12\" font-weight=\"700\" text-anchor=\"middle\">\n    <circle cx=\"210\" cy=\"44\" r=\"15\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"210\" y=\"48\" fill=\"#1e3a8a\">8</text>\n    <circle cx=\"120\" cy=\"88\" r=\"14\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"120\" y=\"92\" fill=\"#0f172a\">5</text>\n    <circle cx=\"310\" cy=\"88\" r=\"14\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"310\" y=\"92\" fill=\"#0f172a\">4</text>\n    <circle cx=\"62\" cy=\"136\" r=\"14\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"62\" y=\"140\" fill=\"#0f172a\">9</text>\n    <circle cx=\"178\" cy=\"136\" r=\"14\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"178\" y=\"140\" fill=\"#0f172a\">7</text>\n    <circle cx=\"310\" cy=\"136\" r=\"14\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"310\" y=\"140\" fill=\"#0f172a\">11</text>\n    <circle cx=\"132\" cy=\"182\" r=\"14\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"132\" y=\"186\" fill=\"#0f172a\">1</text>\n    <circle cx=\"226\" cy=\"182\" r=\"15\" fill=\"#dcfce7\" stroke=\"#0f766e\" stroke-width=\"2\"/><text x=\"226\" y=\"186\" fill=\"#14532d\">12</text>\n    <circle cx=\"292\" cy=\"182\" r=\"14\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"292\" y=\"186\" fill=\"#0f172a\">2</text>\n    <circle cx=\"380\" cy=\"182\" r=\"14\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.8\"/><text x=\"380\" y=\"186\" fill=\"#0f172a\">3</text>\n  </g>\n  <text x=\"12\" y=\"214\" font-family=\"Segoe UI,system-ui,sans-serif\" font-size=\"10.5\" fill=\"#64748b\">Blue: Source (8) · Green: Goal (12) · Edges: 8→{5,4}, 5→{9,7}, 7→{1,12}, 12→{2}, 4→{11}, 11→{3}</text>\n</svg>" }
+  ],
+  quiz: [
+   '1. B (DFS)', '2. C (Completeness)', '3. B (Gender-biased hiring)', '4. C (Cloud platforms)', '5. C (Sensors)',
+   '6. B (IoT collects, AIoT analyzes)', '7. D (Manual robot)', '8. C (Non-programmers build AI)', '9. B (Precision farming)', '10. A (Drag-and-drop)'
+  ]
+ },
+ ece1: {
+  title: 'Basic Electronics & Communication (BECESC114)',
+  code: 'BECESC114', test: 'I. A. Test No. II', date: '29-12-2026', time: '3:30–4:45 PM', maxMarks: 30, quizMarks: 10,
+  cieTag: 'CIE-2 (29-12-2026)', quizTag: 'CIE-2 Quiz (29-12-2026)',
+  items: [
+   { q: 'Q1',  mod: 'M3', marks: 6, rbt: 'L2', co: 'CO2', rep: 3, seeCore: true, text: 'Modulation: AM & FM with neat waveforms.', rx: /amplitude modulation|\bam\b.*\bfm\b/i },
+   { q: 'Q2',  mod: 'M3', marks: 6, rbt: 'L2', co: 'CO2', rep: 2, seeCore: false, text: 'Radio wave propagation.', rx: /radio wave propagation/i },
+   { q: 'Q3a', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO1', rep: 2, seeCore: false, text: 'Embedded system & general vs embedded comparison.', rx: /general computing|embedded.*general/i },
+   { q: 'Q3b', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO1', rep: 3, seeCore: true, text: 'Purpose of Embedded system.', rx: /purpose of.*embedded/i },
+   { q: 'Q4a', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO1', rep: 2, seeCore: false, text: 'Classification of Embedded system by Generation.', rx: /classification.*embedded/i },
+   { q: 'Q4b', mod: 'M4', marks: 6, rbt: 'L2', co: 'CO1', rep: 3, seeCore: true, text: '7-segment LED display interfacing with microcontroller.', rx: /7-segment.*interfac|interfac.*7-segment/i },
+   { q: 'Q5a', mod: 'M5', marks: 6, rbt: 'L3', co: 'CO3', rep: 2, seeCore: false, text: 'Base conversions: (101101)₂ → dec/hex & (95)₁₀ → bin/oct.', rx: /2.s complement|125\.75|base conv/i },
+   { q: 'Q5b', mod: 'M5', marks: 6, rbt: 'L3', co: 'CO3', rep: 3, seeCore: true, text: 'Full Adder design & logic gate circuit.', rx: /full adder/i },
+   { q: 'Q6a', mod: 'M5', marks: 6, rbt: 'L3', co: 'CO3', rep: 3, seeCore: true, text: 'Sum of minterms: F(x, y, z) = (xy + z)(y + xz).', rx: /sum of minterms/i },
+   { q: 'Q6b', mod: 'M5', marks: 6, rbt: 'L3', co: 'CO3', rep: 3, seeCore: true, text: 'DeMorgan’s Theorem (2 variables).', rx: /demorgan/i }
+  ],
+  quiz: [
+   '1. C (Sum and Carry)', '2. B (Dedicated task)', '3. C (16)', '4. D (Inputs are different)', '5. D (All of the above)',
+   '6. B (Phase)', '7. A (Read Only Memory)', '8. A (A+B)', '9. C (General-purpose desktop PC)', '10. C (A)'
+  ]
+ }
+};
+window.OFFICIAL_CIE2_PAPERS = OFFICIAL_CIE2_PAPERS;
+function officialCie2PaperHtml(sid) {
+ const P = OFFICIAL_CIE2_PAPERS[sid];
+ if (!P) return '';
+ const rows = P.items.map(it => {
+  const repCls = it.rep >= 3 ? ' rep3x-tag' : '';
+  const repPill = '<span class="rep2x-tag' + repCls + '">' + it.rep + '× Repeated</span>';
+  const seePill = it.seeCore ? '<span class="see-core-tag">SEE Core</span>' : '';
+  const datePill = '<span class="pyq-tag">' + esc(P.cieTag) + '</span>';
+  const svgHtml = it.svg ? it.svg : '';
+  return '<div style="padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--surf);margin-top:6px"><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px"><b>' + esc(it.q) + '</b><span class="mk">[' + esc(it.mod) + ' · ' + it.marks + 'M · ' + esc(it.rbt) + ' · ' + esc(it.co) + ']</span>' + repPill + datePill + seePill + '</div><div style="font-size:13.5px;line-height:1.5">' + esc(it.text) + '</div>' + svgHtml + '</div>';
+ }).join('');
+ const quizHtml = (P.quiz && P.quiz.length)
+  ? '<details class="cie2-day-sec" data-sec-key="' + esc(sid) + '_official_quiz_2026" style="margin-top:10px"><summary><span class="cie2-day-h"><span class="cie2-day-title">' + esc(P.quizTag || 'CIE-2 Quiz') + ' — Answer Key</span><span class="cie2-day-tag">10 × 1M</span></span><span class="cie2-day-meta"><span>10 MCQs</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px">' + P.quiz.map(a => '<div style="padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--surf);font-size:13px">' + esc(a) + '</div>').join('') + '</div></div></details>'
+  : '';
+ return '<details class="cie2-day-sec" data-sec-key="' + esc(sid) + '_official_paper_2026" style="margin-bottom:12px"><summary><span class="cie2-day-h"><span class="cie2-day-title">Official Question Paper — ' + esc(P.test) + ' (' + esc(P.date) + ')</span><span class="cie2-day-tag">' + P.maxMarks + 'M' + (P.quizMarks ? ' + ' + P.quizMarks + 'M Quiz' : '') + ' · ' + esc(P.code) + '</span></span><span class="cie2-day-meta"><span>' + esc(P.time) + '</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body">' + rows + quizHtml + '</div></details>';
+}
+(function syncOfficialCie2Badges(){
+ try {
+  if (typeof DATA === 'undefined' || !DATA.sem1_c_cycle) return;
+  for (const [sid, P] of Object.entries(OFFICIAL_CIE2_PAPERS)) {
+   const subj = DATA.sem1_c_cycle.subjects.find(z => z.id === sid);
+   if (!subj) continue;
+   P.items.forEach(it => {
+    if (!it.rx) return;
+    const mno = parseInt(String(it.mod).replace(/\D+/g, ''), 10);
+    const mod = subj.modules.find(m => m.moduleNo === mno);
+    if (!mod) return;
+    mod.questions.forEach(q => {
+     if (it.rx.test(q.text || '')) {
+      q.imp = true;
+      q.freq = Math.max(q.freq || 0, it.rep);
+      q.rep2x = true;
+      q.repCount = Math.max(q.repCount || 0, it.rep);
+      if (it.seeCore) q.seeCore = true;
+      q.pyq = Array.isArray(q.pyq) ? q.pyq : [];
+      if (!q.pyq.includes(P.cieTag)) q.pyq.push(P.cieTag);
+     }
+    });
+   });
+   (P.extraSeeCore || []).forEach(ex => {
+    const mod = subj.modules.find(m => m.moduleNo === ex.mod);
+    if (!mod) return;
+    mod.questions.forEach(q => {
+     if (ex.rx.test(q.text || '')) {
+      q.seeCore = true;
+      q.imp = true;
+      q.rep2x = true;
+      q.repCount = Math.max(q.repCount || 0, ex.rep || 2);
+     }
+    });
+   });
+  }
+ } catch (e) {}
+})();
 function cie2View(){
  const s=subs().find(z=>z.id===st.subj);
  if(!s||!CIE2_PATTERNS[s.id])return viewer();
@@ -7904,7 +8047,7 @@ function cie2View(){
    return wrapDaySec(s.id+'_p'+pi,part.heading,meta,qCnt+' items',chHtml);
   }).join('');
   const skipBar=(s.id==='chem1'&&skippedCnt>0)?`<div class="cie2-skip-bar noprint"><button type="button" class="b" data-a="chemskip" aria-pressed="${showSkipped}">${showSkipped?`Hide skipped OR choices (${skippedCnt})`:`Show skipped OR choices (${skippedCnt})`}</button></div>`:'';
-  return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${partsHtml}${skipBar}`;
+  return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${officialCie2PaperHtml(s.id)}${partsHtml}${skipBar}`;
  }
  const isCprogSplit=(s.id==='cprog1');
  const isCoreSplit=!!pat.preserveOrder;
@@ -7988,7 +8131,7 @@ function cie2View(){
   const exOpen=getCie2DayOpen('cprog1_extra',false);
   extraHtml=`<details class="cie2-day-sec cie2-extra-sec" data-sec-key="cprog1_extra"${exOpen?' open':''}><summary><span class="cie2-day-h"><span class="cie2-day-title">Extra Questions (${extraItems.length})</span><span class="cie2-day-tag">Optional · non-core</span></span><span class="cie2-day-meta"><span>${exDone}/${extraItems.length} done</span><span class="cie2-day-chev" aria-hidden="true">▸</span></span></summary><div class="cie2-day-body"><div class="tpg">${exCards}</div></div></details>`;
  }
- return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}<span class="cie2-prog">${progTxt}</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${s.id==='maths1'?maths1Cie2PaperHtml():''}${modsHtml}${extraHtml}${ecePrevToggle}`;
+ return `${schedBar()}<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:${col}"><div class="vt"><div><h1>${esc(pat.title)}</h1><p class="mute" style="margin:4px 0 0">${esc(pat.subtitle)}</p></div></div><div class="filters">${finBanner}<span class="cie2-prog">${progTxt}</span>${rdPill(s)}${cie2Btn(s)}${fixedBtn(s)}</div></div></div>${s.id==='maths1'?maths1Cie2PaperHtml():officialCie2PaperHtml(s.id)}${modsHtml}${extraHtml}${ecePrevToggle}`;
 }
 function fixedView(){
  const s=subs().find(z=>z.id===st.subj);
