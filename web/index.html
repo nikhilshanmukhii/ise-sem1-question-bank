@@ -524,7 +524,7 @@ label.b{cursor:pointer}
 @media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
-<script src="typed-answers.js?v=20261231_all5_cie2"></script>
+<script src="typed-answers.js?v=20261231_maths_m2m5_order"></script>
 
 <script>window.SNIPS={};</script>
 <style id="ise-topics">
@@ -7695,6 +7695,22 @@ const CIE2_PATTERNS={
   ]
  }
 };
+
+/* === MATHS1_M2_M5_TOPIC_ORDER_START === */
+(function(){
+ const M2O=["Directional Derivatives","Angle Between Surfaces / Normals","Curvilinear Coordinates (Cylindrical & Spherical)","Solenoidal, Irrotational & Scalar Potential","Curvilinear Coordinate Theorems (4)","Divergence, Curl & Vector Identities","Unit Normal Vectors"];
+ const M5O=["Cayley–Hamilton Theorem","Diagonalization of Matrices","Moore–Penrose Pseudoinverse","Rayleigh’s Power Method","Eigenvalues & Eigenvectors"];
+ const s=typeof DATA!=='undefined'&&DATA.sem1_c_cycle&&DATA.sem1_c_cycle.subjects.find(z=>z.id==='maths1');
+ if(!s)return;
+ [[2,M2O],[5,M5O]].forEach(([mn,ord])=>{
+  const m=s.modules.find(z=>z.moduleNo===mn);if(!m)return;
+  const rk=t=>{const x=ord.indexOf(t);return x===-1?999:x};
+  m.questions.sort((a,b)=>rk(a.topic)-rk(b.topic));
+  const seen=[...new Set(m.questions.map(q=>q.topic).filter(Boolean))];
+  m.topicList=ord.filter(t=>seen.includes(t)).concat(seen.filter(t=>!ord.includes(t)));
+ });
+})();
+/* === MATHS1_M2_M5_TOPIC_ORDER_END === */
 function impToggleBtn(s){if(!s||!["maths1","cprog1","ai1","ece1"].includes(s.id))return "";return `<span class="imp-tog" role="group" aria-label="Filter important"><button type="button" class="${st.impOnly?"":"on"}" data-a="impf" data-v="0" aria-pressed="${!st.impOnly}">All</button><button type="button" class="${st.impOnly?"on":""}" data-a="impf" data-v="1" aria-pressed="${!!st.impOnly}">IMP Only</button></span>`}
 function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const rc=(x&&x.repCount>=2)?x.repCount:(x&&x.rep2x?2:0);const r2=rc?`<span class="rep2x-tag${rc>=3?" rep3x-tag":""}">${rc}× Repeated</span>`:"";const sc=(x&&x.seeCore)?`<span class="see-core-tag">SEE Core</span>`:"";if(!x||!x.imp)return r2+pyq+sc;return `<span class="imp-tag">IMP</span><span class="cie2-rep ${x.freq>=3?"r3":(x.freq===2?"r2":"")}">${x.freq}×</span>`+r2+pyq+sc}
 function cie2Btn(s){
@@ -8267,7 +8283,7 @@ function topicDash(s){
  const tot=entries.reduce((a,e)=>a+e.o.n,0);
  const head=`<h3 class="tpdh">Module ${m.moduleNo}: ${esc(m.title)} <span>${st.starTopics?vis.length+' of '+entries.length+' starred':entries.length+' '+(entries.length===1?'topic':'topics')} · ${tot} Q</span></h3>`;
  if(st.starTopics&&!vis.length)return `<section class="tpd noprint" style="--sc:${colour(s)}">${head}<div class="tp-empty"><p>No starred topics in <b>Module ${m.moduleNo}: ${esc(m.title)}</b> yet. Click the <b>☆</b> icon on any topic to star it.</p><button type="button" class="b" data-a="startopics">Show all topics</button></div></section>`;
- return `<section class="tpd noprint" style="--sc:${colour(s)}">${head}<div class="tpg">${vis.map(({t,o,i})=>`<div class="tpc" role="button" tabindex="0" data-a="tp" data-v="${esc(t)}"><div class="tpc-top"><span class="tpn">Topic ${i+1}</span>${topicStarBtn(s.id,m.moduleNo,t)}</div><span class="tpt">${esc(t)}</span><span class="tpm"><span>${o.n} ${o.n===1?'question':'questions'}</span><span>Read ${o.r}/${o.n}</span></span><span class="tpb"><i style="width:${(o.r/o.n*100).toFixed(1)}%"></i></span></div>`).join('')}</div></section>`;
+ return `<section class="tpd noprint" style="--sc:${colour(s)}">${head}<div class="tpg">${vis.map(({t,o,i})=>`<div class="tpc" role="button" tabindex="0" data-a="tp" data-v="${esc(t)}"><div class="tpc-top"><span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="tpn">Topic ${i+1}</span>${(s.id==='maths1'&&(m.moduleNo===2||m.moduleNo===5)&&i<4)?'<span class="see-core-tag" style="margin-left:0">Top Priority · SEE Core</span>':''}</span>${topicStarBtn(s.id,m.moduleNo,t)}</div><span class="tpt">${esc(t)}</span><span class="tpm"><span>${o.n} ${o.n===1?'question':'questions'}</span><span>Read ${o.r}/${o.n}</span></span><span class="tpb"><i style="width:${(o.r/o.n*100).toFixed(1)}%"></i></span></div>`).join('')}</div></section>`;
 }
 function studyList(list){
  if(!st.test)return list;
