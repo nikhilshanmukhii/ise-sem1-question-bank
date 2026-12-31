@@ -524,7 +524,8 @@ label.b{cursor:pointer}
 @media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
-<script src="typed-answers.js?v=20261231_topic_q_sort"></script>
+<script src="typed-answers.js?v=20261231_explain"></script>
+<script src="step-explanations.js?v=20261231_explain"></script>
 
 <script>window.SNIPS={};</script>
 <style id="ise-topics">
@@ -691,6 +692,16 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .rep2x-tag.rep3x-tag{background:color-mix(in srgb,#d97706 14%,var(--surf2));border-color:color-mix(in srgb,#d97706 42%,transparent);color:#b45309}
 .see-core-tag{display:inline-flex;align-items:center;margin-left:6px;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,#0f766e 12%,var(--surf2));border:1px solid color-mix(in srgb,#0f766e 36%,transparent);color:#0f766e;font:650 10.5px/1.2 var(--fb);white-space:nowrap;vertical-align:middle}
 :root[data-theme=dark] .see-core-tag{color:#5eead4;background:rgba(20,184,166,.16);border-color:rgba(94,234,212,.38)}
+.step-explain-btn{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 8px;font-size:11.5px;font-weight:600;color:#4f46e5;background:rgba(102,88,211,0.10);border:1px solid rgba(102,88,211,0.25);border-radius:999px;cursor:pointer;transition:background 0.15s ease;vertical-align:middle}
+.step-explain-btn:hover{background:rgba(102,88,211,0.18)}
+.step-explain-btn[aria-expanded="true"]{background:#4f46e5;color:#ffffff;border-color:#4f46e5}
+:root[data-theme=dark] .step-explain-btn{color:#c4b5fd;background:rgba(102,88,211,0.20);border-color:rgba(167,139,250,0.35)}
+.step-explain-drawer{margin-top:8px;margin-bottom:8px;padding:10px 12px;border-left:3px solid #218B8B;background:rgba(33,139,139,0.06);border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;font-weight:400;color:var(--ink)}
+.step-explain-drawer[hidden]{display:none}
+.step-explain-row{margin:4px 0}
+.step-explain-label{font-weight:700;color:var(--ink)}
+.step-explain-trap{color:#b45309;font-weight:600}
+:root[data-theme=dark] .step-explain-trap{color:#fcd34d}
 :root[data-theme=dark] .rep2x-tag.rep3x-tag{color:#fcd34d;background:rgba(217,119,6,.18);border-color:rgba(251,191,36,.38)}
 .imp-tog{display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;border-radius:999px;background:var(--surf);border:1px solid var(--bd);box-sizing:border-box;vertical-align:middle}
 .imp-tog button{border:0;background:transparent;color:var(--mute);font:650 13px/1 var(--fb);height:32px;padding:0 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
@@ -6410,6 +6421,7 @@ function fmtQ(t){
  const F=[],P=n=>'\u0001'+n+'\u0002';
  const fr=(a,b)=>{F.push('<span class="fr"><i>'+a+'</i><i>'+b+'</i></span>');return P(F.length-1)};
  let o=esc(t);
+ o=o.replace(/\(xî \+ yĵ\)\/\(x² \+ y²\)/g,()=>fr('xî + yĵ','x² + y²'));
  o=o.replace(/\^\(([^()]+)\)/g,'<sup>$1</sup>').replace(/\^([A-Za-z0-9θ]+)/g,'<sup>$1</sup>');
  o=o.replace(/([A-Za-z])_([A-Za-zθ])/g,'$1<sub>$2</sub>');
  o=o.replace(/(∂²?[a-z]|∂\([a-z,]+\))\/(∂\([a-z,]+\)|(?:∂[a-z])+)/g,(m,a,b)=>fr(a,b));
@@ -7712,7 +7724,7 @@ const CIE2_PATTERNS={
 })();
 /* === MATHS1_M2_M5_TOPIC_ORDER_END === */
 function impToggleBtn(s){if(!s||!["maths1","cprog1","ai1","ece1"].includes(s.id))return "";return `<span class="imp-tog" role="group" aria-label="Filter important"><button type="button" class="${st.impOnly?"":"on"}" data-a="impf" data-v="0" aria-pressed="${!st.impOnly}">All</button><button type="button" class="${st.impOnly?"on":""}" data-a="impf" data-v="1" aria-pressed="${!!st.impOnly}">IMP Only</button></span>`}
-function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const rc=(x&&x.repCount>=2)?x.repCount:(x&&x.rep2x?2:0);const r2=rc?`<span class="rep2x-tag${rc>=3?" rep3x-tag":""}">${rc}× Repeated</span>`:"";const sc=(x&&x.seeCore)?`<span class="see-core-tag">SEE Core</span>`:"";if(!x||!x.imp)return r2+pyq+sc;return `<span class="imp-tag">IMP</span><span class="cie2-rep ${x.freq>=3?"r3":(x.freq===2?"r2":"")}">${x.freq}×</span>`+r2+pyq+sc}
+function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const rc=(x&&x.repCount>=2)?x.repCount:(x&&x.rep2x?2:0);const fv=(x&&Number.isFinite(Number(x.freq))&&Number(x.freq)>0)?Number(x.freq):(rc||0);const r2=rc?`<span class="rep2x-tag${rc>=3?" rep3x-tag":""}">${rc}× Repeated</span>`:"";const sc=(x&&x.seeCore)?`<span class="see-core-tag">SEE Core</span>`:"";if(!x||!x.imp)return r2+pyq+sc;const repSpan=fv>0?`<span class="cie2-rep ${fv>=3?"r3":(fv===2?"r2":"")}">${fv}×</span>`:"";return `<span class="imp-tag">IMP</span>`+repSpan+r2+pyq+sc}
 function cie2Btn(s){
  if(!s||!CIE2_PATTERNS[s.id])return '';
  return `<span class="cie-tog" role="group" aria-label="Exam mode"><button type="button" class="${st.cie2?'':'on'}" data-a="cie1tab" data-v="${s.id}" aria-pressed="${!st.cie2}">CIE-1</button><button type="button" class="${st.cie2?'on':''}" data-a="cie2" data-v="${s.id}" aria-pressed="${!!st.cie2}">CIE-2</button></span>`;
@@ -7774,11 +7786,26 @@ function mathsModeTogHtml(id){
  const m=getMathsMode();
  return `<div class="m-mode-tog noprint" role="group" aria-label="Explanation depth"><button type="button" data-mmode="short" class="${m==='short'?'on':''}" aria-pressed="${m==='short'}">Exam Short</button><button type="button" data-mmode="detailed" class="${m==='detailed'?'on':''}" aria-pressed="${m==='detailed'}">Learn Detailed</button></div>`;
 }
+function injectStepExplainers(id,html){
+ const steps=window.STEP_EXPLAIN&&window.STEP_EXPLAIN[id];
+ if(!steps||!steps.length)return html;
+ const byNum=new Map();steps.forEach(s=>byNum.set(Number(s.step),s));
+ return String(html||'').replace(/(<h5\b[^>]*>)([\s\S]*?)(<\/h5>)/gi,(m,open,inner,close)=>{
+  const sm=inner.replace(/<[^>]+>/g,'').match(/\b(?:Step|Iteration)\s*(\d+)\b/i);
+  if(!sm)return m;
+  const sn=Number(sm[1]),info=byNum.get(sn);
+  if(!info)return m;
+  const did=`se_${id}_${sn}_${Math.floor(Math.random()*1e5)}`;
+  const btn=`<button type="button" class="step-explain-btn noprint" data-sebtn="${did}" aria-expanded="false" aria-controls="${did}">? Explain</button>`;
+  const dr=`<div class="step-explain-drawer noprint" id="${did}" hidden><div class="step-explain-row"><span class="step-explain-label">Why:</span> ${esc(info.why||'')}</div><div class="step-explain-row"><span class="step-explain-label">How:</span> ${esc(info.how||'')}</div><div class="step-explain-row"><span class="step-explain-label step-explain-trap">Exam Trap:</span> ${esc(info.trap||'')}</div><div class="step-explain-row"><span class="step-explain-label">Quick Check:</span> ${esc(info.check||'')}</div></div>`;
+  return `${open}${inner} ${btn}${close}${dr}`;
+ });
+}
 function mathsCleanBody(id,shortHtml){
- if(hasMathsDetailed(id)&&getMathsMode()==='detailed'){
-  return `<div class="ld-badge">Learn Detailed · Every arithmetic &amp; algebra step shown</div>`+window.TYPED_DETAILED[id];
- }
- return shortHtml;
+ const raw=(hasMathsDetailed(id)&&getMathsMode()==='detailed')
+  ?(`<div class="ld-badge">Learn Detailed · Every arithmetic &amp; algebra step shown</div>`+window.TYPED_DETAILED[id])
+  :shortHtml;
+ return /^maths1_m[25]_/.test(id)?injectStepExplainers(id,raw):raw;
 }
 function cie2BuildAnsCard(ids,subjId){
  const isCode=(subjId==='cprog1');
@@ -8053,7 +8080,8 @@ function cie2View(){
     const orDiv=ci>0?`<div class="cie2-or-div"${(s.id==='chem1'&&!showSkipped)?' hidden':''} style="text-align:center;margin:10px 0"><span style="display:inline-block;padding:2px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--surf2);font:700 11px/1.3 var(--fb);letter-spacing:.08em;color:var(--mute)">OR</span></div>`:'';
     const rows=ch.items.map(it=>{
      if(it.empty)return `<div style="padding:10px 12px;border:1px dashed var(--bd);border-radius:10px;font-size:13px;color:var(--mute);margin-top:6px"><b>${esc(it.part)}</b> ${esc(it.empty)}</div>`;
-     return `<article class="q" style="--sc:${col};margin-top:8px"><span class="qn">${esc(it.part)}</span><p class="qt">${esc(it.text).replace(/&lt;(\/?sub)&gt;/g,'<$1>')}</p>${renderAnsBtns(it)}</article>`;
+     const chemBadge=s.id==='chem1'?`<span class="pyq-tag" style="margin-left:6px">CIE-2 (28-12-2026)</span><span class="see-core-tag">SEE Core</span>`:'';
+     return `<article class="q" style="--sc:${col};margin-top:8px"><span class="qn">${esc(it.part)}</span><p class="qt">${esc(it.text).replace(/&lt;(\/?sub)&gt;/g,'<$1>')}${chemBadge}</p>${renderAnsBtns(it)}</article>`;
     }).join('');
     return `${orDiv}<section class="fx-grp${skip?' cie2-skip-choice':''}"${(skip&&!showSkipped)?' hidden':''} style="--sc:${col};margin-top:8px"><div class="fx-gh"><div><span class="fx-gt">${esc(ch.label)}</span></div></div><div class="list" style="--sc:${col}">${rows}</div></section>`;
    }).join('');
@@ -9080,6 +9108,8 @@ document.addEventListener('toggle',e=>{
     });
   }
   document.addEventListener('click',e=>{
+    const seb=e.target.closest('.step-explain-btn');
+    if(seb){const dr=document.getElementById(seb.dataset.sebtn);if(!dr)return;const open=seb.getAttribute('aria-expanded')==='true';seb.setAttribute('aria-expanded',open?'false':'true');dr.hidden=open;return}
     const mm=e.target.closest('[data-mmode]');
     if(mm){setMathsMode(mm.dataset.mmode);render();return}
     const pill=e.target.closest('.sd-pill');
