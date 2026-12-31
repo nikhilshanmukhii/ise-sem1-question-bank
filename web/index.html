@@ -524,7 +524,7 @@ label.b{cursor:pointer}
 @media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
-<script src="typed-answers.js?v=20261231_maths_m2m5_order"></script>
+<script src="typed-answers.js?v=20261231_topic_q_sort"></script>
 
 <script>window.SNIPS={};</script>
 <style id="ise-topics">
@@ -8242,6 +8242,23 @@ function cieView(){
   return `<section class="cs" style="--sc:${col}">${head}<div class="list" style="--sc:${col}">${body}</div></section>`}).join('');
  return `<div class="noprint"><button class="lnk" data-a="home">← All subjects</button><div class="vh" style="--sc:var(--gold)"><div class="vt"><div><h1>CIE 1 · Fixed Questions</h1><p class="mute" style="margin:6px 0 0">2 Nov 2026 · ${esc(cieTxt())} · 30 marks per subject</p>${sel}</div></div></div></div>${secs}`;
 }
+function sortTopicQuestions(arr){
+ const hasCie2Paper=x=>Array.isArray(x.pyq)&&x.pyq.some(t=>/(?:28|29|30)-12-2026/.test(String(t)));
+ const repScore=x=>Math.max(Number(x.repCount)||0,Number(x.freq)||0,x.rep2x?2:0);
+ const seeScore=x=>(x.seeCore||(typeof STAR!=='undefined'&&STAR[x.id]))?1:0;
+ const indexed=arr.map((o,i)=>({o,i}));
+ indexed.sort((a,b)=>{
+  const ax=a.o.x,bx=b.o.x;
+  const cA=hasCie2Paper(ax)?1:0,cB=hasCie2Paper(bx)?1:0;
+  if(cA!==cB)return cB-cA;
+  const rA=repScore(ax),rB=repScore(bx);
+  if(rA!==rB)return rB-rA;
+  const sA=seeScore(ax),sB=seeScore(bx);
+  if(sA!==sB)return sB-sA;
+  return a.i-b.i;
+ });
+ return indexed.map(z=>z.o);
+}
 function viewer(){
  const s=subs().find(z=>z.id===st.subj),si=getSchedInfo();
  if(s&&s.modules.length>=1&&!st.mod&&!(si.isSem1&&st.exam==='SEE'))st.mod=String(s.modules[0].moduleNo);
@@ -8251,7 +8268,7 @@ function viewer(){
  const sel=(k,label,opts)=>`<select class="b" data-f="${k}" aria-label="${label}">${[['',label]].concat(opts).map(o=>`<option value="${o[0]}"${String(st[k])===String(o[0])?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
  const TD=!!(s&&st.mod&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&!st.test&&!st.sf&&!st.tp&&!st.impOnly&&TPL(s,st.mod).length),TV=!!(s&&st.mod&&(s.id==='maths1'||s.id==='ece1'||s.id==='ai1'||(s.id==='cprog1'&&+st.mod>=1&&+st.mod<=5))&&!q&&st.tp);
  const modHead=(SL,i)=>{if(!s||st.mod||st.test||q)return '';const m=SL[i].m;if(i&&SL[i-1].m.moduleNo===m.moduleNo)return '';const n=SL.filter(o=>o.m.moduleNo===m.moduleNo).length;return `<h3 class="tpdh" style="margin:18px 0 8px">${m.isProg?esc(m.title):'Module '+m.moduleNo+': '+esc(m.title)} <span>${n} ${n===1?'question':'questions'}</span></h3>`};
- const SL=studyList(list),rows=SL.map(({x,m,s:ss},i)=>modHead(SL,i)+topicHead(SL,i)+`<article class="q ${stCls(x.id)}${x.slot?' hs':''}" data-mod="${m.moduleNo}"><span class="qn">Q${(st.test?st.ti:0)+i+1}.</span><p class="qt">${(!q&&st.subj==='maths1')?fmtQ(x.text):hl(x.text,q)}${impBadge(x)}${x.img?`<img class="qimg" src="${x.img}" alt="Figure for this question" loading="lazy">`:''}</p>${x.slot?`<span class="mkc">${Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>'}<span class="sl${Number(x.marks)>0?'':' no'}" title="${esc(x.slotTip||'')}">${esc(x.slot)}</span></span>`:(Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>')}
+ const SL=studyList((st.mod&&!st.test&&!st.srt)?sortTopicQuestions(list):list),rows=SL.map(({x,m,s:ss},i)=>modHead(SL,i)+topicHead(SL,i)+`<article class="q ${stCls(x.id)}${x.slot?' hs':''}" data-mod="${m.moduleNo}"><span class="qn">Q${(st.test?st.ti:0)+i+1}.</span><p class="qt">${(!q&&st.subj==='maths1')?fmtQ(x.text):hl(x.text,q)}${impBadge(x)}${x.img?`<img class="qimg" src="${x.img}" alt="Figure for this question" loading="lazy">`:''}</p>${x.slot?`<span class="mkc">${Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>'}<span class="sl${Number(x.marks)>0?'':' no'}" title="${esc(x.slotTip||'')}">${esc(x.slot)}</span></span>`:(Number(x.marks)>0?`<span class="mk">[${x.marks}M]</span>`:'<span></span>')}
   ${st.subj?'':`<div class="meta"><span class="ml">${esc(ss.name)+' ('+esc(DATA[cycOf(ss)].title)+'), '}${m.isProg?hl(m.title,q):'Module '+m.moduleNo+': '+hl(m.title,q)}</span></div>`}<div class="qact noprint">${true?`<button class="b" data-a="ans" data-v="${x.id}" aria-expanded="${!!st.open[x.id]}">${st.open[x.id]?'Hide answer':'Show answer'}</button>`:''}${fmBtn(x.id)}${studyBtns(x.id)}</div>${fmPanel(x.id)}${true&&st.open[x.id]?ansHtml(x.id,q):''}</article>`).join('');
  return `${schedBar()}<div class="ph"><h2>${esc(DATA[st.cy].title)} Question Bank</h2><p>${s?esc(s.name)+' ('+esc(s.code)+')':'Search results'}</p><p>${esc(modL)}</p><p>Exam: ${esc(s&&st.exam?exL:'All')} | Weightage: ${st.mk?st.mk+' Marks':'All'}</p></div>
  <div class="noprint"><button class="lnk" data-a="home">← All subjects</button>
