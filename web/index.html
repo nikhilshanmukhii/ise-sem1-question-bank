@@ -524,8 +524,8 @@ label.b{cursor:pointer}
 @media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
-<script src="typed-answers.js?v=20261231_explain"></script>
-<script src="step-explanations.js?v=20261231_explain"></script>
+<script src="typed-answers.js?v=20261231_explain2"></script>
+<script src="step-explanations.js?v=20261231_explain2"></script>
 
 <script>window.SNIPS={};</script>
 <style id="ise-topics">
@@ -696,10 +696,15 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .step-explain-btn:hover{background:rgba(102,88,211,0.18)}
 .step-explain-btn[aria-expanded="true"]{background:#4f46e5;color:#ffffff;border-color:#4f46e5}
 :root[data-theme=dark] .step-explain-btn{color:#c4b5fd;background:rgba(102,88,211,0.20);border-color:rgba(167,139,250,0.35)}
-.step-explain-drawer{margin-top:8px;margin-bottom:8px;padding:10px 12px;border-left:3px solid #218B8B;background:rgba(33,139,139,0.06);border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;font-weight:400;color:var(--ink)}
-.step-explain-drawer[hidden]{display:none}
-.step-explain-row{margin:4px 0}
-.step-explain-label{font-weight:700;color:var(--ink)}
+.step-explain-drawer{display:block;width:100%;box-sizing:border-box;margin:8px 0 12px 0;padding:12px 14px;border-left:3px solid #218B8B;background:rgba(33,139,139,0.06);border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.6;font-weight:400;color:var(--ink)}
+.step-explain-drawer[hidden]{display:none!important}
+.step-explain-row{margin:7px 0;line-height:1.6}
+.step-explain-row:first-child{margin-top:0}
+.step-explain-row:last-child{margin-bottom:0}
+.step-explain-label{font-weight:700;color:var(--ink);margin-right:4px}
+.step-explain-drawer .mx{display:inline-flex;align-items:center;vertical-align:middle;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:5px;padding:1px 5px;margin:2px 4px;width:auto!important;max-width:100%}
+.step-explain-drawer .mx table{display:inline-table!important;width:auto!important;border-collapse:collapse;margin:0!important}
+.step-explain-drawer .mx td{padding:1px 6px;text-align:center;font-size:12.5px;line-height:1.35;white-space:nowrap}
 .step-explain-trap{color:#b45309;font-weight:600}
 :root[data-theme=dark] .step-explain-trap{color:#fcd34d}
 :root[data-theme=dark] .rep2x-tag.rep3x-tag{color:#fcd34d;background:rgba(217,119,6,.18);border-color:rgba(251,191,36,.38)}
@@ -7724,7 +7729,7 @@ const CIE2_PATTERNS={
 })();
 /* === MATHS1_M2_M5_TOPIC_ORDER_END === */
 function impToggleBtn(s){if(!s||!["maths1","cprog1","ai1","ece1"].includes(s.id))return "";return `<span class="imp-tog" role="group" aria-label="Filter important"><button type="button" class="${st.impOnly?"":"on"}" data-a="impf" data-v="0" aria-pressed="${!st.impOnly}">All</button><button type="button" class="${st.impOnly?"on":""}" data-a="impf" data-v="1" aria-pressed="${!!st.impOnly}">IMP Only</button></span>`}
-function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const rc=(x&&x.repCount>=2)?x.repCount:(x&&x.rep2x?2:0);const fv=(x&&Number.isFinite(Number(x.freq))&&Number(x.freq)>0)?Number(x.freq):(rc||0);const r2=rc?`<span class="rep2x-tag${rc>=3?" rep3x-tag":""}">${rc}× Repeated</span>`:"";const sc=(x&&x.seeCore)?`<span class="see-core-tag">SEE Core</span>`:"";if(!x||!x.imp)return r2+pyq+sc;const repSpan=fv>0?`<span class="cie2-rep ${fv>=3?"r3":(fv===2?"r2":"")}">${fv}×</span>`:"";return `<span class="imp-tag">IMP</span>`+repSpan+r2+pyq+sc}
+function impBadge(x){const pyq=(x&&x.pyq&&x.pyq.length)?x.pyq.map(t=>`<span class="pyq-tag">${esc(t)}</span>`).join(""):"";const rawRc=x&&(x.repCount!=null?x.repCount:(x.repeatCount!=null?x.repeatCount:0));const rc=(Number.isFinite(Number(rawRc))&&Number(rawRc)>=2)?Number(rawRc):(x&&x.rep2x?2:0);const rawFv=(x&&x.freq!=null&&x.freq!=='')?Number(x.freq):NaN;const fv=(Number.isFinite(rawFv)&&rawFv>0)?rawFv:(rc>0?rc:0);const r2=rc?`<span class="rep2x-tag${rc>=3?" rep3x-tag":""}">${rc}× Repeated</span>`:"";const sc=(x&&x.seeCore)?`<span class="see-core-tag">SEE Core</span>`:"";if(!x||!x.imp)return r2+pyq+sc;const repSpan=fv>0?`<span class="cie2-rep ${fv>=3?"r3":(fv===2?"r2":"")}">${fv}×</span>`:"";return `<span class="imp-tag">IMP</span>`+repSpan+r2+pyq+sc}
 function cie2Btn(s){
  if(!s||!CIE2_PATTERNS[s.id])return '';
  return `<span class="cie-tog" role="group" aria-label="Exam mode"><button type="button" class="${st.cie2?'':'on'}" data-a="cie1tab" data-v="${s.id}" aria-pressed="${!st.cie2}">CIE-1</button><button type="button" class="${st.cie2?'on':''}" data-a="cie2" data-v="${s.id}" aria-pressed="${!!st.cie2}">CIE-2</button></span>`;
@@ -7786,20 +7791,83 @@ function mathsModeTogHtml(id){
  const m=getMathsMode();
  return `<div class="m-mode-tog noprint" role="group" aria-label="Explanation depth"><button type="button" data-mmode="short" class="${m==='short'?'on':''}" aria-pressed="${m==='short'}">Exam Short</button><button type="button" data-mmode="detailed" class="${m==='detailed'?'on':''}" aria-pressed="${m==='detailed'}">Learn Detailed</button></div>`;
 }
+function formatExplainMath(text){
+ let s=esc(String(text||''));
+ s=s
+  .replace(/-&gt;/g,'→')
+  .replace(/~=/g,'≈')
+  .replace(/!=/g,'≠')
+  .replace(/&lt;=/g,'≤')
+  .replace(/ \* /g,' × ')
+  .replace(/sqrt\(/g,'√(')
+  .replace(/\^T/g,'ᵀ')
+  .replace(/\^-1/g,'⁻¹')
+  .replace(/\^2/g,'²')
+  .replace(/\^3/g,'³')
+  .replace(/\^4/g,'⁴')
+  .replace(/A\+/g,'A⁺')
+  .replace(/\bnabla\b/g,'∇')
+  .replace(/\bphi\b/g,'φ')
+  .replace(/\brho\b/g,'ρ')
+  .replace(/\btheta\b/g,'θ')
+  .replace(/\blambda\b/g,'λ')
+  .replace(/\bI_2\b/g,'I₂')
+  .replace(/\bF_1\b/g,'F₁')
+  .replace(/\bF_2\b/g,'F₂')
+  .replace(/\bF_3\b/g,'F₃')
+  .replace(/\bX_1\b/g,'X₁')
+  .replace(/\bX_2\b/g,'X₂')
+  .replace(/\bn_1\b/g,'n₁')
+  .replace(/\bn_2\b/g,'n₂')
+  .replace(/\bS_1\b/g,'S₁')
+  .replace(/\bS_2\b/g,'S₂')
+  .replace(/\ba_hat\b/g,'â');
+ s=s.replace(/\[\[([^\]]+)\](?:\s*,\s*\[([^\]]+)\])*\]/g,m=>{
+  const rows=[];
+  const re=/\[([^\]]+)\]/g;
+  let rm;
+  const inner=m.slice(1,-1);while((rm=re.exec(inner))!==null){
+   const cells=rm[1].split(',').map(c=>'<td>'+c.trim()+'</td>').join('');
+   rows.push('<tr>'+cells+'</tr>');
+  }
+  return rows.length?'<span class="mx"><table>'+rows.join('')+'</table></span>':m;
+ });
+ return s;
+}
 function injectStepExplainers(id,html){
  const steps=window.STEP_EXPLAIN&&window.STEP_EXPLAIN[id];
  if(!steps||!steps.length)return html;
  const byNum=new Map();steps.forEach(s=>byNum.set(Number(s.step),s));
- return String(html||'').replace(/(<h5\b[^>]*>)([\s\S]*?)(<\/h5>)/gi,(m,open,inner,close)=>{
-  const sm=inner.replace(/<[^>]+>/g,'').match(/\b(?:Step|Iteration)\s*(\d+)\b/i);
-  if(!sm)return m;
+ const tmp=document.createElement('div');
+ tmp.innerHTML=String(html||'');
+ tmp.querySelectorAll('h5').forEach(h5=>{
+  const sm=(h5.textContent||'').match(/\b(?:Step|Iteration)\s*(\d+)\b/i);
+  if(!sm)return;
   const sn=Number(sm[1]),info=byNum.get(sn);
-  if(!info)return m;
+  if(!info)return;
   const did=`se_${id}_${sn}_${Math.floor(Math.random()*1e5)}`;
-  const btn=`<button type="button" class="step-explain-btn noprint" data-sebtn="${did}" aria-expanded="false" aria-controls="${did}">? Explain</button>`;
-  const dr=`<div class="step-explain-drawer noprint" id="${did}" hidden><div class="step-explain-row"><span class="step-explain-label">Why:</span> ${esc(info.why||'')}</div><div class="step-explain-row"><span class="step-explain-label">How:</span> ${esc(info.how||'')}</div><div class="step-explain-row"><span class="step-explain-label step-explain-trap">Exam Trap:</span> ${esc(info.trap||'')}</div><div class="step-explain-row"><span class="step-explain-label">Quick Check:</span> ${esc(info.check||'')}</div></div>`;
-  return `${open}${inner} ${btn}${close}${dr}`;
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='step-explain-btn noprint';
+  btn.dataset.sebtn=did;
+  btn.setAttribute('aria-expanded','false');
+  btn.setAttribute('aria-controls',did);
+  btn.textContent='? Explain';
+  h5.appendChild(document.createTextNode(' '));
+  h5.appendChild(btn);
+  const dr=document.createElement('div');
+  dr.className='step-explain-drawer noprint';
+  dr.id=did;
+  dr.hidden=true;
+  dr.innerHTML=
+   `<div class="step-explain-row"><span class="step-explain-label">Why:</span> ${formatExplainMath(info.why||'')}</div>`+
+   `<div class="step-explain-row"><span class="step-explain-label">How:</span> ${formatExplainMath(info.how||'')}</div>`+
+   `<div class="step-explain-row"><span class="step-explain-label step-explain-trap">Exam Trap:</span> ${formatExplainMath(info.trap||'')}</div>`+
+   `<div class="step-explain-row"><span class="step-explain-label">Quick Check:</span> ${formatExplainMath(info.check||'')}</div>`;
+  const anchor=h5.closest('.sd-head')||h5;
+  anchor.parentNode.insertBefore(dr,anchor.nextSibling);
  });
+ return tmp.innerHTML;
 }
 function mathsCleanBody(id,shortHtml){
  const raw=(hasMathsDetailed(id)&&getMathsMode()==='detailed')
@@ -8042,6 +8110,7 @@ function officialCie2PaperHtml(sid) {
       q.imp = true;
       q.rep2x = true;
       q.repCount = Math.max(q.repCount || 0, ex.rep || 2);
+      q.freq = Math.max(q.freq || 0, ex.rep || 2);
      }
     });
    });
