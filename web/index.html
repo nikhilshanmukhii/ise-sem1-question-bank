@@ -524,8 +524,8 @@ label.b{cursor:pointer}
 @media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
-<script src="typed-answers.js?v=20261231_noformulas"></script>
-<script src="step-explanations.js?v=20261231_noformulas"></script>
+<script src="typed-answers.js?v=20261231_final"></script>
+<script src="step-explanations.js?v=20261231_final"></script>
 
 <script>window.SNIPS={};</script>
 <style id="ise-topics">
@@ -1065,6 +1065,9 @@ body:not(.nomv) .mkc .sl{min-width:0}
 .ans.cie2-polish .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15;font-size:.92em}
 .ans.cie2-polish .fr i{font-style:normal;padding:0 4px}
 .ans.cie2-polish .fr i:first-child{border-bottom:1.5px solid currentColor}
+.ans .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15;font-size:.92em}
+.ans .fr>i{font-style:normal;padding:0 4px}
+.ans .fr>i:first-child{border-bottom:1.5px solid currentColor}
 .ans.cie2-polish .mx,.typed .tb .mx{display:inline-flex;align-items:center;vertical-align:middle;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:6px;padding:2px 6px;margin:2px 4px;width:auto!important;max-width:100%}
 .ans.cie2-polish .mx table,.typed .tb .mx table,table.mx{display:inline-table!important;width:auto!important;vertical-align:middle;border-collapse:collapse;margin:0!important}
 .ans.cie2-polish .mx td,.typed .tb .mx td{border:0;padding:1px 6px;text-align:center;background:none;font:15px/1.35 "Cambria Math","STIX Two Math",serif}
@@ -7798,8 +7801,11 @@ function formatExplainMath(text){
   .replace(/~=/g,'≈')
   .replace(/!=/g,'≠')
   .replace(/&lt;=/g,'≤')
+  .replace(/\bphi_([xyz])\b/g,'φ$1')
+  .replace(/\bdF_([123])\/d([xyz])\b/g,(m,n,v)=>'∂F'+({1:'₁',2:'₂',3:'₃'}[n])+'/∂'+v)
+  .replace(/\blambda_([1-5])\b/g,(m,n)=>'λ'+({1:'₁',2:'₂',3:'₃',4:'₄',5:'₅'}[n]))
   .replace(/ \* /g,' × ')
-  .replace(/(\d|S₁|S₂|S₃)\s*\*\s*(λ|[A-Za-z])/g,'$1$2')
+  .replace(/(\d|S₁|S₂|S₃)\s*\*\s*(λ|√|[A-Za-z])/g,'$1$2')
   .replace(/([A-Z])\s*\*\s*([A-Z])/g,'$1·$2')
   .replace(/\*/g,'·')
   .replace(/sqrt\(/g,'√(')
