@@ -524,8 +524,8 @@ label.b{cursor:pointer}
 @media(max-width:640px){.tp-star-pill{height:36px;padding:0 12px;font-size:12.5px}}
 </style>
 <style>.typed .tb pre.cd{margin:10px 0;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surf2);font:13.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;overflow-x:auto;white-space:pre;tab-size:4}.typed .tb code{font:.92em ui-monospace,Consolas,"Courier New",monospace;background:var(--surf2);padding:1px 6px;border-radius:6px}.typed .tb pre.cd code{background:none;padding:0}</style>
-<script src="typed-answers.js?v=20261231_explain2"></script>
-<script src="step-explanations.js?v=20261231_explain2"></script>
+<script src="typed-answers.js?v=20261231_explain3"></script>
+<script src="step-explanations.js?v=20261231_explain3"></script>
 
 <script>window.SNIPS={};</script>
 <style id="ise-topics">
@@ -7715,7 +7715,7 @@ const CIE2_PATTERNS={
 
 /* === MATHS1_M2_M5_TOPIC_ORDER_START === */
 (function(){
- const M2O=["Directional Derivatives","Angle Between Surfaces / Normals","Curvilinear Coordinates (Cylindrical & Spherical)","Solenoidal, Irrotational & Scalar Potential","Curvilinear Coordinate Theorems (4)","Divergence, Curl & Vector Identities","Unit Normal Vectors"];
+ const M2O=["Directional Derivatives","Angle Between Surfaces / Normals","Curvilinear Coordinate Theorems (4)","Solenoidal, Irrotational & Scalar Potential","Curvilinear Coordinates (Cylindrical & Spherical)","Divergence, Curl & Vector Identities","Unit Normal Vectors"];
  const M5O=["Cayley–Hamilton Theorem","Diagonalization of Matrices","Moore–Penrose Pseudoinverse","Rayleigh’s Power Method","Eigenvalues & Eigenvectors"];
  const s=typeof DATA!=='undefined'&&DATA.sem1_c_cycle&&DATA.sem1_c_cycle.subjects.find(z=>z.id==='maths1');
  if(!s)return;
@@ -7799,6 +7799,9 @@ function formatExplainMath(text){
   .replace(/!=/g,'≠')
   .replace(/&lt;=/g,'≤')
   .replace(/ \* /g,' × ')
+  .replace(/(\d|S₁|S₂|S₃)\s*\*\s*(λ|[A-Za-z])/g,'$1$2')
+  .replace(/([A-Z])\s*\*\s*([A-Z])/g,'$1·$2')
+  .replace(/\*/g,'·')
   .replace(/sqrt\(/g,'√(')
   .replace(/\^T/g,'ᵀ')
   .replace(/\^-1/g,'⁻¹')
@@ -7837,14 +7840,14 @@ function formatExplainMath(text){
 function injectStepExplainers(id,html){
  const steps=window.STEP_EXPLAIN&&window.STEP_EXPLAIN[id];
  if(!steps||!steps.length)return html;
- const byNum=new Map();steps.forEach(s=>byNum.set(Number(s.step),s));
  const tmp=document.createElement('div');
  tmp.innerHTML=String(html||'');
- tmp.querySelectorAll('h5').forEach(h5=>{
-  const sm=(h5.textContent||'').match(/\b(?:Step|Iteration)\s*(\d+)\b/i);
-  if(!sm)return;
-  const sn=Number(sm[1]),info=byNum.get(sn);
+ const h5s=[...tmp.querySelectorAll('h5')].filter(h=>/\b(?:Step|Iteration)\s*\d+\b/i.test(h.textContent||''));
+ if(h5s.length!==steps.length)return html;
+ h5s.forEach((h5,idx)=>{
+  const info=steps[idx];
   if(!info)return;
+  const sn=idx+1;
   const did=`se_${id}_${sn}_${Math.floor(Math.random()*1e5)}`;
   const btn=document.createElement('button');
   btn.type='button';
